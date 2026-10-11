@@ -831,7 +831,11 @@
         } catch (e) {}
       }
       if (opts.reveal) {
-        try { steps[n - 1].scrollIntoView({ block: 'nearest' }); } catch (e) {}
+        // only when the step's heading is off screen: the page should not jump otherwise
+        try {
+          const top = steps[n - 1].getBoundingClientRect().top;
+          if (top < 0 || top > window.innerHeight - 120) steps[n - 1].scrollIntoView({ block: 'start' });
+        } catch (e) {}
       }
     }
 
