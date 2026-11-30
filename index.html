@@ -309,8 +309,16 @@ body::before{
 }
 
 #critSec{transition:none}
-#dpSec{margin-top:48px}
-#dpSec .grid{margin-top:20px}
+/* programme tabs: each one swaps everything between the tabs and the footer */
+.progs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  display:flex;gap:2px;padding:3px;border-radius:99px;border:1px solid var(--rule);background:var(--rule-soft)}
+.prog{padding:7px 20px;border-radius:99px;color:var(--slate);text-decoration:none;
+  font-family:var(--mono);font-size:13px;font-weight:600;line-height:1.4;letter-spacing:.06em}
+.prog:hover{color:var(--ink)}
+.prog[aria-current]{background:var(--amber);color:#fff}
+:root.dark .prog[aria-current]{color:var(--paper)}
+@media (max-width:400px){.prog{padding:7px 15px}}
+#progDp{min-height:46vh}
 @media (prefers-reduced-motion: no-preference){
   #critSec:not([hidden]){animation:panelIn .4s var(--ease-out) both}
 }
@@ -496,6 +504,10 @@ body::before{
       <span class="topbar__word"><b>MYP &middot; DP Design</b><i>Digital Curriculum</i></span>
     </a>
     <nav class="topbar__crumb" aria-label="Breadcrumb"></nav>
+    <nav class="progs" aria-label="Programme">
+      <a class="prog" href="#myp" data-prog="myp" aria-current="true" title="Middle Years Programme">MYP</a>
+      <a class="prog" href="#dp" data-prog="dp" title="Diploma Programme">DP</a>
+    </nav>
     <div class="topbar__actions">
       <div class="topbar__grades">
         <a href="myp1-2/index.html" data-g="myp1-2">1&ndash;2</a>
@@ -526,11 +538,12 @@ body::before{
 </div>
 
 
+<div id="progMyp">
 <header class="mast">
   <div class="wrap mast__row">
     <div class="mast__text">
       <p class="heropill"><i></i><span>For IB MYP and DP students</span></p>
-      <p class="eyebrow">MYP &middot; DP Design</p>
+      <p class="eyebrow">MYP Design</p>
       <h1>What each criterion asks for, and how to get there.</h1>
       <p class="sub">Strand-by-strand guides: the command terms, the steps in order, the frameworks that produce each part, worked examples, and a checklist to run before submitting.</p>
       <div class="herosearch">
@@ -583,9 +596,9 @@ body::before{
 
 <section class="sec" id="gradeSec">
   <div class="wrap">
-    <p class="eyebrow">Middle Years Programme</p>
-    <h2>MYP Design</h2>
-    <p class="sub">Choose your year group. MYP 4&ndash;5 is the most complete; MYP 1&ndash;2 and MYP 3 each have a growing set of live resources too.</p>
+    <p class="eyebrow">Start here</p>
+    <h2>Choose your year group</h2>
+    <p class="sub">Content is organised by MYP year band. MYP 4&ndash;5 is the most complete; MYP 1&ndash;2 and MYP 3 each have a growing set of live resources too.</p>
     <div class="gradecards">
 
       <a class="gradecard gradecard--a" href="myp1-2/index.html">
@@ -795,21 +808,17 @@ body::before{
   </div>
 </section>
 
-<section class="sec" id="dpSec">
+</div>
+
+<div id="progDp" hidden>
+<header class="mast">
   <div class="wrap">
-    <p class="eyebrow">Diploma Programme</p>
-    <h2>DP Design Technology</h2>
-    <div class="grid">
-      <div class="crit crit--soon">
-        <div class="crit__top">
-          <span class="badge">DP</span>
-          <h3>Coming soon</h3>
-        </div>
-        <p>Resources for DP Design Technology will be added here.</p>
-      </div>
-    </div>
+    <p class="eyebrow">DP Design</p>
+    <h1>DP Design Technology</h1>
+    <p class="sub">Coming soon. Resources for DP Design Technology will be added here.</p>
   </div>
-</section>
+</header>
+</div>
 
 <footer>
   <div class="wrap" style="display:flex;flex-direction:column;gap:14px;width:100%">
@@ -821,7 +830,7 @@ body::before{
       <a href="myp1-2/index.html">MYP 1 &amp; 2</a>
       <a href="myp3/index.html">MYP 3</a>
       <a href="#myp4-5">MYP 4 &amp; 5</a>
-      <a href="#dpSec">DP</a>
+      <a href="#dp">DP</a>
       <a href="myp4-5/frameworks.html">Frameworks</a>
       <a href="appendix-citations.html">MLA 9 &amp; appendix</a>
     </div>
@@ -1112,8 +1121,35 @@ body::before{
       clearHash();
     });
 
-    // arriving from a strand page's "All criteria" link goes straight back to the grid
-    if(window.location.hash === '#myp4-5') showCrit(false);
+    // programme tabs: the hash decides which programme shows, so each has its own link
+    var progMyp = document.getElementById('progMyp');
+    var progDp  = document.getElementById('progDp');
+    var tabs    = document.querySelectorAll('.prog');
+
+    function showProg(){
+      var h  = window.location.hash;
+      var dp = h === '#dp';
+      progMyp.hidden = dp;
+      progDp.hidden = !dp;
+      for(var i=0;i<tabs.length;i++){
+        if((tabs[i].getAttribute('data-prog') === 'dp') === dp) tabs[i].setAttribute('aria-current', 'true');
+        else tabs[i].removeAttribute('aria-current');
+      }
+      if(h === '#myp' || h === ''){
+        critSec.hidden = true;
+        gradeSec.hidden = false;
+      }
+      // arriving from a strand page's "All criteria" link goes straight back to the grid
+      if(h === '#myp4-5') showCrit(false);
+    }
+
+    window.addEventListener('hashchange', function(){
+      showProg();
+      var h = window.location.hash;
+      if(h === '#dp' || h === '#myp') window.scrollTo({top:0, behavior:'instant'});
+      if(h === '#myp4-5') showCrit(true);
+    });
+    showProg();
   })();
 
 
