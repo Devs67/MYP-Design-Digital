@@ -2,7 +2,7 @@
 
 Task-specific clarification guides for IB MYP Design, built for students and for the teacher.
 
-Live at **https://devs67.github.io/MYP-Design-Digital/**
+Live at **https://mypdpdesignhub.com/**
 
 Maintained by Dev (Devendhar Bachhu), Secondary School Design Teacher.
 

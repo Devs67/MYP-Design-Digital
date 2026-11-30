@@ -2,7 +2,7 @@
 
 **Owner:** Dev (Devendhar Bachhu), Design Educator, Sreenidhi International School
 **Repo:** `Devs67/MYP-Design-Digital`
-**Live at:** https://devs67.github.io/MYP-Design-Digital/
+**Live at:** https://mypdpdesignhub.com/
 **Status as of this brief:** Criterion A complete (4 strands). B, C, D not started.
 
 This document is the project history and the decisions behind it — why things

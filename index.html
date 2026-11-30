@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MYP Design — Criterion guides</title>
+<title>MYP · DP Design — Guides, examples and tools</title>
+<meta name="description" content="Guides, examples and tools for IB MYP Design and DP Design Technology students. An independent teacher resource.">
 <script>(function(){try{var m=/[?&]theme=(dark|light)\b/.exec(location.search);var t=m?m[1]:((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');if(t==='dark')document.documentElement.classList.add('dark');}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -308,6 +309,8 @@ body::before{
 }
 
 #critSec{transition:none}
+#dpSec{margin-top:48px}
+#dpSec .grid{margin-top:20px}
 @media (prefers-reduced-motion: no-preference){
   #critSec:not([hidden]){animation:panelIn .4s var(--ease-out) both}
 }
@@ -490,7 +493,7 @@ body::before{
   <div class="topbar__wrap">
     <a class="topbar__brand" href="index.html">
       <span class="topbar__logo">IB</span>
-      <span class="topbar__word"><b>MYP Design</b><i>Digital Curriculum</i></span>
+      <span class="topbar__word"><b>MYP &middot; DP Design</b><i>Digital Curriculum</i></span>
     </a>
     <nav class="topbar__crumb" aria-label="Breadcrumb"></nav>
     <div class="topbar__actions">
@@ -514,7 +517,7 @@ body::before{
   <div class="wl__card">
     <button class="wl__x" id="wlClose" aria-label="Close">&times;</button>
     <p class="wl__eyebrow">Welcome to</p>
-    <h2 class="wl__title" id="wlTitle">IB MYP Design</h2>
+    <h2 class="wl__title" id="wlTitle">MYP &middot; DP Design</h2>
     <div class="wl__rule"></div>
     <blockquote class="wl__quote" id="wlQuote"></blockquote>
     <p class="wl__who" id="wlWho"></p>
@@ -526,8 +529,8 @@ body::before{
 <header class="mast">
   <div class="wrap mast__row">
     <div class="mast__text">
-      <p class="heropill"><i></i><span>International Baccalaureate &middot; Middle Years Programme</span></p>
-      <p class="eyebrow">IB MYP Design</p>
+      <p class="heropill"><i></i><span>For IB MYP and DP students</span></p>
+      <p class="eyebrow">MYP &middot; DP Design</p>
       <h1>What each criterion asks for, and how to get there.</h1>
       <p class="sub">Strand-by-strand guides: the command terms, the steps in order, the frameworks that produce each part, worked examples, and a checklist to run before submitting.</p>
       <div class="herosearch">
@@ -580,9 +583,9 @@ body::before{
 
 <section class="sec" id="gradeSec">
   <div class="wrap">
-    <p class="eyebrow">Start here</p>
-    <h2>Choose your year group</h2>
-    <p class="sub">Content is organised by MYP year band. MYP 4&ndash;5 is the most complete; MYP 1&ndash;2 and MYP 3 each have a growing set of live resources too.</p>
+    <p class="eyebrow">Middle Years Programme</p>
+    <h2>MYP Design</h2>
+    <p class="sub">Choose your year group. MYP 4&ndash;5 is the most complete; MYP 1&ndash;2 and MYP 3 each have a growing set of live resources too.</p>
     <div class="gradecards">
 
       <a class="gradecard gradecard--a" href="myp1-2/index.html">
@@ -792,19 +795,37 @@ body::before{
   </div>
 </section>
 
+<section class="sec" id="dpSec">
+  <div class="wrap">
+    <p class="eyebrow">Diploma Programme</p>
+    <h2>DP Design Technology</h2>
+    <div class="grid">
+      <div class="crit crit--soon">
+        <div class="crit__top">
+          <span class="badge">DP</span>
+          <h3>Coming soon</h3>
+        </div>
+        <p>Resources for DP Design Technology will be added here.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap" style="display:flex;flex-direction:column;gap:14px;width:100%">
     <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
       <span>Design Team - SIS</span>
-      <span>IB MYP Design &middot; Years 1&ndash;5</span>
+      <span>MYP &middot; DP Design</span>
     </div>
     <div class="footlinks">
       <a href="myp1-2/index.html">MYP 1 &amp; 2</a>
       <a href="myp3/index.html">MYP 3</a>
       <a href="#myp4-5">MYP 4 &amp; 5</a>
+      <a href="#dpSec">DP</a>
       <a href="myp4-5/frameworks.html">Frameworks</a>
       <a href="appendix-citations.html">MLA 9 &amp; appendix</a>
     </div>
+    <p style="margin:0;font-family:var(--body);font-size:13px;letter-spacing:0;text-transform:none">Independent teacher resource. Not affiliated with or endorsed by the International Baccalaureate.</p>
     <span id="visits" hidden></span>
   </div>
 </footer>
