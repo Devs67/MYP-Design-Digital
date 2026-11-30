@@ -16,6 +16,7 @@ var MYP_SEARCH_INDEX = [
   { t:"Summative Assessments — MYP 1–2", d:"Current-unit summative task materials for MYP 1 & 2.", grade:"MYP 1–2", href:"myp1-2/sa.html", badge:"SA", tone:"ink" },
   { t:"Criterion A — MYP 1 & 2", d:"Task-specific clarification for Criterion A, Years 1–2.", grade:"MYP 1–2", href:"myp1-2/criterion-a.html", badge:"A", tone:"a" },
   { t:"Criterion B — MYP 1 & 2", d:"Developing ideas, Years 1–2: slides for strand i (specifications and success criteria) and strand ii (developing design ideas, MYP 2).", grade:"MYP 1–2", href:"myp1-2/criterion-b.html", badge:"B", tone:"b" },
+  { t:"MYP 2 FA 4 · Testing and evaluating sensor systems", d:"Formative task for Criterion D: the four strands, testing methods and a smart plant waterer case study. Marks itself, one try, saves a PDF.", grade:"MYP 1–2", href:"myp1-2/criterion-d-fa4-sensors.html", badge:"FA", tone:"amber" },
 
   { t:"Criterion guides", d:"Criteria A–D hub for MYP 3, with strand tags per resource.", grade:"MYP 3", href:"myp3/index.html", badge:"3", tone:"b" },
   { t:"Criterion A — MYP 3", d:"Task-specific clarification across all four strands of Criterion A.", grade:"MYP 3", href:"myp3/criterion-a.html", badge:"A", tone:"a" },
