@@ -7,7 +7,7 @@
 <script>(function(){try{var m=/[?&]theme=(dark|light)\b/.exec(location.search);var t=m?m[1]:((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');if(t==='dark')document.documentElement.classList.add('dark');}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#14303C; --paper:#F2F5F6; --card:#FFF;
@@ -85,81 +85,94 @@ footer{margin-top:16px;padding:28px 0 54px;border-top:1px solid var(--rule);
 .sec__sub{margin:0 0 22px;color:var(--slate);max-width:70ch}
 #myp1-3,#myp4-5,.tscp,.trow{scroll-margin-top:84px}
 
-/* ===== MYP 4 & 5 TSC (built from the Figma "Digital — TSC" page) ===== */
-:root{
-  --a:#12707F; --b:#96700A; --c:#38722C; --d:#B23A2E;
-  --a-tint:#E4F1F3; --b-tint:#F6EFDD; --c-tint:#E6F0E3; --d-tint:#F8E9E6;
-}
-[data-crit="a"]{--cc:var(--a);--cc-tint:var(--a-tint)}
-[data-crit="b"]{--cc:var(--b);--cc-tint:var(--b-tint)}
-[data-crit="c"]{--cc:var(--c);--cc-tint:var(--c-tint)}
-[data-crit="d"]{--cc:var(--d);--cc-tint:var(--d-tint)}
+/* ===== MYP 4 & 5 TSC (matches the Figma "Digital — TSC" page) =====
+   Colours, type and spacing are copied from Figma. The block keeps its light
+   Figma look in dark mode too, so the sheet reads the same on every device. */
+#myp4-5{--crimson:#C70F52;--tink:#12141A;--pinkrule:#EBABC2;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+#myp4-5{background:#fff;color:var(--tink);padding:clamp(28px,4vw,64px) 0}
+[data-crit="a"]{--cc:#2B66D6;--cc-dk:#214DA1;--cc-bt:#1E4796;--cc-st:#EAF0FB;--cc-1:#F4F7FD;--cc-2:#ECF1FB;--cc-3:#E1EAF9;--cc-top:#D5E0F7;--cc-h1:#DBE5F8;--cc-h2:#D3DFF6;--cc-h3:#C8D7F4;--cc-zbg:#F7F9FD;--cc-zbd:#B5C9F1}
+[data-crit="b"]{--cc:#784DCC;--cc-dk:#5A3A99;--cc-bt:#54368F;--cc-st:#F2EDFA;--cc-1:#F8F6FC;--cc-2:#F3EFFA;--cc-3:#ECE6F8;--cc-top:#E4DBF5;--cc-h1:#E8E1F6;--cc-h2:#E3DAF4;--cc-h3:#DCD1F2;--cc-zbg:#FAF8FD;--cc-zbd:#D0C1ED}
+[data-crit="c"]{--cc:#D9701A;--cc-dk:#A35413;--cc-bt:#984F12;--cc-st:#FBF1E8;--cc-1:#FDF8F4;--cc-2:#FCF2EA;--cc-3:#FAEBDF;--cc-top:#F7E2D1;--cc-h1:#F8E7D8;--cc-h2:#F7E1CF;--cc-h3:#F5DAC3;--cc-zbg:#FDF9F6;--cc-zbd:#F2CDAF}
+[data-crit="d"]{--cc:#178F61;--cc-dk:#116B49;--cc-bt:#106444;--cc-st:#E8F4EF;--cc-1:#F3F9F7;--cc-2:#EAF5F1;--cc-3:#DFEFE9;--cc-top:#D1E9DF;--cc-h1:#D8ECE4;--cc-h2:#CEE7DE;--cc-h3:#C3E2D6;--cc-zbg:#F6FBF9;--cc-zbd:#AED8C8}
+#myp4-5 p{margin:0}
 
-.howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}
-.howto > div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px 18px}
-.howto .n{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--amber);margin:0}
-.howto h3{font-family:var(--display);font-weight:600;font-size:18px;margin:4px 0 6px}
-.howto p{margin:0;font-size:14px;line-height:1.55;color:var(--slate)}
+.t45head{display:flex;flex-direction:column;gap:12px;margin-bottom:40px}
+.t45head .eb{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.t45head h2{font-size:clamp(34px,5.2vw,64px);font-weight:800;line-height:1.125;letter-spacing:-.01em;margin:0}
+.t45head .sub{font-size:clamp(16px,1.6vw,20px);line-height:1.5}
 
-.ctabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
-.ctab{display:block;text-decoration:none;color:var(--ink);background:var(--card);
-  border:1px solid var(--rule);border-top:4px solid var(--cc);border-radius:12px;padding:13px 16px 14px}
-.ctab:hover{border-color:var(--cc)}
-.ctab[aria-selected="true"]{background:var(--cc);border-color:var(--cc);color:var(--card)}
-.ctab__eb{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;opacity:.85}
-.ctab b{display:block;font-family:var(--display);font-weight:600;font-size:18px;line-height:1.25;margin:3px 0 6px}
-.ctab__list{display:flex;flex-direction:column;font-size:12.5px;line-height:1.55}
-.ctab__list i{font-style:normal;font-family:var(--mono);font-size:11px;opacity:.8;display:inline-block;min-width:24px}
+.howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:40px}
+.howto > div{background:#fff;border:1px solid var(--pinkrule);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.howto .n{font-size:28px;font-weight:800;line-height:1.2;color:var(--crimson)}
+.howto h3{font-size:18px;font-weight:700;line-height:24px;margin:0}
+.howto > div > p:last-child{font-size:14px;line-height:21px}
 
-.tscp{margin-bottom:30px}
-.tscp__head{display:flex;gap:18px;align-items:center;background:var(--cc);color:var(--card);
-  border-radius:12px;padding:16px 22px;margin-bottom:8px}
-.tscp__letter{font-family:var(--display);font-weight:700;font-size:56px;line-height:1}
-.tscp__meta{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;margin:0;opacity:.9}
-.tscp__head h3{font-family:var(--display);font-weight:600;font-size:clamp(22px,3vw,30px);line-height:1.15;margin:2px 0 0}
+.ctabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:40px}
+.ctab{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#fff;background:var(--cc);
+  border-radius:14px;padding:24px;-webkit-tap-highlight-color:transparent}
+.ctab:hover{filter:brightness(1.06)}
+.ctab:focus-visible{outline:3px solid var(--tink);outline-offset:3px}
+.ctab[aria-selected="true"]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--cc)}
+.ctab__eb{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.ctab b{display:block;font-size:24px;font-weight:700;line-height:30px}
+.ctab__list{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:500;line-height:20px}
+.ctab__list i{font-style:normal;margin-right:.5em}
+
+.tscp{margin-bottom:40px}
+.tscp__head{display:flex;gap:28px;align-items:center;background:var(--cc);color:#fff;border-radius:16px;padding:28px 32px;margin-bottom:8px}
+.tscp__letter{font-size:88px;font-weight:800;line-height:1}
+.tscp__head > div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.tscp__meta{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.tscp__head h3{font-size:clamp(26px,3vw,40px);font-weight:800;line-height:1.15;margin:0}
+.tscp__key{font-size:15px;font-weight:500;line-height:22px}
 
 .tgrid{display:flex;flex-direction:column;gap:8px}
-.trow{display:grid;grid-template-columns:190px repeat(4,minmax(0,1fr));gap:8px}
-.trow--head span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
-  padding:9px 12px;border-radius:7px;background:var(--cc-tint);color:var(--ink)}
-.trow--head span:first-child{background:none;color:var(--cc);padding-left:4px}
-.trow--head span.top{background:var(--cc);color:var(--card)}
-.tstrand{background:var(--cc-tint);border-radius:12px;padding:14px 16px}
-.tstrand p{margin:0}
-.tstrand__id{font-family:var(--display);font-weight:700;font-size:28px;line-height:1.1;color:var(--cc)}
-.tstrand__name{font-weight:600;line-height:1.3;margin:4px 0 6px !important}
-.tstrand__obj{font-size:12.5px;line-height:1.45;color:var(--slate)}
-.tcell{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 13px;
-  display:flex;flex-direction:column;gap:8px;min-width:0}
-.tcell p{margin:0}
-.tcell--top{border:2px solid var(--cc)}
-.tcell--zero{grid-column:2 / -1;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
-.tcell__band{display:none;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--cc)}
-.pills{display:flex;flex-wrap:wrap;gap:5px}
-.pill{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
-  background:var(--cc);color:var(--card);padding:3px 9px;border-radius:99px;line-height:1.5}
-.ib{border:1.5px solid var(--cc);border-radius:7px;padding:8px 10px;background:var(--card)}
-.ib p:last-child{font-size:13px;line-height:1.45;font-weight:600}
-.ib--none p:last-child{font-weight:400;font-style:italic;color:var(--slate);font-size:12.5px}
-.lab{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--slate);margin:0 0 2px !important}
+.trow{display:grid;grid-template-columns:232px repeat(4,minmax(0,1fr));gap:8px}
+.trow--head span{font-size:16px;font-weight:700;color:var(--cc-bt);padding:12px 16px;border-radius:10px}
+.trow--head span:nth-child(2){background:var(--cc-h1)}
+.trow--head span:nth-child(3){background:var(--cc-h2)}
+.trow--head span:nth-child(4){background:var(--cc-h3)}
+.trow--head span:first-child{background:none;color:var(--cc);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:12px 0 12px 4px}
+.trow--head span.top{background:var(--cc);color:#fff}
+.tstrand{background:var(--cc-st);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tstrand__id{font-size:30px;font-weight:800;line-height:1.2;color:var(--cc)}
+.tstrand__name{font-size:16px;font-weight:700;line-height:21px}
+.tstrand__obj{font-size:12px;line-height:17px}
+.trow--zero .tstrand{padding:14px 18px;gap:4px;justify-content:center}
+.trow--zero .tstrand__name{line-height:1.2}
+.tcell{border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0;background:var(--cc-1)}
+.trow > .tcell:nth-child(3){background:var(--cc-2)}
+.trow > .tcell:nth-child(4){background:var(--cc-3)}
+.trow > .tcell.tcell--top{background:var(--cc-top);border:2px solid var(--cc);padding:14px}
+.tcell--zero{grid-column:2 / -1;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center;
+  background:var(--cc-zbg);border:1px solid var(--cc-zbd)}
+.tcell--zero > div:last-child{display:flex;flex-direction:column;gap:4px}
+.tcell__band{display:none;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cc-bt)}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
+  background:var(--crimson);color:#fff;padding:4px 10px;border-radius:999px;line-height:normal}
+.ib{background:#fff;border:1.5px solid var(--cc);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.ib p:last-child{font-size:13px;font-weight:600;line-height:19px}
+.ib--none p:last-child{font-size:12px;font-weight:400;font-style:italic;line-height:18px;color:var(--cc-dk)}
+.lab{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:normal;color:var(--cc-dk)}
 .ib .lab{color:var(--cc)}
-.tsc{font-size:14px;line-height:1.55}
-.ct{color:var(--cc);font-weight:600}
-.ib .ct{font-weight:700}
-.must{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
-.must b{font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.11em;text-transform:uppercase;color:var(--cc);margin-right:2px}
-.chip{font-size:11.5px;line-height:1.4;border:1px solid var(--cc);border-radius:7px;padding:2px 7px;background:var(--card)}
+.tsc{font-size:14px;line-height:21px}
+.ct{color:var(--crimson);font-weight:700}
+.ib .ct{font-weight:800}
+.must{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.must b{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cc-dk);white-space:nowrap}
+.chip{font-size:11px;font-weight:500;line-height:normal;color:#1C1F26;background:#fff;border:1px solid var(--cc);border-radius:6px;padding:4px 8px;white-space:nowrap}
 
-.gloss__title{font-family:var(--display);font-weight:600;font-size:clamp(20px,2.6vw,26px);margin:6px 0 6px}
-.gloss__note{margin:0 0 14px;font-size:14px;color:var(--slate);max-width:90ch}
-.gloss{--cc:var(--amber);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.gcard{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px 18px}
-.gcard__h{font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;margin:0 0 10px;color:var(--ink)}
+.gloss__title{font-size:clamp(22px,2.4vw,28px);font-weight:700;line-height:1.2;margin:0 0 16px}
+.gloss__note{font-size:14px;line-height:21px;margin:0 0 16px !important}
+.gloss{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.gcard{background:#fff;border:1px solid var(--pinkrule);border-radius:14px;padding:20px}
+.gcard__h{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:0 0 12px !important}
 .gcard dl{margin:0}
-.gcard dt{margin:12px 0 4px}
+.gcard dt{margin:12px 0 6px}
 .gcard dt:first-child{margin-top:0}
-.gcard dd{margin:0;font-size:13.5px;line-height:1.5;color:var(--slate)}
-.gloss__zero{font-size:13.5px;font-style:italic;color:var(--slate);margin:16px 0 0}
+.gcard dd{margin:0;font-size:13px;line-height:19px}
+.gloss__zero{font-size:14px;line-height:20px;font-style:italic;margin:40px 0 0 !important}
 
 @media (max-width:1100px){
   .trow{grid-template-columns:1fr;gap:6px}
@@ -167,14 +180,17 @@ footer{margin-top:16px;padding:28px 0 54px;border-top:1px solid var(--rule);
   .tgrid{gap:18px}
   .tcell__band{display:block}
   .tcell--zero{grid-column:auto;grid-template-columns:1fr;gap:10px}
-  .gloss{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ctabs,.gloss{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:760px){
   .howto{grid-template-columns:1fr}
-  .ctabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ctabs{gap:10px}
+  .ctab{padding:16px}
+  .ctab b{font-size:18px;line-height:23px}
   .ctab__list{display:none}
-  .tscp__head{padding:14px 16px;gap:14px}
-  .tscp__letter{font-size:44px}
+  .tscp__head{padding:18px 18px;gap:16px}
+  .tscp__letter{font-size:56px}
+  .tscp__key{font-size:13px;line-height:19px}
   .gloss{grid-template-columns:1fr}
 }
 </style>
@@ -240,14 +256,17 @@ footer{margin-top:16px;padding:28px 0 54px;border-top:1px solid var(--rule);
 
 <section class="sec" id="myp4-5">
   <div class="wrap">
-    <p class="eyebrow">MYP 4 &amp; 5 &middot; Criteria A&ndash;D</p>
-    <h2 class="sec__h">MYP 4 &amp; 5</h2>
-    <p class="sec__sub">Built on the IB Year 5 descriptors. MYP 4 is assessed against the Year 5 rubric.</p>
+  <div class="sheet">
+    <div class="t45head">
+      <p class="eb">Sreenidhi International School &nbsp;&middot;&nbsp; MYP Design</p>
+      <h2>Task-Specific Clarifications</h2>
+      <p class="sub">MYP 4 &amp; MYP 5 &nbsp;&middot;&nbsp; Criteria A&ndash;D &nbsp;&middot;&nbsp; Built on the IB Year 5 descriptors (MYP 4 is assessed against the Year 5 rubric).</p>
+    </div>
 
     <div class="howto">
-      <div><p class="n">1</p><h3>Find your strand</h3><p>Each criterion has four rows, strands i to iv. Work on one row at a time.</p></div>
-      <div><p class="n">2</p><h3>Read left &rarr; right</h3><p>Columns are the bands 1&ndash;2, 3&ndash;4, 5&ndash;6, 7&ndash;8. Compare a cell with the one to its left: the new words are what lifts the work up a band. On a phone the bands stack, so compare with the one above.</p></div>
-      <div><p class="n">3</p><h3>How each cell works</h3><p>The boxed, bold text is the official IB Year 5 descriptor. Below it is our task-specific clarification. Coloured words and pills are the command terms. &ldquo;Must show&rdquo; labels are evidence the clarification requires.</p></div>
+      <div><p class="n">1</p><h3>Find your strand</h3><p>Each criterion page has four rows &mdash; strands i to iv. Work on one row at a time.</p></div>
+      <div><p class="n">2</p><h3>Read left &rarr; right</h3><p>Columns are the bands 1&ndash;2, 3&ndash;4, 5&ndash;6, 7&ndash;8. Compare a cell with the one to its left: the new words are what lifts the work up a band.</p></div>
+      <div><p class="n">3</p><h3>How each cell works</h3><p>The boxed, bold text is the official IB Year 5 descriptor. Below it is our task-specific clarification. Crimson words and pills are the command terms. &ldquo;Must show&rdquo; labels are evidence the clarification requires.</p></div>
     </div>
 
 <!-- TSC45 START: generated from the Figma "Digital — TSC" page; edit the data, not this block -->
@@ -258,7 +277,7 @@ footer{margin-top:16px;padding:28px 0 54px;border-top:1px solid var(--rule);
 <a class="ctab" href="#tsc-d" id="tsctab-d" data-crit="d" role="tab"><span class="ctab__eb">Criterion D</span><b>Evaluating</b><span class="ctab__list"><span><i>i</i> Testing methods</span><span><i>ii</i> Evaluating success</span><span><i>iii</i> Improvements</span><span><i>iv</i> Impact on client</span></span></a>
 </div>
 <div class="tscp" id="tsc-a" data-crit="a" role="tabpanel" aria-labelledby="tsctab-a">
-<div class="tscp__head"><span class="tscp__letter" aria-hidden="true">A</span><div><p class="tscp__meta">Criterion A &middot; Maximum 8 &middot; MYP 4 &amp; 5</p><h3>Inquiring &amp; analysing</h3></div></div>
+<div class="tscp__head"><span class="tscp__letter" aria-hidden="true">A</span><div><p class="tscp__meta">Criterion A &nbsp;&middot;&nbsp; Maximum 8 &nbsp;&middot;&nbsp; MYP 4 &amp; 5</p><h3>Inquiring &amp; analysing</h3><p class="tscp__key">Boxed bold text = IB Year 5 descriptor &nbsp;&middot;&nbsp; Below = our task-specific clarification &nbsp;&middot;&nbsp; Crimson = command term</p></div></div>
 <div class="tgrid">
 <div class="trow trow--head" aria-hidden="true"><span>Strand</span><span>Band 1&ndash;2</span><span>Band 3&ndash;4</span><span>Band 5&ndash;6</span><span class="top">Band 7&ndash;8</span></div>
 <div class="trow trow--zero"><div class="tstrand"><p class="tstrand__id">0</p><p class="tstrand__name">Level 0</p></div>
@@ -402,7 +421,7 @@ footer{margin-top:16px;padding:28px 0 54px;border-top:1px solid var(--rule);
 </div>
 </div>
 <div class="tscp" id="tsc-b" data-crit="b" role="tabpanel" aria-labelledby="tsctab-b">
-<div class="tscp__head"><span class="tscp__letter" aria-hidden="true">B</span><div><p class="tscp__meta">Criterion B &middot; Maximum 8 &middot; MYP 4 &amp; 5</p><h3>Developing ideas</h3></div></div>
+<div class="tscp__head"><span class="tscp__letter" aria-hidden="true">B</span><div><p class="tscp__meta">Criterion B &nbsp;&middot;&nbsp; Maximum 8 &nbsp;&middot;&nbsp; MYP 4 &amp; 5</p><h3>Developing ideas</h3><p class="tscp__key">Boxed bold text = IB Year 5 descriptor &nbsp;&middot;&nbsp; Below = our task-specific clarification &nbsp;&middot;&nbsp; Crimson = command term</p></div></div>
 <div class="tgrid">
 <div class="trow trow--head" aria-hidden="true"><span>Strand</span><span>Band 1&ndash;2</span><span>Band 3&ndash;4</span><span>Band 5&ndash;6</span><span class="top">Band 7&ndash;8</span></div>
 <div class="trow trow--zero"><div class="tstrand"><p class="tstrand__id">0</p><p class="tstrand__name">Level 0</p></div>
@@ -538,7 +557,7 @@ footer{margin-top:16px;padding:28px 0 54px;border-top:1px solid var(--rule);
 </div>
 </div>
 <div class="tscp" id="tsc-c" data-crit="c" role="tabpanel" aria-labelledby="tsctab-c">
-<div class="tscp__head"><span class="tscp__letter" aria-hidden="true">C</span><div><p class="tscp__meta">Criterion C &middot; Maximum 8 &middot; MYP 4 &amp; 5</p><h3>Creating the solution</h3></div></div>
+<div class="tscp__head"><span class="tscp__letter" aria-hidden="true">C</span><div><p class="tscp__meta">Criterion C &nbsp;&middot;&nbsp; Maximum 8 &nbsp;&middot;&nbsp; MYP 4 &amp; 5</p><h3>Creating the solution</h3><p class="tscp__key">Boxed bold text = IB Year 5 descriptor &nbsp;&middot;&nbsp; Below = our task-specific clarification &nbsp;&middot;&nbsp; Crimson = command term</p></div></div>
 <div class="tgrid">
 <div class="trow trow--head" aria-hidden="true"><span>Strand</span><span>Band 1&ndash;2</span><span>Band 3&ndash;4</span><span>Band 5&ndash;6</span><span class="top">Band 7&ndash;8</span></div>
 <div class="trow trow--zero"><div class="tstrand"><p class="tstrand__id">0</p><p class="tstrand__name">Level 0</p></div>
@@ -673,7 +692,7 @@ footer{margin-top:16px;padding:28px 0 54px;border-top:1px solid var(--rule);
 </div>
 </div>
 <div class="tscp" id="tsc-d" data-crit="d" role="tabpanel" aria-labelledby="tsctab-d">
-<div class="tscp__head"><span class="tscp__letter" aria-hidden="true">D</span><div><p class="tscp__meta">Criterion D &middot; Maximum 8 &middot; MYP 4 &amp; 5</p><h3>Evaluating</h3></div></div>
+<div class="tscp__head"><span class="tscp__letter" aria-hidden="true">D</span><div><p class="tscp__meta">Criterion D &nbsp;&middot;&nbsp; Maximum 8 &nbsp;&middot;&nbsp; MYP 4 &amp; 5</p><h3>Evaluating</h3><p class="tscp__key">Boxed bold text = IB Year 5 descriptor &nbsp;&middot;&nbsp; Below = our task-specific clarification &nbsp;&middot;&nbsp; Crimson = command term</p></div></div>
 <div class="tgrid">
 <div class="trow trow--head" aria-hidden="true"><span>Strand</span><span>Band 1&ndash;2</span><span>Band 3&ndash;4</span><span>Band 5&ndash;6</span><span class="top">Band 7&ndash;8</span></div>
 <div class="trow trow--zero"><div class="tstrand"><p class="tstrand__id">0</p><p class="tstrand__name">Level 0</p></div>
@@ -823,6 +842,7 @@ footer{margin-top:16px;padding:28px 0 54px;border-top:1px solid var(--rule);
 </div>
 <p class="gloss__zero">Level 0 on every criterion: &ldquo;The student does not reach a standard described by any of the descriptors below.&rdquo;</p>
 <!-- TSC45 END -->
+  </div>
   </div>
 </section>
 
