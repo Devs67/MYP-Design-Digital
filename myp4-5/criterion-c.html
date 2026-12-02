@@ -1655,6 +1655,31 @@
     update();
   });
 
+  // live doc/file preview — the Google iframe only loads on first click
+  document.querySelectorAll('[data-preview-btn]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var wrap = btn.closest ? btn.closest('.tplwrap') : null;
+      if(!wrap) return;
+      var panel = wrap.querySelector('[data-preview-panel]');
+      var label = btn.querySelector('[data-preview-label]');
+      if(!panel) return;
+      var opening = panel.hidden;
+      if(opening){
+        var frame = panel.querySelector('[data-preview-frame]');
+        var id = btn.getAttribute('data-doc-id');
+        var kind = btn.getAttribute('data-preview-kind');
+        var base = kind === 'file' ? 'https://drive.google.com/file/d/' : 'https://docs.google.com/document/d/';
+        if(frame && id && !frame.getAttribute('src')){
+          frame.setAttribute('src', base + id + '/preview');
+        }
+      }
+      panel.hidden = !opening;
+      btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+      if(label) label.textContent = opening ? 'Hide preview' : 'Preview';
+    });
+  });
+
+
   // back-to-top with scroll progress ring
   (function(){
     var btn = document.getElementById('totop');
