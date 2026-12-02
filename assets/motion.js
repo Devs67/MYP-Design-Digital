@@ -4,7 +4,7 @@
    vendor/gsap/gsap.min.js and its two plugins. Never loaded under
    prefers-reduced-motion or on FA pages (see theme.js).
 
-     1  Light / Dark: the sun morphs into the moon and back
+     1  theme switch: the sun morphs into the moon and back as the knob slides
      2  Checklist tick: the tick draws itself into the box
      3  Strand steps: when every item for a step is ticked, the
         step number becomes a drawn check (strand workspace only)
@@ -54,7 +54,9 @@
               'M2 12h2', 'M20 12h2', 'm6.34 17.66-1.41 1.41', 'm19.07 4.93-1.41 1.41'];
 
   function morphTheme(btn, toDark){
-    var ic = btn.querySelector('.myp-icon');
+    // the knob holds a sun and a moon; CSS shows the one for the current theme
+    var icons = btn.querySelectorAll('.myp-icon'), ic = null, i;
+    for(i = 0; i < icons.length; i++){ if(icons[i].offsetWidth){ ic = icons[i]; break; } }
     if(!ic) return;
     var size = ic.offsetWidth || 20;
     var s = icon24(size, 'myp-morph');
@@ -64,10 +66,13 @@
     s.appendChild(rays);
     s.appendChild(core);
     s.style.flex = '0 0 ' + size + 'px';
-    ic.style.display = 'none';
+    for(i = 0; i < icons.length; i++) icons[i].style.display = 'none';
     btn.insertBefore(s, ic);
 
-    function done(){ drop(s); ic.style.display = ''; }
+    function done(){
+      drop(s);
+      for(var k = 0; k < icons.length; k++) icons[k].style.display = '';
+    }
     var tl = g.timeline({ onComplete: done, onInterrupt: done });
     var rs = rays.childNodes;
     if(toDark){
@@ -82,12 +87,14 @@
     }
   }
 
-  // capture phase: runs before theme.js flips aria-pressed
+  // capture phase: runs before theme.js switches the theme, so the icon
+  // starts from the current one while the knob slides across (glass.css)
   document.addEventListener('click', function(e){
     try {
-      var b = closest(e.target, '[data-theme-set]');
-      if(!b || b.getAttribute('aria-pressed') === 'true') return;
-      morphTheme(b, b.getAttribute('data-theme-set') === 'dark');
+      var b = closest(e.target, '[data-theme-toggle]');
+      if(!b) return;
+      var knob = b.querySelector('.myp-theme-switch__knob') || b;
+      morphTheme(knob, !document.documentElement.classList.contains('dark'));
     } catch(err){}
   }, true);
 

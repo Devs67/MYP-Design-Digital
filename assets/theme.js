@@ -49,11 +49,13 @@
     }
   }
 
+  // the theme switch: one button, on = dark (glass.css slides the knob)
   function syncThemeButtons(){
-    var mode = currentTheme();
-    var btns = document.querySelectorAll('[data-theme-set]');
-    for(var i=0;i<btns.length;i++){
-      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-theme-set') === mode ? 'true' : 'false');
+    var dark = currentTheme() === 'dark';
+    var sw = document.querySelectorAll('[data-theme-toggle]');
+    for(var i=0;i<sw.length;i++){
+      sw[i].setAttribute('aria-checked', dark ? 'true' : 'false');
+      sw[i].setAttribute('title', dark ? 'Switch to light mode' : 'Switch to dark mode');
     }
   }
 
@@ -357,11 +359,9 @@
     var themeBtn = document.getElementById('themeBtn');
     if(themeBtn) themeBtn.addEventListener('click', toggleTheme);
 
-    var setBtns = document.querySelectorAll('[data-theme-set]');
-    for(var t = 0; t < setBtns.length; t++){
-      (function(btn){
-        btn.addEventListener('click', function(){ setTheme(btn.getAttribute('data-theme-set')); });
-      })(setBtns[t]);
+    var switches = document.querySelectorAll('[data-theme-toggle]');
+    for(var t = 0; t < switches.length; t++){
+      switches[t].addEventListener('click', function(){ toggleTheme(); });
     }
     syncThemeButtons();
 

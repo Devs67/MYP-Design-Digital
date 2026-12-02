@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Appendix, Citations &amp; Bibliography — MYP Design</title>
-<script>(function(){try{var m=/[?&]theme=(dark|light)\b/.exec(location.search);var t=m?m[1]:((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');if(t==='dark')document.documentElement.classList.add('dark');}catch(e){}})();</script>
+<script>(function(){try{var m=/[?&]theme=(dark|light)\b/.exec(location.search);var t=m?m[1]:'light';if(t==='dark')document.documentElement.classList.add('dark');}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -123,10 +123,7 @@
   <a class="myp-tool" href="index.html"><span class="myp-icon myp-icon--house" aria-hidden="true"></span>Home</a>
   <button type="button" class="myp-tool" data-search-open><span class="myp-icon myp-icon--search" aria-hidden="true"></span>Search</button>
   <a class="myp-tool" href="myp4-5/teacher.html"><span class="myp-icon myp-icon--users" aria-hidden="true"></span>Design Team</a>
-  <div class="myp-theme-toggle" role="group" aria-label="Colour theme">
-    <button type="button" data-theme-set="light" aria-pressed="true"><span class="myp-icon myp-icon--sun" aria-hidden="true"></span>Light</button>
-    <button type="button" data-theme-set="dark" aria-pressed="false"><span class="myp-icon myp-icon--moon" aria-hidden="true"></span>Dark</button>
-  </div>
+  <button type="button" class="myp-theme-switch" data-theme-toggle role="switch" aria-checked="false" aria-label="Dark mode" title="Switch to dark mode"><span class="myp-theme-switch__knob" aria-hidden="true"><span class="myp-icon myp-icon--sun"></span><span class="myp-icon myp-icon--moon"></span></span></button>
 </nav>
 
 <header class="myp-hero">

@@ -77,7 +77,7 @@
     $$('a.myp-tool', tools).forEach(function(a){
       if(/teacher\.html$/.test(a.getAttribute('href') || '')){ a.className = 'sw-toplink'; topTools.appendChild(a); }
     });
-    var toggle = $('.myp-theme-toggle', tools);
+    var toggle = $('.myp-theme-switch', tools);
     if(toggle) topTools.appendChild(toggle);
   }
   var oldTop = $('header.topbar');

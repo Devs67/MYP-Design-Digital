@@ -380,6 +380,27 @@ a:hover{color:var(--myp-interaction-hover)}
 /* the selected mode reads as a raised chip, so the control shows which is on */
 .myp-theme-toggle button[aria-pressed="true"]{color:var(--myp-text);background:var(--myp-surface);
   box-shadow:0 0 0 1px var(--myp-border)}
+/* colour theme: one switch. The knob carries a sun (light, left) or a moon
+   (dark, right); motion.js morphs one into the other as the knob slides. */
+.myp-theme-switch{position:relative;flex:0 0 auto;align-self:center;width:64px;height:36px;padding:0;
+  border:1px solid var(--myp-glass-border);border-radius:var(--myp-radius-chip);
+  background:var(--myp-interaction-tint);color:var(--myp-interaction);cursor:pointer}
+.myp-theme-switch:hover{border-color:var(--myp-interaction)}
+.myp-theme-switch:focus-visible{outline:2px solid var(--myp-interaction);outline-offset:2px}
+.myp-theme-switch__knob{position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;
+  display:grid;place-items:center;background:var(--myp-surface);box-shadow:0 1px 4px rgba(40,98,174,.28)}
+:root.dark .myp-theme-switch__knob{transform:translateX(28px);box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.myp-theme-switch .myp-icon{width:18px;height:18px;flex:0 0 18px}
+.myp-theme-switch .myp-icon--moon,:root.dark .myp-theme-switch .myp-icon--sun{display:none}
+:root.dark .myp-theme-switch .myp-icon--moon{display:inline-block}
+.myp-theme-switch .myp-morph{width:18px;height:18px}
+@media (prefers-reduced-motion:no-preference){
+  .myp-theme-switch__knob{transition:transform .42s cubic-bezier(.34,1.36,.64,1)}
+}
+@media (forced-colors:active){
+  .myp-theme-switch{border-color:ButtonText}
+  .myp-theme-switch__knob{border:1px solid ButtonText}
+}
 @media (max-width:560px){
   .myp-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
   .myp-tools > .myp-tool{min-width:0;width:100%;padding:12px;gap:8px;white-space:normal;text-align:left}
@@ -594,22 +615,6 @@ footer > .wrap{width:100%}
   .grid > a.crit--dev:hover{border-color:var(--dev)}
 }
 
-/* welcome overlay */
-.wl{background:rgba(3,12,28,.36)}
-.wl__card{border:1px solid var(--myp-glass-border);border-top:1px solid var(--myp-glass-border);
-  border-radius:var(--myp-radius-card);background:var(--myp-surface);box-shadow:var(--myp-glass-shadow)}
-.wl__eyebrow,.wl__who{font-family:var(--myp-font-mono);font-size:var(--myp-eyebrow-size);letter-spacing:.06em}
-.wl__eyebrow{color:var(--myp-muted)}
-.wl__who{color:var(--myp-accent)}
-.wl__title{font:500 clamp(30px,5.5vw,44px)/1.1 var(--myp-font-display);letter-spacing:-.035em}
-.wl__rule{background:var(--myp-accent)}
-.wl__quote{font:400 clamp(19px,3.2vw,24px)/1.45 var(--myp-font-display);font-style:normal;letter-spacing:-.01em}
-.wl__btn{font:500 var(--myp-label-size)/var(--myp-label-line) var(--myp-font-body);letter-spacing:0;text-transform:none;
-  min-height:46px;padding:12px 32px;border-radius:var(--myp-radius-button);
-  border:1px solid var(--myp-text);background:var(--myp-text);color:var(--myp-surface)}
-.wl__btn:hover{background:var(--myp-interaction);border-color:var(--myp-interaction);color:var(--myp-surface)}
-.wl__x{border-radius:12px;width:36px;height:36px}
-.wl__x:hover{background:var(--myp-tint)}
 
 
 /* ============ 8  STRAND PAGES ============
@@ -1210,9 +1215,9 @@ a.myp-row--dev .myp-row__title{color:var(--dev)}
   box-shadow:inset 0 0 0 1px var(--myp-interaction);font-weight:700}
 
 /* primary buttons: blue fill, white bold label; darker blue on hover and press */
-.myp-button--primary,.tpl__btn,.sync__btn,.qm__btn,.wl__btn{color:var(--myp-on-interaction);background:var(--myp-interaction);
+.myp-button--primary,.tpl__btn,.sync__btn,.qm__btn{color:var(--myp-on-interaction);background:var(--myp-interaction);
   border-color:var(--myp-interaction);font-weight:700}
-.myp-button--primary:hover,.myp-button--primary:active,.tpl__btn:hover,.sync__btn:hover,.qm__btn:hover,.wl__btn:hover{
+.myp-button--primary:hover,.myp-button--primary:active,.tpl__btn:hover,.sync__btn:hover,.qm__btn:hover{
   color:var(--myp-on-interaction);background:var(--myp-interaction-hover);border-color:var(--myp-interaction-hover);box-shadow:none}
 
 /* secondary buttons: blue tint fill, blue text */

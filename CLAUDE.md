@@ -103,7 +103,7 @@ tools bar and panels are 84% (dark 82%), cards 76% (dark 70%), dialogs and long 
 screens, and there only on the header, tools bar, dialogs and Home cards. Cards inside a panel
 are translucent but not blurred themselves. Never blur more than about a dozen large layers.
 
-Selector groups (year tabs, Light / Dark, strand tabs, filter chips, segmented controls, the
+Selector groups (year tabs, MYP / DP, strand tabs, filter chips, segmented controls, the
 lesson app tabs) get a gliding pill from `assets/glide.js`, linked after `theme.js`. Mark a new
 group `data-glide`; the selected item is the child with `.on`, `.active`, `aria-pressed="true"`
 or `aria-current`. The page's own script still decides what is selected.
@@ -122,6 +122,14 @@ light fallback (`var(--myp-surface,#FFFFFF)`), because the downloaded copy canno
 
 Icons: Lucide outline SVGs in `assets/icons/`, 20–24px, stroke 1.8, always beside a text label.
 See `assets/icons/README.md`.
+
+Colour theme (Dev, Dec 2026): every page starts light; the system dark setting is ignored.
+The head script reads only `?theme=dark|light`, which `theme.js` adds to links so a choice
+carries between pages. The control is one switch (`.myp-theme-switch`, `data-theme-toggle`,
+`role="switch"`): its knob carries a sun on the left (light) or a moon on the right (dark) and
+slides across, an approved exception to the text-label rule (the switch is labelled "Dark
+mode" for screen readers). Exception: `myp1-2/criterion-d-fa-quiz.html` keeps its own theme
+script, which still follows the system setting.
 
 `color-mix()` needs an `rgba()` fallback (iOS 16.1 and older). Pair `backdrop-filter` and
 `mask-image` with their `-webkit-` versions.
@@ -147,7 +155,7 @@ Exceptions, approved by Dev (`glass.css` sections 16 and 17). Nothing else may b
 
 - Small icons (24–32px) may morph their shape and draw their stroke, 500 ms or less (Dev,
   Dec 2026). This is `assets/motion.js` on GSAP MorphSVG and DrawSVG, self-hosted in
-  `assets/vendor/gsap/` (GSAP 3.13, free standard licence). It does the sun / moon toggle, the
+  `assets/vendor/gsap/` (GSAP 3.13, free standard licence). It does the sun / moon morph in the theme switch, the
   checklist tick drawing itself, and a strand step's number turning into a check once every
   item for that step is ticked. `theme.js` loads GSAP and `motion.js` when the page is idle;
   it skips them under reduced motion and on any page whose file name has "fa" as a word, so
