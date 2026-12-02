@@ -302,6 +302,36 @@
     .lc-dname { display: inline; }
   }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Blue glass skin (Dec 2026): page, type, panels and controls only.
+     The class colours in the grid, calendar and legend stay as they are. */
+  @media screen {
+    :root { --ink: #111111; --border: #94AACB; }
+    html { background: #F5F8FF url("assets/glass/backdrop-desktop-light.svg") center top / cover no-repeat fixed; }
+    body { background: transparent; font-family: "Work Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    h1, h2, .lc-month { letter-spacing: -.01em; }
+    .table-wrap, .assess-group, .lc-summary, .lc-grid { border-color: rgba(186, 206, 233, .82); border-radius: 16px; overflow: hidden;
+      box-shadow: 0 18px 50px rgba(40, 98, 174, .08); }
+    .table-wrap { overflow-x: auto; }
+    .lc { --today: #2862AE; --line: #BACEE9; --soft: #F5F8FF; }
+    .lc-btn { border-color: #2862AE; background: #E8F1FF; color: #2862AE; border-radius: 12px; font-weight: 700; }
+    .lc-btn:hover { background: #D6E6FF; color: #1D4D8A; border-color: #1D4D8A; }
+    .lc-btn.primary { background: #2862AE; border-color: #2862AE; color: #FFFFFF; }
+    .lc-btn.primary:hover { background: #1D4D8A; border-color: #1D4D8A; }
+    .lc-chip { border-radius: 999px; }
+    .lc-chip[aria-pressed="true"] { background: #E8F1FF; border-color: #2862AE; box-shadow: inset 0 0 0 1px #2862AE; color: #2862AE; }
+    .lc-day.today .lc-dnum { border-radius: 7px; }
+    .lc-les { border-radius: 10px; }
+    .lc-tick { border-radius: 6px; }
+    .lc-sheet { border-radius: 24px; padding: 24px; }
+    .lc-sheet textarea { border-radius: 12px; border-color: #94AACB; }
+    .lc-dow div, .a-slot, .lc-dmeta, .lc-time { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; }
+  }
+  @media screen and (max-width: 560px) { html { background-image: url("assets/glass/backdrop-mobile-light.svg"); } }
+</style>
 </head>
 <body>
 

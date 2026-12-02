@@ -78,6 +78,41 @@
     h1,h2{color:#000}
   }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Blue glass skin (Dec 2026): colours, type and corners only.
+     Layout, overlays and the task script are the page's own. Criterion D red marks the worked example. */
+  @media screen{
+    :root{--orange:#2862AE;--teal:#2862AE;--ink:#111111;--muted:#515D70;--line:#BACEE9;--bg:#F5F8FF;--card:rgba(255,255,255,.84);--warn:#B42318}
+    html{background:#F5F8FF url("../assets/glass/backdrop-desktop-light.svg") center top / cover no-repeat fixed}
+    body{background:transparent;font-family:"Work Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#344054}
+    h1,h2,h3{font-family:"Work Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);letter-spacing:-.01em}
+    .card{border-radius:16px;border-top-width:1px;border-color:rgba(186,206,233,.82);box-shadow:inset 0 4px 0 #2862AE,0 18px 50px rgba(40,98,174,.08)}
+    .card.example{box-shadow:inset 0 4px 0 #B23A2E,0 18px 50px rgba(40,98,174,.08)}
+    .topbar{background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(11px);backdrop-filter:blur(11px);border-bottom:1px solid rgba(186,206,233,.82)}
+    .topbar .t{color:#2862AE}
+    .pill{background:#E8F1FF;border-color:#BACEE9;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.75rem}
+    .pill.bad{background:#FDECEA}
+    button{border-radius:16px;border-color:#2862AE;background:#E8F1FF;color:#2862AE;font-weight:700}
+    button:hover{background:#D6E6FF;color:#1D4D8A;border-color:#1D4D8A}
+    button.primary{background:#2862AE;border-color:#2862AE;color:#FFFFFF}
+    button.primary:hover{background:#1D4D8A;border-color:#1D4D8A}
+    th{background:#E8F1FF}
+    th,td{border-color:#BACEE9}
+    .calc{background:#F5F8FF;border:1px solid #BACEE9;border-radius:12px;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+    .statement{background:#E8F1FF;border-color:#BACEE9;border-radius:12px}
+    textarea,input[type=text]{border-color:#94AACB;border-radius:12px}
+    textarea:focus,input:focus{outline:2px solid #2862AE;outline-offset:1px;border-color:#2862AE}
+    button:focus-visible{outline:2px solid #2862AE;outline-offset:2px}
+    textarea[readonly],input[readonly]{background:#EEF2F7}
+    .selfcheck{background:rgba(232,241,255,.7);border-radius:12px}
+    .banner{background:#E7F3EC;border-color:#8FC7A8;border-radius:12px}
+    .ov .box{border-radius:24px}
+  }
+  @media screen and (max-width:560px){html{background-image:url("../assets/glass/backdrop-mobile-light.svg")}}
+</style>
 </head>
 <body>
 

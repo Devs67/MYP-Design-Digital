@@ -39,6 +39,12 @@ link it the same way (`node design/link-glass.js` adds it to any page that lacks
 handoff it was built from is in `design/figma-export/`; the plan is `design/BUILD-BRIEF.md`.
 Quizzes, worksheets and teacher screens also link `assets/glass-tools.css` straight after
 it (section list at the top of that file).
+Exception: pages built with their own class names (`myp1-2/criterion-d-fa-quiz.html`,
+`myp1-2/criterion-d-fa4-sensors.html`, `myp4-5/fa4-evaluative-statements.html` and the timetable
+`tt-*.html`) do not link `glass.css`, because its `.topbar`, `.card`, `.q` and `.pill` rules would
+collide with theirs. Each ends its `<head>` with a "Blue glass skin" `<style>` that points the
+page's own colour variables at the token values and sets the fonts and corners. Their scripts
+are untouched.
 
 Tokens, light / dark (dark applies under `:root.dark`):
 

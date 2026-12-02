@@ -255,6 +255,59 @@
     .card, .q, .testcard { break-inside: avoid; border-color: #bbb; }
   }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Blue glass skin (Dec 2026): colours, type and corners only.
+     Layout, the theme button and the quiz script are the page's own. */
+  @media screen {
+    :root {
+      --bg: #F5F8FF; --grid: rgba(40, 98, 174, .06); --surface: rgba(255, 255, 255, .84); --surface-2: #F5F8FF;
+      --text: #111111; --muted: #515D70; --border: #BACEE9; --rule: #2862AE; --accent: #2862AE;
+      --accent-soft: #E8F1FF; --on-accent: #FFFFFF; --s2: #236B50; --s2-soft: #E7F3EC;
+      --ok: #236B50; --ok-bg: #E7F3EC; --bad: #B42318; --bad-bg: #FDECEA; --warn: #8A5B12; --warn-bg: #FBF3DD;
+      --quote: #2862AE; --focus: #2862AE; --radius: 12px;
+      --serif: "Work Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    :root[data-theme="dark"] {
+      --bg: #0B1220; --grid: rgba(146, 197, 255, .05); --surface: rgba(24, 37, 56, .82); --surface-2: #13203A;
+      --text: #F4F7FF; --muted: #B5C3D8; --border: #395474; --rule: #92C5FF; --accent: #92C5FF;
+      --accent-soft: #203955; --on-accent: #0B1220; --s2: #8BE3B5; --s2-soft: #15291F;
+      --ok: #8BE3B5; --ok-bg: #15291F; --bad: #FDA29B; --bad-bg: #2E1A1A; --warn: #F2D37A; --warn-bg: #2A2312;
+      --quote: #C4E0FF; --focus: #92C5FF;
+    }
+    html { background: #F5F8FF url("../assets/glass/backdrop-desktop-light.svg") center top / cover no-repeat fixed; }
+    :root[data-theme="dark"] { background-color: #0B1220; background-image: url("../assets/glass/backdrop-desktop-dark.svg"); }
+    body { background-color: transparent; font-size: 17px; line-height: 1.6; }
+    h1, h2, h3 { color: var(--text); letter-spacing: -.01em; }
+    .eyebrow, .part-label, .chip, .card h2.small, .context h2, .case h3 {
+      font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-weight: 500; font-size: 12px; letter-spacing: .1em; }
+    .card, .q, .testcard { border-radius: 16px; box-shadow: 0 18px 50px rgba(40, 98, 174, .08), inset 0 1px 0 rgba(255, 255, 255, .6); }
+    :root[data-theme="dark"] .card, :root[data-theme="dark"] .q, :root[data-theme="dark"] .testcard { box-shadow: 0 18px 50px rgba(0, 0, 0, .3); }
+    .btn { border-radius: 16px; }
+    .chip, .band { border-radius: 999px; }
+    .bar { border-radius: 999px; }
+    .progress { background: transparent; -webkit-backdrop-filter: blur(11px); backdrop-filter: blur(11px); }
+    .theme-btn { border-radius: 12px; font-weight: 700; color: var(--accent); }
+    a { font-weight: 700; }
+  }
+  @media screen and (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0B1220; --grid: rgba(146, 197, 255, .05); --surface: rgba(24, 37, 56, .82); --surface-2: #13203A;
+      --text: #F4F7FF; --muted: #B5C3D8; --border: #395474; --rule: #92C5FF; --accent: #92C5FF;
+      --accent-soft: #203955; --on-accent: #0B1220; --s2: #8BE3B5; --s2-soft: #15291F;
+      --ok: #8BE3B5; --ok-bg: #15291F; --bad: #FDA29B; --bad-bg: #2E1A1A; --warn: #F2D37A; --warn-bg: #2A2312;
+      --quote: #C4E0FF; --focus: #92C5FF;
+      background-color: #0B1220; background-image: url("../assets/glass/backdrop-desktop-dark.svg");
+    }
+    :root:not([data-theme="light"]) .card, :root:not([data-theme="light"]) .q, :root:not([data-theme="light"]) .testcard { box-shadow: 0 18px 50px rgba(0, 0, 0, .3); }
+  }
+  @media screen and (max-width: 560px) {
+    html { background-image: url("../assets/glass/backdrop-mobile-light.svg"); }
+    :root[data-theme="dark"] { background-image: url("../assets/glass/backdrop-mobile-dark.svg"); }
+  }
+</style>
 </head>
 <body>
 <div class="page">

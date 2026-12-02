@@ -169,6 +169,28 @@ footer{color:var(--mut);font-size:14px;padding:24px 0 48px}
 }
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Blue glass skin (Dec 2026): colours, type and corners only.
+   Layout, the board picture and the quiz script are the page's own. */
+@media screen{
+:root{--bg:transparent;--ink:#111111;--mut:#515D70;--line:#BACEE9;--tint:#E8F1FF;--teal:#2862AE;--teald:#1D4D8A;--ok:#236B50;--okbg:#E7F3EC;--bad:#B42318;--badbg:#FDECEA}
+html{background:#F5F8FF url("../assets/glass/backdrop-desktop-light.svg") center top / cover no-repeat fixed}
+body{font-family:"Work Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#344054}
+h1,h2,h3,h4{color:var(--ink)}
+.top h1,.top b{color:#fff}
+.top p{color:#E8F1FF}
+.card,.q{background:rgba(255,255,255,.84);border-color:rgba(186,206,233,.82);box-shadow:0 18px 50px rgba(40,98,174,.08),inset 0 1px 0 rgba(255,255,255,.6)}
+.bar{background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(11px);backdrop-filter:blur(11px);border-bottom-color:rgba(186,206,233,.82);box-shadow:0 3px 10px rgba(40,98,174,.08)}
+input,select,textarea,.seg,.mv{border-color:#94AACB}
+.btn{border-radius:16px}
+.btn:focus-visible,.mv:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #2862AE;outline-offset:2px}
+.seg input:focus-visible+span{outline:2px solid #2862AE}
+.pnav a{font-weight:700}
+.chip{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:13px}
+}
+@media screen and (max-width:560px){html{background-image:url("../assets/glass/backdrop-mobile-light.svg")}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
