@@ -43,6 +43,9 @@ body{margin:0}
 .dg text.bd{font-family:var(--body);font-size:14px}
 .dg text.dim{fill:var(--myp-muted);font-size:12px}
 .dg text.tl{fill:#fff;font-size:15px;font-weight:600}
+/* while a saved copy is waiting for "Is this you?", hide the quiz below it */
+.resume-pending #resumeCard ~ *{display:none !important}
+#resumeCard[hidden]{display:none}
 </style>
 <link rel="stylesheet" href="../assets/glass.css">
 <link rel="stylesheet" href="../assets/glass-tools.css">
@@ -89,6 +92,18 @@ body{margin:0}
     <h2 class="myp-panel__title" id="ctxTitle">Your design challenge</h2>
   </div>
   <p>The school gardener cannot tell when each garden bed is too dry, so plants are wilting. Your job is to design a <strong>soil-moisture alert</strong>, simulated in Wokwi, that tells the gardener when to water. Answer every question, then press <strong>Check my score</strong>.</p>
+</section>
+
+<section class="myp-panel" id="resumeCard" aria-labelledby="resumeTitle" hidden>
+  <div class="myp-panel__head">
+    <p class="myp-eyebrow">Saved on this device</p>
+    <h2 class="myp-panel__title" id="resumeTitle">Are you <span id="resumeWho">the last student on this device</span>?</h2>
+  </div>
+  <p>This device has saved answers. If they are yours, carry on where you left off. If not, start fresh: their saved answers will be cleared from this device.</p>
+  <div class="myp-btnrow">
+    <button class="myp-button myp-button--primary" id="resumeYes" type="button">Yes, carry on</button>
+    <button class="myp-button myp-button--secondary" id="resumeNo" type="button">No, start fresh</button>
+  </div>
 </section>
 
 <section class="myp-panel" aria-labelledby="detailsTitle">
@@ -320,8 +335,8 @@ body{margin:0}
 
   /* ---------- Autosave in the URL hash ---------- */
   // #q=m2&s=seed&a=answers&n=name&c=section&d=checked-time. A refresh keeps it; it never leaves the device.
-  function readHash() {
-    var out = {}, h = location.hash.replace(/^#/, '');
+  function readHash(src) {
+    var out = {}, h = (src == null ? location.hash : src).replace(/^#/, '');
     if (!h) return out;
     h.split('&').forEach(function (kv) {
       var i = kv.indexOf('=');
@@ -331,6 +346,41 @@ body{margin:0}
   }
   var saved = readHash();
   if (saved.q !== 'm2') saved = {};
+
+  /* ---------- Keep a copy on this device ---------- */
+  // The URL hash is lost when the tab or browser is closed, so save() also keeps the same
+  // hash in localStorage. School iPads are shared: the copy only comes back after the
+  // student confirms it is theirs.
+  var STORE = 'myp-quiz-critb-myp2';
+  function stored() { try { return localStorage.getItem(STORE) || ''; } catch (e) { return ''; } }
+  function store(h) { try { localStorage.setItem(STORE, h); } catch (e) {} }
+  function unstore() { try { localStorage.removeItem(STORE); } catch (e) {} }
+  function hasWork(o) { return !!((o.n && o.n.replace(/\s/g, '')) || /[^.\-]/.test(o.a || '') || /[^|]/.test(o.t || '')); }
+  var resumePending = false;
+  (function () {
+    var draft = stored();
+    var card = document.getElementById('resumeCard');
+    if (!draft || !card || hasWork(saved)) return;
+    var d = readHash(draft);
+    if (!hasWork(d)) return;
+    var who = document.getElementById('resumeWho');
+    if (who && d.n && d.n.replace(/\s/g, '')) who.textContent = d.n + (d.c ? ' (' + d.c + ')' : '');
+    var yes = document.getElementById('resumeYes'), no = document.getElementById('resumeNo');
+    if (!yes || !no) return;
+    resumePending = true;
+    card.hidden = false;
+    document.body.classList.add('resume-pending');
+    yes.addEventListener('click', function () {
+      try { history.replaceState(null, '', location.pathname + location.search + '#' + draft); } catch (e) {}
+      location.reload();
+    });
+    no.addEventListener('click', function () {
+      unstore();
+      resumePending = false;
+      card.hidden = true;
+      document.body.classList.remove('resume-pending');
+    });
+  })();
   var sent = saved.x === '1';   // score already stored on the teacher's results page
   // seeded shuffle, so options stay in the same order after a refresh
   var seed0 = parseInt(saved.s, 36);
@@ -505,6 +555,7 @@ body{margin:0}
     if (result) parts.push('d=' + result.when.getTime().toString(36));
     if (sent) parts.push('x=1');
     try { history.replaceState(null, '', location.pathname + location.search + '#' + parts.join('&')); } catch (e) {}
+    if (!resumePending && (nameEl.value.replace(/\s/g, '') || answeredCount())) store(parts.join('&'));
   }
 
   function restore() {
@@ -540,7 +591,7 @@ body{margin:0}
     });
     updateProgress();
     // they had already checked their score: show the locked result again
-    var when = parseInt(saved.d, 36);
+    var when = saved.d ? parseInt(saved.d, 36) : 0;
     if (when > 0 && nameEl.value.trim() && secEl.value && answeredCount() === TOTAL) {
       checked = true;
       grade(nameEl.value.trim(), secEl.value, new Date(when), true);

@@ -108,9 +108,9 @@
   --myp-eyebrow-size:11px;  --myp-eyebrow-line:18px;
   --myp-micro-size:10px;    --myp-micro-line:16px;
 
-  /* page column: 1312px, or full width minus the gutter */
+  /* page column: 1776px, or full width minus the gutter */
   --myp-gutter:24px;
-  --myp-col:min(1312px, calc(100% - 2 * var(--myp-gutter)));
+  --myp-col:min(1776px, calc(100% - 2 * var(--myp-gutter)));
 
   /* status chips (teacher notes) */
   --myp-ok:#236B50;     --myp-ok-tint:#DDF3E9;

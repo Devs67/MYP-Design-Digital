@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MYP Design — Criterion guides</title>
+<title>MYP · DP Design — Guides, examples and tools</title>
+<meta name="description" content="Guides, examples and tools for IB MYP Design and DP Design Technology students. An independent teacher resource.">
 <script>(function(){try{if(location.hash==='#myp4-5'){location.replace('myp4-5/index.html'+location.search);return;}var m=/[?&]theme=(dark|light)\b/.exec(location.search);var t=m?m[1]:((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');if(t==='dark')document.documentElement.classList.add('dark');}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -102,6 +103,15 @@ body.wl-open{overflow:hidden}
 }
 </style>
 <link rel="stylesheet" href="assets/glass.css">
+<style>
+/* programme tabs (MYP / DP): links styled like the theme toggle's buttons */
+.myp-prog a{min-height:36px;display:inline-flex;align-items:center;border-radius:12px;padding:8px 16px;
+  color:var(--myp-interaction);font:700 var(--myp-label-size)/var(--myp-label-line) var(--myp-font-body);text-decoration:none}
+.myp-prog a:hover{color:var(--myp-interaction-hover)}
+.myp-prog a[aria-current]{background:var(--myp-interaction-tint);box-shadow:inset 0 0 0 1px var(--myp-interaction)}
+.myp-prog a:focus-visible{outline:2px solid var(--myp-interaction);outline-offset:2px}
+#progDp{min-height:46vh}
+</style>
 </head>
 <body class="myp-home">
 
@@ -110,8 +120,8 @@ body.wl-open{overflow:hidden}
 <header class="topbar">
   <div class="topbar__wrap">
     <a class="topbar__brand" href="index.html" aria-current="page">
-      <span class="topbar__logo">MYP</span>
-      <span class="topbar__word"><b>Digital design</b></span>
+      <span class="topbar__logo">IB</span>
+      <span class="topbar__word"><b>MYP &middot; DP Design</b></span>
     </a>
     <div class="topbar__actions">
       <nav class="topbar__grades" aria-label="Year groups">
@@ -126,6 +136,10 @@ body.wl-open{overflow:hidden}
 <div class="myp-home__util">
   <p class="myp-category">IB MYP &middot; Digital Design</p>
   <nav class="myp-home__tools" aria-label="Site tools">
+    <div class="myp-theme-toggle myp-prog" aria-label="Programme" role="group">
+      <a href="#myp" data-prog="myp" aria-current="true" title="Middle Years Programme">MYP</a>
+      <a href="#dp" data-prog="dp" title="Diploma Programme">DP</a>
+    </div>
     <a class="myp-action" href="myp4-5/teacher.html"><span class="myp-icon myp-icon--users" aria-hidden="true"></span>Design Team</a>
     <div class="myp-theme-toggle" role="group" aria-label="Colour theme">
       <button type="button" data-theme-set="light" aria-pressed="true"><span class="myp-icon myp-icon--sun" aria-hidden="true"></span>Light</button>
@@ -138,7 +152,7 @@ body.wl-open{overflow:hidden}
   <div class="wl__card">
     <button class="wl__x" id="wlClose" aria-label="Close">&times;</button>
     <p class="wl__eyebrow">Welcome to</p>
-    <h2 class="wl__title" id="wlTitle">IB MYP Design</h2>
+    <h2 class="wl__title" id="wlTitle">MYP &middot; DP Design</h2>
     <div class="wl__rule"></div>
     <blockquote class="wl__quote" id="wlQuote"></blockquote>
     <p class="wl__who" id="wlWho"></p>
@@ -148,6 +162,7 @@ body.wl-open{overflow:hidden}
 
 <main id="main">
 
+<div id="progMyp">
 <header class="myp-hero myp-hero--home">
   <div class="myp-hero__text">
     <p class="myp-category">A space for your next idea</p>
@@ -219,11 +234,23 @@ body.wl-open{overflow:hidden}
     </li>
   </ul>
 </section>
+</div>
+
+<div id="progDp" hidden>
+<header class="myp-hero">
+  <p class="myp-eyebrow">DP Design</p>
+  <h1 class="myp-title">DP Design Technology</h1>
+  <p class="myp-lede">Coming soon. Resources for DP Design Technology will be added here.</p>
+</header>
+</div>
 
 </main>
 
 <footer class="myp-footer">
-  <p class="myp-footer__crumb"><span>MYP Digital Design</span><span>Design Team &middot; SIS</span></p>
+  <p class="myp-footer__crumb"><span>MYP &middot; DP Design</span><span>Design Team &middot; SIS</span></p>
+  <p class="myp-footer__links"><a href="myp1-2/index.html">MYP 1 &amp; 2</a><a href="myp3/index.html">MYP 3</a><a href="myp4-5/index.html">MYP 4 &amp; 5</a><a href="#dp">DP</a><a href="myp4-5/frameworks.html">Frameworks</a><a href="appendix-citations.html">MLA 9 &amp; appendix</a></p>
+  <p class="attrib">Independent teacher resource. Not affiliated with or endorsed by the International Baccalaureate.</p>
+  <p class="attrib" id="visits" hidden></p>
 </footer>
 
 <button class="totop" id="totop" aria-label="Back to top" title="Back to top">
@@ -239,6 +266,38 @@ body.wl-open{overflow:hidden}
 <script src="assets/search-index.js"></script>
 <script>
 (function(){
+  // visit counter in the footer: total visits and today's, each browser counted once per day (India time).
+  // Uses a free counting service (no account); if it is unreachable the line simply stays hidden.
+  (function(){
+    var el = document.getElementById('visits');
+    if(!el || !window.fetch || !window.Promise) return;
+    var API = 'https://abacus.jasoncameron.dev';
+    // local testing counts into its own namespace, so it never inflates the live numbers
+    var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    var NS = local ? 'myp-design-digital-dev' : 'myp-design-digital';
+    var KEY = 'myp-visit-day';
+    var day;
+    try { day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date()); }
+    catch(e){ day = new Date().toISOString().slice(0, 10); }
+    var counted = false;
+    try { counted = localStorage.getItem(KEY) === day; } catch(e){}
+    var isBot = /bot|crawl|spider/i.test(navigator.userAgent);
+    var action = (counted || isBot) ? 'get' : 'hit';
+
+    function read(key){
+      return fetch(API + '/' + action + '/' + NS + '/' + key)
+        .then(function(res){ return res.ok ? res.json() : { value: 0 }; })
+        .then(function(data){ return data.value || 0; });
+    }
+
+    Promise.all([read('total'), read('day-' + day)]).then(function(v){
+      if(action === 'hit'){ try { localStorage.setItem(KEY, day); } catch(e){} }
+      var total = v[0].toLocaleString('en-IN');
+      el.textContent = total + (v[0] === 1 ? ' visit' : ' visits') + ' · ' + v[1].toLocaleString('en-IN') + ' today';
+      el.hidden = false;
+    })['catch'](function(){});
+  })();
+
   // back-to-top with scroll progress ring
   (function(){
     var btn = document.getElementById('totop');
@@ -322,6 +381,29 @@ body.wl-open{overflow:hidden}
     });
   })();
 
+
+  // --- programme tabs: the hash decides which programme shows, so each has its own link ---
+  (function(){
+    var progMyp = document.getElementById('progMyp');
+    var progDp  = document.getElementById('progDp');
+    var tabs    = document.querySelectorAll('.myp-prog a');
+    if(!progMyp || !progDp) return;
+    function showProg(){
+      var dp = window.location.hash === '#dp';
+      progMyp.hidden = dp;
+      progDp.hidden = !dp;
+      for(var i=0;i<tabs.length;i++){
+        if((tabs[i].getAttribute('data-prog') === 'dp') === dp) tabs[i].setAttribute('aria-current', 'true');
+        else tabs[i].removeAttribute('aria-current');
+      }
+    }
+    window.addEventListener('hashchange', function(){
+      showProg();
+      var h = window.location.hash;
+      if(h === '#dp' || h === '#myp'){ try{ window.scrollTo(0, 0); }catch(e){} }
+    });
+    showProg();
+  })();
 
   // --- hero quick search ---
   (function(){
