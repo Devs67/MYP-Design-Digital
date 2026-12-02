@@ -57,19 +57,19 @@ Tokens, light / dark (dark applies under `:root.dark`):
 --myp-error    #B42318 / #FDA29B   error: invalid input, failed action
 ```
 
-Berry is the interaction colour: everything a student can click, and what is selected.
+Blue is the interaction colour: everything a student can click, and what is selected. Dev
+switched it from berry to blue on 2 Dec 2026, so it matches the brand blue.
 
 ```
---myp-interaction        #A13C66 / #EE9FC0   links, nav, year tabs, actions, primary button fill,
+--myp-interaction        #2862AE / #92C5FF   links, nav, year tabs, actions, primary button fill,
                                              checklist ticks, focus rings, interactive icons
---myp-interaction-hover  #7D2D4E / #F7C6DA   hover and pressed (--myp-hover is the old name for it)
---myp-interaction-tint   #F8E9F0 / #3A2233   selected tab fill, secondary button fill, the pill
+--myp-interaction-hover  #1D4D8A / #C4E0FF   hover and pressed (--myp-hover is the old name for it)
+--myp-interaction-tint   #E8F1FF / #203955   selected tab fill, secondary button fill, the pill
 --myp-on-interaction     #FFFFFF / #0B1220   label on a primary button
 ```
 
-Never use #A13C66 in dark mode: it is only 2.5 to 3.0:1 on the dark surfaces. Blue stays on the
-brand mark, eyebrows, labels, bullets, bands, borders and the backdrop. Success, warning, error,
-status chips, criterion colours and `--dev` are unchanged.
+Never use #2862AE in dark mode: use the dark value #92C5FF, which reads on the dark surfaces.
+Success, warning, error, status chips, criterion colours and `--dev` are unchanged.
 
 How Dev's colour table is applied (`glass.css` section 11):
 
@@ -77,11 +77,11 @@ How Dev's colour table is applied (`glass.css` section 11):
   metadata `--myp-muted`.
 - Links, navigation, card actions and clickable headings (a card's title when the whole card
   is a link, anything that opens or closes) are `--myp-interaction` and **bold**.
-- Selected tabs: `--myp-interaction-tint` fill with bold berry text and a berry edge.
-- Primary button: berry fill, white bold label (dark mode: light-berry fill, dark label).
-  Secondary button: berry tint fill, berry text. Both go `--myp-interaction-hover` on hover and
+- Selected tabs: `--myp-interaction-tint` fill with bold blue text and a blue edge.
+- Primary button: blue fill, white bold label (dark mode: light-blue fill, dark label).
+  Secondary button: blue tint fill, blue text. Both go `--myp-interaction-hover` on hover and
   press.
-- Keyboard focus is a solid 2px berry outline. Disabled controls use the disabled pair.
+- Keyboard focus is a solid 2px blue outline. Disabled controls use the disabled pair.
 - Headings, reading text and the A to D overview on Home stay neutral.
 - Fluid background: #FFFFFF, #DCEBFF and #A9D0FF fields. Grid: blue at 6%.
 
@@ -141,7 +141,7 @@ Strand workspace pilot (`myp4-5/strand-pilot.html`, `design/BUILD-BRIEF.md` step
 CSS is `assets/strand.css`, linked after `glass.css` on that page only; classes start with `sw-`.
 The page is flat: white cards with a 1px border, no moving backdrop and no blur. Exception,
 approved by Dev, for this page only: "Open writing template" is a blue (`--myp-accent`) button.
-Everything else that can be clicked or is selected stays berry.
+Everything else that can be clicked or is selected uses the same blue.
 
 ---
 

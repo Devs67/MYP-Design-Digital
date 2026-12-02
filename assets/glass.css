@@ -13,9 +13,9 @@
    - no global * / body resets from components.css
    - motion only under prefers-reduced-motion: no-preference
    - mobile column is full width minus a 16px gutter
-   Berry (design/figma-export-berry/) is the interaction colour: links,
-   buttons, selected tabs, ticks and focus. Blue stays for the brand
-   mark, eyebrows, bullets, borders and the backdrop.
+   Blue (#2862AE / #92C5FF) is the interaction colour: links,
+   buttons, selected tabs, ticks and focus. It is the same blue as the
+   brand mark, eyebrows, bullets and borders (Dev, 2 Dec 2026).
 
    Sections
      1  Tokens (light, dark)
@@ -33,7 +33,7 @@
         filter chips, segmented control)
     13  Reference pages: units, notices, embedded slides
     14  Shared pages, group maker, lesson logs
-    15  Berry Home (index.html)
+    15  Launchpad Home (index.html)
     16  Motion: fluid background, page entrance, hover and focus,
         strand tab transition, theme crossfade, reduced motion
     17  Real glass on every surface, and the gliding selection pill
@@ -51,10 +51,10 @@
   --myp-text:#111111;
   --myp-muted:#515D70;
   --myp-accent:#2862AE;           /* brand blue: the MYP mark, eyebrows, bullets, bands */
-  /* berry: everything a student can click, and what is selected (section 11) */
-  --myp-interaction:#A13C66;
-  --myp-interaction-hover:#7D2D4E;
-  --myp-interaction-tint:#F8E9F0;
+  /* blue: everything a student can click, and what is selected (section 11) */
+  --myp-interaction:#2862AE;
+  --myp-interaction-hover:#1D4D8A;
+  --myp-interaction-tint:#E8F1FF;
   --myp-on-interaction:#FFFFFF;   /* label on a primary button */
   --myp-border:#BACEE9;
   --myp-tint:#E8F1FF;
@@ -70,7 +70,7 @@
   /* the soft shadow plus a faint top highlight */
   --myp-glass-shadow:0 18px 50px rgba(40,98,174,.10), inset 0 1px 0 rgba(255,255,255,.6);
   --myp-glass-edge:inset 0 1px 0 rgba(255,255,255,.6);
-  /* hover ring: a darker berry edge (focus uses a solid outline, section 11) */
+  /* hover ring: a darker blue edge (focus uses a solid outline, section 11) */
   --myp-focus-ring:0 0 0 1px var(--myp-hover);
   --myp-grid-line:rgba(40,98,174,.06);
   /* Dev's colour table (section 11 applies it) */
@@ -119,7 +119,7 @@
   --myp-ease:cubic-bezier(.22,.61,.36,1);
 
   /* expand / collapse marks (Lucide plus and minus), coloured per theme */
-  --myp-ico-plus:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A13C66' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 12h14M12 5v14'/%3E%3C/svg%3E");
+  --myp-ico-plus:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232862AE' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 12h14M12 5v14'/%3E%3C/svg%3E");
   --myp-ico-minus-on:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
 }
 :root.dark{
@@ -129,10 +129,10 @@
   --myp-text:#F4F7FF;
   --myp-muted:#B5C3D8;
   --myp-accent:#92C5FF;
-  /* #A13C66 is only 2.5 to 3.0:1 on the dark surfaces, so dark has its own berry */
-  --myp-interaction:#EE9FC0;
-  --myp-interaction-hover:#F7C6DA;
-  --myp-interaction-tint:#3A2233;
+  /* dark mode uses the lighter blue so links stay readable on dark surfaces */
+  --myp-interaction:#92C5FF;
+  --myp-interaction-hover:#C4E0FF;
+  --myp-interaction-tint:#203955;
   --myp-on-interaction:#0B1220;
   --myp-border:#395474;
   --myp-tint:#203955;
@@ -155,7 +155,7 @@
   --myp-header-shadow:0 10px 30px rgba(0,0,0,.36);
   --myp-ok:#8BE3B5;     --myp-ok-tint:#173A2A;
   --myp-warn:#F2D37A;   --myp-warn-tint:#3A3214;
-  --myp-ico-plus:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23EE9FC0' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 12h14M12 5v14'/%3E%3C/svg%3E");
+  --myp-ico-plus:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2392C5FF' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 12h14M12 5v14'/%3E%3C/svg%3E");
   --myp-ico-minus-on:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B1220' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
 }
 @supports (color:color-mix(in srgb, red 50%, transparent)){
@@ -1123,15 +1123,15 @@ footer.myp-footer{width:var(--myp-col);margin:56px auto 0;padding:24px 0 32px;bo
 
 
 /* ============ 11  PALETTE ============
-   Dev's colour table, with berry as the interaction colour (step 8).
+   Dev's colour table, with blue as the interaction colour (it was berry until Dec 2026).
    Light / dark:
      headings #111            body text #344054       secondary #515D70
-     links, navigation, actions and clickable headings: berry
-       #A13C66 / #EE9FC0, bold
-     selected tabs: berry tint #F8E9F0 / #3A2233, berry text, berry edge
-     primary button: berry fill, white bold label (dark: #0B1220 label)
-     secondary button: berry tint fill, berry text
-     hover / pressed #7D2D4E / #F7C6DA   focus: a solid 2px berry outline
+     links, navigation, actions and clickable headings: blue
+       #2862AE / #92C5FF, bold
+     selected tabs: blue tint #E8F1FF / #203955, blue text, blue edge
+     primary button: blue fill, white bold label (dark: #0B1220 label)
+     secondary button: blue tint fill, blue text
+     hover / pressed #1D4D8A / #C4E0FF   focus: a solid 2px blue outline
      disabled #EEF2F7 / #78869B
      success #236B50   warning #8A5B12   error #B42318
    Blue (--myp-accent) stays on the brand mark, eyebrows, labels, bullets,
@@ -1145,7 +1145,7 @@ h1,h2,h3,h4,h5,h6,
 .ctbox__note,.ctg span,.band p,.step li,.obj,.ck span,.myp-sync__txt p,.myp-dialog__note,.myp-row__points{color:var(--myp-body)}
 .obj__head b,.ctbox__lbl,.ex__lbl,.step__n,.fstep b{color:var(--myp-accent)}
 
-/* links: berry and bold */
+/* links: blue and bold */
 p a,li a,td a,.attrib a{font-weight:600}
 .myp-footer a,.docpreview__bar a,.pdfbar a,.credit figcaption a{color:var(--myp-interaction);font-weight:600}
 .myp-footer a:hover{color:var(--myp-interaction-hover)}
@@ -1161,7 +1161,7 @@ a.myp-row--dev .myp-row__title{color:var(--dev)}
   .sechead h2,.sec.open .sechead h2{color:var(--myp-interaction);font-weight:600}
 }
 
-/* navigation: year tabs and tools are links, so berry and bold */
+/* navigation: year tabs and tools are links, so blue and bold */
 .topbar__grades a{color:var(--myp-interaction);font-weight:700}
 .topbar__grades a:hover{color:var(--myp-interaction-hover);background:var(--myp-interaction-tint)}
 .topbar__grades a.on,.topbar__grades a[aria-current]{color:var(--myp-interaction);background:var(--myp-interaction-tint);
@@ -1170,7 +1170,7 @@ a.myp-row--dev .myp-row__title{color:var(--dev)}
 .myp-tool:hover{color:var(--myp-interaction-hover);border-color:var(--myp-interaction-hover);box-shadow:none}
 .myp-tool[aria-current="page"]{background:var(--myp-interaction-tint);border-color:var(--myp-interaction)}
 
-/* selected tabs: berry tint with bold berry text and a berry edge */
+/* selected tabs: blue tint with bold blue text and a blue edge */
 .myp-theme-toggle{background:var(--myp-glass-fill-soft)}
 .myp-theme-toggle button{color:var(--myp-interaction);font-weight:700}
 .myp-theme-toggle button:hover{color:var(--myp-interaction-hover)}
@@ -1182,13 +1182,13 @@ a.myp-row--dev .myp-row__title{color:var(--dev)}
 .tab.on,.tab.on:hover{color:var(--myp-interaction);background:var(--myp-interaction-tint);border-color:var(--myp-interaction);
   box-shadow:inset 0 0 0 1px var(--myp-interaction);font-weight:700}
 
-/* primary buttons: berry fill, white bold label; darker berry on hover and press */
+/* primary buttons: blue fill, white bold label; darker blue on hover and press */
 .myp-button--primary,.tpl__btn,.sync__btn,.qm__btn,.wl__btn{color:var(--myp-on-interaction);background:var(--myp-interaction);
   border-color:var(--myp-interaction);font-weight:700}
 .myp-button--primary:hover,.myp-button--primary:active,.tpl__btn:hover,.sync__btn:hover,.qm__btn:hover,.wl__btn:hover{
   color:var(--myp-on-interaction);background:var(--myp-interaction-hover);border-color:var(--myp-interaction-hover);box-shadow:none}
 
-/* secondary buttons: berry tint fill, berry text */
+/* secondary buttons: blue tint fill, blue text */
 .myp-button--secondary,.tpl__btn--ghost,.tpl__btn.tpl__btn--ghost,.sync__btn--ghost,.sync__btn.sync__btn--ghost,
 .rst,.gradecard__cta{color:var(--myp-interaction);background:var(--myp-interaction-tint);border-color:var(--myp-border);font-weight:600}
 .myp-button--secondary:hover,.myp-button--secondary:active,.tpl__btn--ghost:hover,.tpl__btn.tpl__btn--ghost:hover,
@@ -1201,7 +1201,7 @@ a.myp-row--dev .myp-row__title{color:var(--dev)}
   border-color:var(--myp-disabled-bg);box-shadow:none;opacity:1;cursor:not-allowed;transform:none}
 .tab.todo{color:var(--myp-disabled-text);background:var(--myp-disabled-bg);border-color:var(--myp-disabled-bg);opacity:1}
 
-/* keyboard focus: a solid 2px berry outline on every control */
+/* keyboard focus: a solid 2px blue outline on every control */
 .myp-tool:focus-visible,.myp-button:focus-visible,.tab:focus-visible,.myp-theme-toggle button:focus-visible,
 a.myp-row:focus-visible,.myp-search__row:focus-visible,.tpl__btn:focus-visible,.sync__btn:focus-visible,
 .rst:focus-visible,.ctile:focus-visible,.topbar__grades a:focus-visible,summary:focus-visible{
@@ -1416,7 +1416,7 @@ details.myp-embed > .myp-embed__bar{gap:8px 14px;padding:12px 20px}
 /* ============ 14  SHARED PAGES, GROUP MAKER, LESSON LOGS ============
    Session 5 (Figma 01, 03, 04, 67-70, 73-75, 87). Interactive parts reuse
    .myp-button, .myp-tool and .myp-row so the section 11 palette (and the
-   berry step later) reaches them without page edits. */
+   interaction colour) reaches them without page edits. */
 
 /* chips under a hero */
 .myp-hero__chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
@@ -1462,12 +1462,12 @@ div.myp-stats > :where(.myp-stat){min-width:0;padding:16px;display:flex;flex-dir
 .myp-error-line:empty,.myp-error-line[hidden]{display:none}
 
 
-/* ============ 15  BERRY HOME ============
-   index.html, built to design/figma-export-berry/ (frame 229:7359).
+/* ============ 15  LAUNCHPAD HOME ============
+   index.html, built to the Launchpad frame (berry export 229:7359, now in blue).
    The header is the shared .topbar. The hero columns are fluid, not
    the frame's fixed 696px / 520px, and the year cards have no fixed
    height. Headings and the A to D overview stay neutral: only the
-   action labels are berry. */
+   action labels are blue. */
 
 /* micro label: muted, where .myp-eyebrow is blue */
 .myp-category{margin:0;font:500 var(--myp-micro-size)/var(--myp-micro-line) var(--myp-font-mono);
@@ -1559,7 +1559,7 @@ div.myp-stats > :where(.myp-stat){min-width:0;padding:16px;display:flex;flex-dir
    <div class="myp-flow"><div class="myp-flow__blur"><i></i> x4</div></div>
    as the first thing in <body>. Four white and soft-blue fields that
    stretch and turn; the grid (body::after) and the page stay still.
-   The blur is applied once, on the wrapper. No berry in here. */
+   The blur is applied once, on the wrapper. */
 .myp-flow{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;
   background:linear-gradient(135deg,#F5F8FF 0%,#EAF3FF 54%,#DCEBFF 100%);
   --myp-f1:#A9D0FF;--myp-f2:#DCEBFF;--myp-f3:#FFFFFF;--myp-f4:#A9D0FF;
@@ -1751,7 +1751,7 @@ a.myp-row::after{content:"";position:absolute;inset:-1px;border-radius:inherit;b
 :root.dark .myp-glide__pill{box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .myp-glide--on > .myp-glide__pill{display:block}
 .myp-glide > :not(.myp-glide__pill){position:relative}
-/* the pill is the highlight now: the selected item is bold berry on it */
+/* the pill is the highlight now: the selected item is bold blue on it */
 .myp-glide.myp-glide--on > :is(.on,.active,[aria-pressed="true"],[aria-current]):not(.myp-glide__pill),
 .myp-glide.myp-glide--on > :is(.on,.active,[aria-pressed="true"],[aria-current]):not(.myp-glide__pill):hover{
   color:var(--myp-interaction);background:transparent;border-color:transparent;box-shadow:none;font-weight:700}

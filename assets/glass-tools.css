@@ -358,7 +358,7 @@
 /* ============ 7  PRINT ============ */
 @media print{
   :root,:root.dark{--myp-text:#111;--myp-body:#222;--myp-muted:#444;--myp-surface:#fff;--myp-bg:#fff;--myp-tint:#f2f4f7;
-    --myp-border:#bbb;--myp-accent:#1d4d8a;--myp-interaction:#7D2D4E;--myp-interaction-hover:#7D2D4E;--myp-interaction-tint:#f6eef2;--myp-ok:#236B50;--myp-ok-tint:#e7f4ee;--myp-error:#B42318;--clay-tint:#fbeae6;
+    --myp-border:#bbb;--myp-accent:#1d4d8a;--myp-interaction:#1d4d8a;--myp-interaction-hover:#1d4d8a;--myp-interaction-tint:#eef4fd;--myp-ok:#236B50;--myp-ok-tint:#e7f4ee;--myp-error:#B42318;--clay-tint:#fbeae6;
     --moss:#236B50;--myp-glass-fill:#fff;--myp-glass-border:#bbb;--myp-panel-fill:#fff}
   .topbar,.myp-tools,.myp-footer,.myp-quiz .progress,.myp-quiz .actions,.cm,.no-print,.myp-btnrow{display:none !important}
   .myp-panel,.myp-quiz .q{box-shadow:none !important;break-inside:avoid;-webkit-backdrop-filter:none;backdrop-filter:none}

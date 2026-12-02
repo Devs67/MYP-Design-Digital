@@ -256,6 +256,10 @@ Session 6 (lesson experience app): see step 6 below and `lesson-experience-app/R
 
 ## Step 8: berry interaction colour and the new Home
 
+> **Superseded on 2 Dec 2026.** Dev switched the interaction colour from berry to blue
+> (`#2862AE` / `#92C5FF`, hover `#1D4D8A` / `#C4E0FF`, tint `#E8F1FF` / `#203955`). Read "berry"
+> below as "the interaction colour". The tokens live in `glass.css` section 1.
+
 Source: `design/figma-export-berry/` (Home only, desktop frame `229:7359`; there is no mobile
 frame, so use the `@media (max-width: 800px)` rules in its `components.css`).
 
