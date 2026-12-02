@@ -179,7 +179,9 @@ the header slides up and the strip docks at the top of the window; `--sw-dock` h
 things stop. With a mouse the header comes back while the pointer is at the top edge of the
 window, like an auto-hidden taskbar; on touch it comes back when you scroll up. Clicking a step
 number scrolls with an eased glide (`easeScroll()`, 320–600 ms) that lands the step just below
-the strip. On phones the header is not sticky, so the strip docks at the very top.
+the strip. Scrolling moves the strip's pill too: it marks the last step whose top has passed
+just under the strip (`spy()` in `strand.js`). On phones the header is not sticky, so the strip
+docks at the very top.
 
 Under `prefers-reduced-motion: reduce` the background is still, nothing enters or lifts, and the
 pill jumps.
@@ -192,8 +194,10 @@ Everything else that can be clicked or is selected uses the same blue.
 
 Every criterion page now uses the same workspace, built at load time by `assets/strand.js` from
 the page's own markup (Dev, Dec 2026). A page opts in with `data-sw-crits="a b c d"` on `<body>`
-(the criteria that have a page in that folder), `strand.css` after `glass.css`, and
-`<script src="../assets/strand.js">` after `theme.js` and before `glide.js`. The script only
+(the criteria that have a page in that folder), `strand.css` after `glass.css`, then
+`<link rel="expect" href="#sw-parsed" blocking="render">` (Chrome holds the first frame until the
+page is fully read, so the workspace is built before it shows and page changes glide instead of
+popping), and `<script src="../assets/strand.js">` after `theme.js` and before `glide.js`. The script only
 moves and labels existing elements: the objective becomes the strand title, `.flow` becomes the
 step strip, each `article.step` becomes an accordion row, `.ctbox` and the open step's `.ex` go
 in the right rail. It never touches `.ck` labels, so checklist IDs do not change. Keep the

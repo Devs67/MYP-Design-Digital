@@ -461,6 +461,48 @@
       if(exLabel) exLabel.textContent = 'Step ' + current;
     }
 
+    // the strip's selected step; glide.js slides its pill to whichever is marked
+    var marked = 0;
+    function mark(n, smooth){
+      if(n === marked) return;
+      marked = n;
+      items.forEach(function(a){
+        if(stepOf(a) === n) a.setAttribute('aria-current', 'step');
+        else a.removeAttribute('aria-current');
+      });
+      // narrow screens scroll the strip sideways: bring the marked step into view
+      try {
+        var sc = row.parentNode, it = items[n - 1];
+        if(it && sc.scrollWidth > sc.clientWidth + 1){
+          var left = Math.max(0, it.offsetLeft - (sc.clientWidth - it.offsetWidth) / 2);
+          if(sc.scrollTo) sc.scrollTo({ left: left, behavior: (calm || !smooth) ? 'auto' : 'smooth' });
+          else sc.scrollLeft = left;
+        }
+      } catch(e){}
+    }
+
+    // scrolling marks the step under the strip, so 01 moves to 02 as you read on
+    var spyQueued = false;
+    function spy(){
+      spyQueued = false;
+      if(stopScroll || panel.hidden) return;   // a click's own glide decides where it lands
+      // layout positions, not getBoundingClientRect: glide() may be sliding the rows
+      var y = window.pageYOffset || 0;
+      var strip = row.parentNode;
+      var line = docTop(strip) - y + strip.offsetHeight + 40;
+      var n = 0;
+      for(var i = 0; i < steps.length; i++){
+        if(docTop(steps[i]) - y <= line) n = i + 1;
+      }
+      mark(n || current, true);
+    }
+    window.addEventListener('scroll', function(){
+      if(spyQueued) return;
+      spyQueued = true;
+      if(window.requestAnimationFrame) window.requestAnimationFrame(spy);
+      else setTimeout(spy, 16);
+    }, { passive: true });
+
     function show(n, opts){
       opts = opts || {};
       if(!(n >= 1 && n <= steps.length)) return;
@@ -478,19 +520,7 @@
       // a student's click slides the rows below; page load and deep links just open
       if(opts.url) glide(steps, toggle);
       else toggle();
-      items.forEach(function(a){
-        if(stepOf(a) === n) a.setAttribute('aria-current', 'step');
-        else a.removeAttribute('aria-current');
-      });
-      // narrow screens scroll the strip sideways: bring the open step into view
-      try {
-        var sc = row.parentNode, it = items[n - 1];
-        if(it && sc.scrollWidth > sc.clientWidth + 1){
-          var left = Math.max(0, it.offsetLeft - (sc.clientWidth - it.offsetWidth) / 2);
-          if(sc.scrollTo) sc.scrollTo({ left: left, behavior: (calm || !opts.url) ? 'auto' : 'smooth' });
-          else sc.scrollLeft = left;
-        }
-      } catch(e){}
+      mark(n, !!opts.url);
       if(opts.url){
         try { window.history.replaceState(null, '', window.location.pathname + window.location.search + '#' + p + '-step-' + n); } catch(e){}
       }
@@ -501,10 +531,9 @@
           var under = (strip && strip.offsetHeight ? strip.offsetHeight : 0) + 12;
           var at = docTop(steps[n - 1]);
           var t = at - (window.pageYOffset || 0);
-          if(t < under || t > window.innerHeight - 160){
-            if(opts.url) easeScroll(at - under);
-            else window.scrollTo(0, Math.max(0, at - under));
-          }
+          // a click always brings the step up under the strip, so scrolling on keeps it marked
+          if(opts.url) easeScroll(at - under);
+          else if(t < under || t > window.innerHeight - 160) window.scrollTo(0, Math.max(0, at - under));
         } catch(e){ try { steps[n - 1].scrollIntoView(); } catch(e2){} }
       }
     }

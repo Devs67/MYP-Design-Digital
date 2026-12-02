@@ -18,6 +18,8 @@ body{margin:0}
 </style>
 <link rel="stylesheet" href="../assets/glass.css">
 <link rel="stylesheet" href="../assets/strand.css">
+<!-- show the page once it is fully read, so strand.js has built the workspace before the first frame (no pop between pages) -->
+<link rel="expect" href="#sw-parsed" blocking="render">
 </head>
 <body data-crit="b" data-sw-crits="a b">
 

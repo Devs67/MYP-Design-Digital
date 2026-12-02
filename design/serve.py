@@ -23,6 +23,11 @@ class CleanURLHandler(http.server.SimpleHTTPRequestHandler):
             return local + ".html"
         return local
 
+    def end_headers(self):
+        # always check for a fresh copy, so an edit shows on the next load
+        self.send_header("Cache-Control", "no-cache")
+        super().end_headers()
+
 
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 5500
