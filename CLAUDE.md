@@ -160,6 +160,13 @@ Strand steps slide with FLIP (`strand.js`, `glide()`): measure, change, then ani
 `transform` back to zero with the Web Animations API, 360 ms. Use the same helper for any new
 "things move when one opens" motion rather than animating `height`.
 
+On strand pages the step strip (01 to 04) is sticky (Dev, Dec 2026). Once it reaches the header,
+the header slides up and the strip docks at the top of the window; `--sw-dock` holds where sticky
+things stop. With a mouse the header comes back while the pointer is at the top edge of the
+window, like an auto-hidden taskbar; on touch it comes back when you scroll up. Clicking a step
+number scrolls with an eased glide (`easeScroll()`, 320–600 ms) that lands the step just below
+the strip. On phones the header is not sticky, so the strip docks at the very top.
+
 Under `prefers-reduced-motion: reduce` the background is still, nothing enters or lifts, and the
 pill jumps.
 

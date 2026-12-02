@@ -261,6 +261,10 @@
       row.appendChild(a);
     });
     strip.appendChild(row);
+    // marks where the strip sits in the page, even while it is docked at the top
+    var mark = make('div', 'sw-strip__mark');
+    mark.setAttribute('aria-hidden', 'true');
+    stripSec.appendChild(mark);
     stripSec.appendChild(strip);
     if(flowSec){
       var notes = $$('.sub, .flownote', flowSec).map(function(x){ return x.innerHTML.trim(); }).filter(Boolean);
@@ -363,7 +367,9 @@
     work.appendChild(rail);
 
     hero.parentNode.insertBefore(stripSec, hero.nextSibling);
-    stripSec.parentNode.insertBefore(work, stripSec.nextSibling);
+    // the steps live inside the strip's section, so the strip stays docked
+    // at the top for as long as the steps are on screen
+    stripSec.appendChild(work);
     oldSecs.push(flowSec, stepsSec);
     oldSecs.forEach(dropIfEmpty);
 
@@ -390,6 +396,46 @@
                    { duration: 360, easing: 'cubic-bezier(.22,.61,.36,1)' });
       } catch(e){}
     });
+  }
+
+  // where an element sits in the page, ignoring any transform glide() is running
+  function docTop(el){
+    var y = 0;
+    while(el){ y += el.offsetTop; el = el.offsetParent; }
+    return y;
+  }
+
+  // an eased scroll to y; a wheel, touch or key from the student stops it
+  var stopScroll = null;
+  function easeScroll(y){
+    y = Math.max(0, Math.min(y, root.scrollHeight - window.innerHeight));
+    var from = window.pageYOffset || 0, d = y - from;
+    if(stopScroll) stopScroll();
+    if(Math.abs(d) < 2) return;
+    if(calm || !window.requestAnimationFrame){ window.scrollTo(0, y); return; }
+    var was = root.style.scrollBehavior, live = true, t0 = null;
+    var dur = Math.min(600, Math.max(320, 260 + Math.abs(d) * 0.3));
+    var opt = { passive: true };
+    root.style.scrollBehavior = 'auto';   // style.css sets smooth; each frame must land exactly
+    function stop(){
+      if(!live) return;
+      live = false;
+      stopScroll = null;
+      root.style.scrollBehavior = was;
+      ['wheel', 'touchstart', 'keydown'].forEach(function(t){ window.removeEventListener(t, stop, opt); });
+    }
+    ['wheel', 'touchstart', 'keydown'].forEach(function(t){ window.addEventListener(t, stop, opt); });
+    function frame(t){
+      if(!live) return;
+      if(t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / dur);
+      var e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      window.scrollTo(0, from + d * e);
+      if(k < 1) window.requestAnimationFrame(frame);
+      else stop();
+    }
+    stopScroll = stop;
+    window.requestAnimationFrame(frame);
   }
 
   function wireSteps(panel, p, steps, row, exCard, rail){
@@ -436,14 +482,30 @@
         if(stepOf(a) === n) a.setAttribute('aria-current', 'step');
         else a.removeAttribute('aria-current');
       });
+      // narrow screens scroll the strip sideways: bring the open step into view
+      try {
+        var sc = row.parentNode, it = items[n - 1];
+        if(it && sc.scrollWidth > sc.clientWidth + 1){
+          var left = Math.max(0, it.offsetLeft - (sc.clientWidth - it.offsetWidth) / 2);
+          if(sc.scrollTo) sc.scrollTo({ left: left, behavior: (calm || !opts.url) ? 'auto' : 'smooth' });
+          else sc.scrollLeft = left;
+        }
+      } catch(e){}
       if(opts.url){
         try { window.history.replaceState(null, '', window.location.pathname + window.location.search + '#' + p + '-step-' + n); } catch(e){}
       }
       if(opts.reveal){
         try {
-          var t = steps[n - 1].getBoundingClientRect().top;
-          if(t < 0 || t > window.innerHeight - 120) steps[n - 1].scrollIntoView({ block: 'start' });
-        } catch(e){}
+          // land the step just below the strip, which stays docked at the top
+          var strip = row.parentNode;
+          var under = (strip && strip.offsetHeight ? strip.offsetHeight : 0) + 12;
+          var at = docTop(steps[n - 1]);
+          var t = at - (window.pageYOffset || 0);
+          if(t < under || t > window.innerHeight - 160){
+            if(opts.url) easeScroll(at - under);
+            else window.scrollTo(0, Math.max(0, at - under));
+          }
+        } catch(e){ try { steps[n - 1].scrollIntoView(); } catch(e2){} }
       }
     }
 
@@ -586,6 +648,85 @@
     if(l) l.textContent = closed ? 'Show the sidebar' : 'Hide the sidebar';
     if(window.MYPGlide && window.MYPGlide.refresh) window.MYPGlide.refresh();
   });
+
+  /* ---------- the step strip docks at the top; the header steps aside ----------
+     Once the strip reaches the header, the header slides up and the strip takes
+     the top edge of the window. With a mouse, the header comes back while the
+     pointer is at the top edge, like an auto-hidden taskbar. On a touch screen
+     it comes back when you scroll up. Tabbing into it shows it too. */
+  (function(){
+    var mouse = false;
+    try { mouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches; } catch(e){}
+    var away = false, peek = false, lastY = window.pageYOffset || 0, queued = false;
+
+    function curStrip(){ var pn = openPanel(); return pn ? $('.sw-strip', pn) : null; }
+    function setPeek(on){
+      if(on === peek) return;
+      peek = on;
+      root.classList.toggle('sw-head-peek', on);
+    }
+    function setAway(on){
+      away = on;
+      var pn = openPanel();
+      var els = [side, curStrip(), pn ? $('.sw-rail', pn) : null].filter(function(x){ return x && !x.hidden; });
+      // the sidebar and rail move up as the header leaves: slide them, do not jump
+      glide(els, function(){
+        if(on) body.style.setProperty('--sw-dock', '0px');
+        else body.style.removeProperty('--sw-dock');
+        root.classList.toggle('sw-head-away', on);
+      });
+      if(!on) setPeek(false);
+      setTimeout(queue, 400);   // look again once the slide has settled
+    }
+    function update(){
+      queued = false;
+      var y = window.pageYOffset || 0;
+      var s = curStrip();
+      var mk = s ? s.previousElementSibling : null;
+      if(mk && !mk.classList.contains('sw-strip__mark')) mk = null;
+      var docked = false;
+      try { docked = window.getComputedStyle(top).position === 'sticky'; } catch(e){}
+      var want = !!(docked && mk && mk.getBoundingClientRect().top < top.offsetHeight);
+      if(want !== away) setAway(want);
+      if(away && !mouse){
+        if(y < lastY - 8){ setPeek(true); lastY = y; }
+        else if(y > lastY + 8){ setPeek(false); lastY = y; }
+      } else lastY = y;
+      if(s){
+        body.style.setProperty('--sw-strip-h', s.offsetHeight + 'px');
+        var stick = parseFloat(window.getComputedStyle(s).top) || 0;
+        // docked: pulled above its place, but still held at the top (not carried off with the steps)
+        s.classList.toggle('is-stuck', !!mk && mk.getBoundingClientRect().top < stick - 0.5 &&
+                                       Math.abs(s.getBoundingClientRect().top - stick) < 1);
+      } else body.style.removeProperty('--sw-strip-h');
+    }
+    function queue(){
+      if(queued) return;
+      queued = true;
+      if(window.requestAnimationFrame) window.requestAnimationFrame(update);
+      else setTimeout(update, 16);
+    }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    tabs.forEach(function(t){ t.addEventListener('click', function(){ setTimeout(update, 0); }); });
+
+    if(mouse){
+      document.addEventListener('mousemove', function(e){
+        if(!away) return;
+        if(e.clientY <= 12) setPeek(true);
+        else if(peek && e.clientY > top.offsetHeight + 8 && !top.contains(e.target)) setPeek(false);
+      }, { passive: true });
+      document.documentElement.addEventListener('mouseleave', function(e){
+        // pointer left the window through the top edge: that counts as the top too
+        if(away && e.clientY <= 0) setPeek(true);
+      });
+    }
+    top.addEventListener('focusin', function(){ if(away) setPeek(true); });
+    top.addEventListener('focusout', function(){
+      setTimeout(function(){ if(!top.contains(document.activeElement) && mouse) setPeek(false); }, 0);
+    });
+    update();
+  })();
 
   /* ---------- #ii-step-3 opens that strand at that step ---------- */
   function fromHash(){
