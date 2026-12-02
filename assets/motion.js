@@ -8,6 +8,10 @@
      2  Checklist tick: the tick draws itself into the box
      3  Strand steps: when every item for a step is ticked, the
         step number becomes a drawn check (strand workspace only)
+     4  Save card: when a student connects, the save icon morphs
+        into the green circle-check beside "Progress connected"
+     5  Back to top: the scroll ring closes, becomes an arrow and
+        lifts off as the page scrolls up
 
    Approved exception (CLAUDE.md): small icons may morph their
    shape and draw their stroke, 500ms or less.
@@ -186,4 +190,86 @@
   // saved ticks can arrive after load
   setTimeout(syncAll, 1500);
   setTimeout(syncAll, 4000);
+
+  /* ---------- 4  save -> circle-check, when a student connects ---------- */
+  // Lucide save (body, slot, label) and Lucide circle-check
+  var SAVE_BODY = 'M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z';
+  var SAVE_SLOT = 'M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7';
+  var SAVE_LABEL = 'M7 3v4a1 1 0 0 0 1 1h7';
+  var RING = 'M12 2a10 10 0 1 1 0 20a10 10 0 1 1 0-20z';
+  var CHECK = 'm9 12 2 2 4-4';
+
+  function morphSave(card){
+    var title = card.querySelector('.myp-sync__on .myp-sync__title');
+    if(!title || !title.offsetWidth) return;
+    var s = icon24(20, 'myp-save-morph');
+    var body = el('path', { d: SAVE_BODY });
+    var slot = el('path', { d: SAVE_SLOT });
+    var label = el('path', { d: SAVE_LABEL });
+    s.appendChild(body); s.appendChild(slot); s.appendChild(label);
+    card.classList.add('myp-sync--morph');
+    title.insertBefore(s, title.firstChild);
+    function done(){ drop(s); card.classList.remove('myp-sync--morph'); }
+    g.timeline({ onComplete: done, onInterrupt: done })
+      .to(label, { opacity: 0, scale: 0.4, svgOrigin: '11 5', duration: 0.16, ease: 'power2.in' }, 0)
+      .to(body, { morphSVG: RING, duration: 0.42, ease: EASE }, 0)
+      .to(slot, { morphSVG: CHECK, duration: 0.36, ease: EASE }, 0.08)
+      .fromTo(s, { scale: 0.85 }, { scale: 1, svgOrigin: '12 12', duration: 0.46, ease: 'back.out(2.2)' }, 0);
+  }
+
+  var cards = document.querySelectorAll('.myp-sync');
+  if(window.MutationObserver){
+    for(var c = 0; c < cards.length; c++){
+      (function(card){
+        var was = card.classList.contains('myp-sync--on');
+        new MutationObserver(function(){
+          var now = card.classList.contains('myp-sync--on');
+          if(now && !was){ try { morphSave(card); } catch(e){} }
+          was = now;
+        }).observe(card, { attributes: true, attributeFilter: ['class'] });
+      })(cards[c]);
+    }
+  }
+
+  /* ---------- 5  back to top: the ring closes, becomes an arrow, and lifts off ---------- */
+  var CIRCLE = 'M26 7a19 19 0 1 1 0 38a19 19 0 1 1 0-38z';
+  var ARROW = 'M26 35V17M18 25l8-8 8 8';
+
+  document.addEventListener('click', function(e){
+    var btn = closest(e.target, '#totop');
+    if(!btn || btn.querySelector('.myp-totop-morph')) return;
+    try {
+      var ring = btn.querySelector('svg');
+      var prg = btn.querySelector('.prg');
+      var arw = btn.querySelector('.arw');
+      // how much of the ring was filled, so the overlay starts where it is
+      var frac = 1;
+      try {
+        var len = prg.getTotalLength();
+        var off = parseFloat(window.getComputedStyle(prg).strokeDashoffset) || 0;
+        frac = Math.max(0.02, Math.min(1, 1 - off / len));
+      } catch(err){}
+      var s = el('svg', { viewBox: '0 0 52 52', width: 52, height: 52, fill: 'none', stroke: 'currentColor',
+        'stroke-width': '3', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true',
+        focusable: 'false', 'class': 'myp-totop-morph' });
+      var lift = el('g', {});
+      var p = el('path', { d: CIRCLE });
+      lift.appendChild(p);
+      s.appendChild(lift);
+      btn.appendChild(s);
+      if(ring) ring.style.visibility = 'hidden';
+      if(arw) arw.style.visibility = 'hidden';
+      function done(){
+        drop(s);
+        if(ring) ring.style.visibility = '';
+        if(arw) arw.style.visibility = '';
+      }
+      g.set(p, { drawSVG: '0% ' + (frac * 100) + '%' });
+      g.timeline({ onComplete: done, onInterrupt: done })
+        .to(p, { drawSVG: '0% 100%', duration: 0.08, ease: 'none' }, 0)
+        .set(p, { drawSVG: '100%', clearProps: 'strokeDasharray,strokeDashoffset' }, 0.08)
+        .to(p, { morphSVG: ARROW, duration: 0.26, ease: EASE }, 0.08)
+        .to(lift, { y: -12, opacity: 0, duration: 0.14, ease: 'power2.in' }, 0.34);
+    } catch(err){}
+  });
 })();

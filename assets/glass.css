@@ -779,6 +779,11 @@ footer > .wrap{width:100%}
 :root.dark .ck input:checked{
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B1220' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
 .ck input.ck-drawing:checked{background-image:none}
+/* motion.js overlays: the save morph stands in for the connected check, the
+   back-to-top morph sits over the ring (which .totop svg would otherwise rotate) */
+.myp-sync.myp-sync--on.myp-sync--morph .myp-sync__title::before{display:none}
+.myp-save-morph{display:inline-block;width:20px;height:20px;margin:0 8px -3px 0;color:var(--moss);overflow:visible}
+.totop svg.myp-totop-morph{position:absolute;inset:0;transform:none;color:var(--myp-interaction);overflow:visible}
 .ck-draw{position:absolute;pointer-events:none;color:var(--myp-on-interaction);overflow:visible}
 @media (forced-colors:active){.ck input{-webkit-appearance:auto;appearance:auto}}
 .ck span{font-size:16px;line-height:26px}
