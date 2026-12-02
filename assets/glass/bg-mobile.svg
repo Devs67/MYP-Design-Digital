@@ -1,0 +1,54 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="390" height="2143" viewBox="0 0 390 2143" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Blue glass / Background / mobile" clip-path="url(#clip0_0_74)">
+<rect width="390" height="2143" fill="#F5F8FF"/>
+<g id="primary colour diffusion" opacity="0.32" filter="url(#filter0_f_0_74)">
+<ellipse cx="55" cy="240" rx="245" ry="300" fill="#6BAEFF"/>
+</g>
+<g id="accent colour diffusion" opacity="0.38" filter="url(#filter1_f_0_74)">
+<ellipse cx="365" cy="580" rx="215" ry="300" fill="#6BAEFF"/>
+</g>
+<g id="primary colour diffusion_2" opacity="0.3" filter="url(#filter2_f_0_74)">
+<ellipse cx="60" cy="1470" rx="240" ry="350" fill="#6BAEFF"/>
+</g>
+<g id="accent colour diffusion_2" opacity="0.26" filter="url(#filter3_f_0_74)">
+<ellipse cx="360" cy="1900" rx="180" ry="300" fill="#6BAEFF"/>
+</g>
+<g id="Violet refraction curve" opacity="0.16" filter="url(#filter4_f_0_74)">
+<mask id="stroke0_0_74" fill="white">
+<path d="M630 910C630 1114.35 513.594 1280 370 1280C226.406 1280 110 1114.35 110 910C110 705.655 226.406 540 370 540C513.594 540 630 705.655 630 910Z"/>
+</mask>
+<ellipse cx="370" cy="910" rx="260" ry="370" stroke-width="90" stroke="#6BAEFF" mask="url(#stroke0_0_74)"/>
+</g>
+<path id="Subtle background grid / 32 px" opacity="0.055" d="M0 2143V0H390M32 0V2143M64 0V2143M96 0V2143M128 0V2143M160 0V2143M192 0V2143M224 0V2143M256 0V2143M288 0V2143M320 0V2143M352 0V2143M384 0V2143M0 32H390M0 64H390M0 96H390M0 128H390M0 160H390M0 192H390M0 224H390M0 256H390M0 288H390M0 320H390M0 352H390M0 384H390M0 416H390M0 448H390M0 480H390M0 512H390M0 544H390M0 576H390M0 608H390M0 640H390M0 672H390M0 704H390M0 736H390M0 768H390M0 800H390M0 832H390M0 864H390M0 896H390M0 928H390M0 960H390M0 992H390M0 1024H390M0 1056H390M0 1088H390M0 1120H390M0 1152H390M0 1184H390M0 1216H390M0 1248H390M0 1280H390M0 1312H390M0 1344H390M0 1376H390M0 1408H390M0 1440H390M0 1472H390M0 1504H390M0 1536H390M0 1568H390M0 1600H390M0 1632H390M0 1664H390M0 1696H390M0 1728H390M0 1760H390M0 1792H390M0 1824H390M0 1856H390M0 1888H390M0 1920H390M0 1952H390M0 1984H390M0 2016H390M0 2048H390M0 2080H390M0 2112H390" stroke="#111111"/>
+</g>
+<defs>
+<filter id="filter0_f_0_74" x="-240" y="-110" width="590" height="700" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="25" result="effect1_foregroundBlur_0_74"/>
+</filter>
+<filter id="filter1_f_0_74" x="100" y="230" width="530" height="700" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="25" result="effect1_foregroundBlur_0_74"/>
+</filter>
+<filter id="filter2_f_0_74" x="-230" y="1070" width="580" height="800" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="25" result="effect1_foregroundBlur_0_74"/>
+</filter>
+<filter id="filter3_f_0_74" x="130" y="1550" width="460" height="700" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="25" result="effect1_foregroundBlur_0_74"/>
+</filter>
+<filter id="filter4_f_0_74" x="84" y="514" width="572" height="792" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="13" result="effect1_foregroundBlur_0_74"/>
+</filter>
+<clipPath id="clip0_0_74">
+<rect width="390" height="2143" fill="white"/>
+</clipPath>
+</defs>
+</svg>

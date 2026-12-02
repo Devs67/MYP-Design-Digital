@@ -1,0 +1,54 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="390" height="1922" viewBox="0 0 390 1922" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Blue fluid backdrop and grid" clip-path="url(#clip0_0_31)">
+<rect width="390" height="1922" fill="#0B1220"/>
+<g id="primary colour diffusion" opacity="0.32" filter="url(#filter0_f_0_31)">
+<ellipse cx="55" cy="215.25" rx="245" ry="269.062" fill="#5A95DD"/>
+</g>
+<g id="accent colour diffusion" opacity="0.38" filter="url(#filter1_f_0_31)">
+<ellipse cx="365" cy="520.187" rx="215" ry="269.062" fill="#5A95DD"/>
+</g>
+<g id="primary colour diffusion_2" opacity="0.3" filter="url(#filter2_f_0_31)">
+<ellipse cx="60" cy="1318.4" rx="240" ry="313.906" fill="#5A95DD"/>
+</g>
+<g id="accent colour diffusion_2" opacity="0.26" filter="url(#filter3_f_0_31)">
+<ellipse cx="360" cy="1704.06" rx="180" ry="269.062" fill="#5A95DD"/>
+</g>
+<g id="Violet refraction curve" opacity="0.16" filter="url(#filter4_f_0_31)">
+<mask id="stroke0_0_31" fill="white">
+<path d="M630 816.155C630 999.427 513.594 1148 370 1148C226.406 1148 110 999.427 110 816.155C110 632.883 226.406 484.312 370 484.312C513.594 484.312 630 632.883 630 816.155Z"/>
+</mask>
+<ellipse cx="370" cy="816.155" rx="260" ry="331.843" stroke-width="90" stroke="#5A95DD" mask="url(#stroke0_0_31)"/>
+</g>
+<path id="Subtle background grid / 32 px" opacity="0.055" d="M0 1922V0H390M32 0V1922M64 0V1922M96 0V1922M128 0V1922M160 0V1922M192 0V1922M224 0V1922M256 0V1922M288 0V1922M320 0V1922M352 0V1922M384 0V1922M0 28.7H390M0 57.3999H390M0 86.0999H390M0 114.8H390M0 143.5H390M0 172.2H390M0 200.9H390M0 229.6H390M0 258.3H390M0 287H390M0 315.699H390M0 344.399H390M0 373.099H390M0 401.799H390M0 430.499H390M0 459.199H390M0 487.899H390M0 516.599H390M0 545.299H390M0 573.999H390M0 602.699H390M0 631.399H390M0 660.099H390M0 688.799H390M0 717.499H390M0 746.199H390M0 774.899H390M0 803.599H390M0 832.299H390M0 860.999H390M0 889.699H390M0 918.398H390M0 947.098H390M0 975.798H390M0 1004.5H390M0 1033.2H390M0 1061.9H390M0 1090.6H390M0 1119.3H390M0 1148H390M0 1176.7H390M0 1205.4H390M0 1234.1H390M0 1262.8H390M0 1291.5H390M0 1320.2H390M0 1348.9H390M0 1377.6H390M0 1406.3H390M0 1435H390M0 1463.7H390M0 1492.4H390M0 1521.1H390M0 1549.8H390M0 1578.5H390M0 1607.2H390M0 1635.9H390M0 1664.6H390M0 1693.3H390M0 1722H390M0 1750.7H390M0 1779.4H390M0 1808.1H390M0 1836.8H390M0 1865.5H390M0 1894.2H390" stroke="#F4F7FF"/>
+</g>
+<defs>
+<filter id="filter0_f_0_31" x="-240" y="-103.812" width="590" height="638.124" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="25" result="effect1_foregroundBlur_0_31"/>
+</filter>
+<filter id="filter1_f_0_31" x="100" y="201.125" width="530" height="638.124" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="25" result="effect1_foregroundBlur_0_31"/>
+</filter>
+<filter id="filter2_f_0_31" x="-230" y="954.498" width="580" height="727.811" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="25" result="effect1_foregroundBlur_0_31"/>
+</filter>
+<filter id="filter3_f_0_31" x="130" y="1385" width="460" height="638.124" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="25" result="effect1_foregroundBlur_0_31"/>
+</filter>
+<filter id="filter4_f_0_31" x="84" y="458.312" width="572" height="715.686" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="13" result="effect1_foregroundBlur_0_31"/>
+</filter>
+<clipPath id="clip0_0_31">
+<rect width="390" height="1922" fill="white"/>
+</clipPath>
+</defs>
+</svg>
