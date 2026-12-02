@@ -170,6 +170,10 @@
   text-transform:uppercase;color:var(--myp-accent)}
 .sw-step h3{margin:10px 0 0;font:700 26px/32px var(--myp-font-display);letter-spacing:-.02em;color:var(--myp-text)}
 .sw-step__n{display:none;font:600 22px/28px var(--myp-font-display);letter-spacing:-.01em;color:var(--myp-accent)}
+/* motion.js: when every checklist item for a step is ticked, its number becomes a check */
+.sw-step__done{display:none;width:28px;height:28px;flex:0 0 28px;color:var(--myp-ok);overflow:visible}
+.sw-js .sw-step.sw-step--done:not(.is-open) .sw-step__n{display:none}
+.sw-js .sw-step.sw-step--done:not(.is-open) .sw-step__done{display:block}
 .sw-step__next{font-size:12px;line-height:18px;color:var(--myp-muted)}
 .sw-step__tog{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;padding:0;border:1px solid var(--myp-border);
   border-radius:10px;background:var(--myp-surface);color:var(--myp-interaction);cursor:pointer}

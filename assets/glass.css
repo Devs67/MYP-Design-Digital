@@ -769,7 +769,18 @@ footer > .wrap{width:100%}
 .clgroup h3{color:var(--myp-accent);margin:0 0 4px}
 .ck,.ck:first-of-type{gap:12px;padding:14px 16px;border:1px solid var(--myp-border);border-radius:var(--myp-radius-field);
   background:var(--myp-surface)}
-.ck input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--myp-interaction)}
+/* the box is drawn here so motion.js can draw the tick in (CSS shows it without JS) */
+.ck{position:relative}
+.ck input{-webkit-appearance:none;appearance:none;flex:0 0 20px;width:20px;height:20px;margin:3px 0 0;
+  border:1.5px solid var(--myp-muted);border-radius:6px;background:var(--myp-surface) center / 14px 14px no-repeat;cursor:pointer}
+.ck input:hover{border-color:var(--myp-interaction)}
+.ck input:checked{border-color:var(--myp-interaction);background-color:var(--myp-interaction);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+:root.dark .ck input:checked{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B1220' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.ck input.ck-drawing:checked{background-image:none}
+.ck-draw{position:absolute;pointer-events:none;color:var(--myp-on-interaction);overflow:visible}
+@media (forced-colors:active){.ck input{-webkit-appearance:auto;appearance:auto}}
 .ck span{font-size:16px;line-height:26px}
 .ck small{display:block;font-size:13.5px;line-height:21px;color:var(--myp-muted);margin-top:2px;font-weight:400}
 .ck.must span{font-weight:600}

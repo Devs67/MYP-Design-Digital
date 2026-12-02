@@ -411,6 +411,36 @@
     } catch(err){}
   });
 
+  // Icon motion (motion.js on GSAP) loads once the page is idle, so it never
+  // slows the first paint. Not under reduced motion, and never on FA pages:
+  // any file whose name has "fa" as a word (criterion-b-fa-quiz, fa2-..., ...-FA).
+  (function(){
+    try {
+      if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var file = '/' + (window.location.pathname.split('/').pop() || '');
+      if(/[\/_-]fa(\d|[._-])/i.test(file)) return;
+      var me = document.currentScript;
+      if(!me || !me.src) return;
+      var base = me.src.replace(/theme\.js(\?.*)?$/, '');
+      var files = ['vendor/gsap/gsap.min.js', 'vendor/gsap/MorphSVGPlugin.min.js',
+                   'vendor/gsap/DrawSVGPlugin.min.js', 'motion.js'];
+      var go = function(){
+        for(var i = 0; i < files.length; i++){
+          var s = document.createElement('script');
+          s.src = base + files[i];
+          s.async = false;   // run in this order
+          document.head.appendChild(s);
+        }
+      };
+      var idle = function(){
+        if(window.requestIdleCallback) window.requestIdleCallback(go, { timeout: 2000 });
+        else setTimeout(go, 600);
+      };
+      if(document.readyState === 'complete') idle();
+      else window.addEventListener('load', idle);
+    } catch(e){}
+  })();
+
   window.MYPTheme = { toggle: toggleTheme, apply: applyTheme, set: setTheme, openQuote: openQuote, openSearch: openSearch };
 
 })();

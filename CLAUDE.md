@@ -145,6 +145,17 @@ Exceptions, approved by Dev (`glass.css` sections 16 and 17). Nothing else may b
   `pageswap`). The browser animates snapshots, not the live page. Keep `view-transition-name`
   values unique on a page, or the browser skips the whole transition.
 
+- Small icons (24–32px) may morph their shape and draw their stroke, 500 ms or less (Dev,
+  Dec 2026). This is `assets/motion.js` on GSAP MorphSVG and DrawSVG, self-hosted in
+  `assets/vendor/gsap/` (GSAP 3.13, free standard licence). It does the sun / moon toggle, the
+  checklist tick drawing itself, and a strand step's number turning into a check once every
+  item for that step is ticked. `theme.js` loads GSAP and `motion.js` when the page is idle;
+  it skips them under reduced motion and on any page whose file name has "fa" as a word, so
+  FA pages never get them. Do not add a `<script>` tag for GSAP to a page.
+
+The checklist box is drawn by `glass.css` (`.ck input`, `appearance:none`, tick as a CSS
+background), so it works without JS and in forced-colours mode falls back to the native box.
+
 Strand steps slide with FLIP (`strand.js`, `glide()`): measure, change, then animate
 `transform` back to zero with the Web Animations API, 360 ms. Use the same helper for any new
 "things move when one opens" motion rather than animating `height`.
