@@ -143,6 +143,16 @@ The page is flat: white cards with a 1px border, no moving backdrop and no blur.
 approved by Dev, for this page only: "Open writing template" is a blue (`--myp-accent`) button.
 Everything else that can be clicked or is selected uses the same blue.
 
+Every criterion page now uses the same workspace, built at load time by `assets/strand.js` from
+the page's own markup (Dev, Dec 2026). A page opts in with `data-sw-crits="a b c d"` on `<body>`
+(the criteria that have a page in that folder), `strand.css` after `glass.css`, and
+`<script src="../assets/strand.js">` after `theme.js` and before `glide.js`. The script only
+moves and labels existing elements: the objective becomes the strand title, `.flow` becomes the
+step strip, each `article.step` becomes an accordion row, `.ctbox` and the open step's `.ex` go
+in the right rail. It never touches `.ck` labels, so checklist IDs do not change. Keep the
+running order in `README.md` when adding a strand, or the script has nothing to build from.
+Without JS the page shows exactly as written.
+
 ---
 
 ## House style — JavaScript

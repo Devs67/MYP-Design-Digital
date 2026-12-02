@@ -1,9 +1,11 @@
 /* ============================================================
    Strand workspace layout (design/BUILD-BRIEF.md, step 10).
 
-   Linked after glass.css, on the pilot page only:
-   myp4-5/strand-pilot.html. Layout only: colours, type and the
-   content components (.ex, .band, .ck ...) come from glass.css.
+   Linked after glass.css on the pilot (myp4-5/strand-pilot.html) and
+   on every criterion page, where assets/strand.js builds the same
+   layout from the page's own markup (section 10). Layout only:
+   colours, type and the content components (.ex, .band, .ck ...)
+   come from glass.css.
 
    The look follows design/strand-workspace/ref-strand-i.png: flat
    white cards with a 1px border on the pale blue page. No moving
@@ -289,4 +291,41 @@
 @media print{
   .sw-top__tools,.sw-side,.sw-collapse,.sw-strip{display:none}
   .sw-shell{display:block}
+}
+
+
+/* ============ 10  ROLLED OUT: criterion pages built by strand.js ============
+   strand.js moves each page's own markup into the workspace. These rules
+   cover the parts the pilot wrote by hand: the hidden originals, the
+   template card in the hero, the objective as the title, and the step
+   count, which is not always four. */
+.sw-page .topbar[hidden],.sw-page .myp-tools[hidden],.sw-page .myp-hero[hidden],
+.sw-page nav.tabs[hidden],.sw-rail[hidden]{display:none !important}
+/* the page's own jump menu: the sidebar's "On this strand" replaces it */
+.sw-js .sw-main [data-panel] > .jump{display:none}
+.sw-js .sw-main [data-panel]{padding:0}
+
+.sw-hero h1{font-size:clamp(24px,2.3vw,32px);line-height:1.25;max-width:30ch}
+.sw-hero h1 .ct{color:inherit}
+.sw-hero__txt .sw-hero__limit{margin-top:12px}
+.sw-hero .sw-tpl{display:contents}
+.sw-hero .sw-tpl > .tpl{flex:0 1 460px;min-width:0;margin:0;padding:18px 20px;border:1px solid var(--myp-border);
+  border-radius:16px;background:var(--myp-surface);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.sw-hero .sw-tpl > .docpreview{flex:1 1 100%;margin:0}
+.sw-hero .tpl h3{font-size:17px;line-height:24px}
+.sw-hero .tpl p{font-size:13.5px;line-height:20px}
+
+.sw-strip__row{grid-template-columns:repeat(var(--sw-n,4),minmax(0,1fr))}
+.sw-steps > h2.sw-sr + .sw-step{margin-top:0}
+.sw-step__body > .sw-step__intro:first-child{margin-top:14px}
+.sw-step__body > p.sub{color:var(--myp-muted)}
+
+/* command terms: a list in the rail, not the flip tiles */
+.sw-rail .ctiles{display:none}
+.sw-rail .sw-terms .ctrow{display:flex}
+.sw-rail .ctall > summary{font:700 14px/20px var(--myp-font-body);color:var(--myp-interaction)}
+
+@media (max-width:900px){
+  .sw-strip__row{grid-template-columns:repeat(var(--sw-n,4),minmax(208px,1fr))}
+  .sw-hero .sw-tpl > .tpl{flex:1 1 100%}
 }
