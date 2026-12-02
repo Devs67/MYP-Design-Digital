@@ -291,6 +291,11 @@
 @media (max-width:420px){
   .sw-btn--template,.sw-btn--template:hover{padding-left:16px;padding-right:16px}
 }
+/* phones fold sections (style.css, 760px): the closed checklist shows its count */
+.sw-seccount{display:none;margin:6px 0 0;font-family:var(--myp-font-mono);font-size:12px;line-height:16px;color:var(--myp-muted)}
+@media (max-width:760px){
+  .sw-seccount{display:block}
+}
 
 @media print{
   .sw-top__tools,.sw-side,.sw-collapse,.sw-strip{display:none}

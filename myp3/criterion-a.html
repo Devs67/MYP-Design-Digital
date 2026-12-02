@@ -1048,7 +1048,7 @@
     }catch(e){}
   })();
 
-  // each strand panel gets its own independent checklist tracker (in-memory only — no code sync yet)
+  // each strand panel gets its own independent checklist tracker (progress.js saves ticks against a progress code)
   document.querySelectorAll('[data-panel]').forEach(function(panel){
     var boxes = panel.querySelectorAll('.ck input');
     var bar   = panel.querySelector('.meter i');
@@ -1206,8 +1206,7 @@
     var io = new IntersectionObserver(function(entries){
       for(var i=0;i<entries.length;i++){
         var e = entries[i];
-        if(e.isIntersecting) e.target.classList.add('in');
-        else e.target.classList.remove('in');
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
       }
     }, {rootMargin:'14% 0px 14% 0px', threshold:0});
 
@@ -1313,5 +1312,6 @@
 <script src="../assets/theme.js"></script>
 <script src="../assets/strand.js"></script>
 <script src="../assets/glide.js"></script>
+<script src="../assets/progress.js" data-page="myp3-criterion-a"></script>
 </body>
 </html>

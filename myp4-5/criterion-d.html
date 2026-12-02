@@ -2051,12 +2051,11 @@
     var SEL = '.step,.fwc,.band,.clgroup,.trap,.crit,.docwrap,.flow,.tabwrap,'
             + '.mm,.aspects,.flip,.cite-warn,.conflict,.keyline,.obj,.ctbox,.strands,.matrix';
 
-    // bidirectional: eases in whether you arrive scrolling down or back up
+    // reveal once, then stop watching, so text never blinks when you scroll back up
     var io = new IntersectionObserver(function(entries){
       for(var i=0;i<entries.length;i++){
         var e = entries[i];
-        if(e.isIntersecting) e.target.classList.add('in');
-        else e.target.classList.remove('in');
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
       }
     }, {rootMargin:'14% 0px 14% 0px', threshold:0});
 

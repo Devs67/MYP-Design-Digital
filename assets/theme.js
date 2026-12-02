@@ -441,6 +441,42 @@
     } catch(e){}
   })();
 
+  // "Continue where you left off": strand.js stores the last criterion page,
+  // strand and step; Home and the year pages show it in [data-myp-continue].
+  // A year page only shows a page from its own folder.
+  (function(){
+    try {
+      var slot = document.querySelector('[data-myp-continue]');
+      if(!slot) return;
+      var last = JSON.parse(window.localStorage.getItem('myp-last') || 'null');
+      if(!last || typeof last.path !== 'string' || typeof last.label !== 'string') return;
+      if(last.path.charAt(0) !== '/' || last.path.charAt(1) === '/') return;
+      var here = window.location.pathname.replace(/[^\/]*$/, '');
+      var there = last.path.replace(/[#?].*$/, '').replace(/[^\/]*$/, '');
+      if(slot.getAttribute('data-myp-continue') === 'folder' && here !== there) return;
+      var href = last.path;
+      var t = /[?&]theme=(dark|light)\b/.exec(window.location.search);
+      if(t) href = href.replace(/(#.*)?$/, '?theme=' + t[1] + '$1');
+      var a = document.createElement('a');
+      a.className = 'myp-continue';
+      a.href = href;
+      var k = document.createElement('span');
+      k.className = 'myp-continue__k';
+      k.textContent = 'Continue where you left off';
+      var v = document.createElement('span');
+      v.className = 'myp-continue__t';
+      v.textContent = last.label;
+      var i = document.createElement('span');
+      i.className = 'myp-icon myp-icon--arrow-right';
+      i.setAttribute('aria-hidden', 'true');
+      v.appendChild(i);
+      a.appendChild(k);
+      a.appendChild(v);
+      slot.appendChild(a);
+      slot.hidden = false;
+    } catch(e){}
+  })();
+
   window.MYPTheme = { toggle: toggleTheme, apply: applyTheme, set: setTheme, openQuote: openQuote, openSearch: openSearch };
 
 })();

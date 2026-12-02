@@ -498,6 +498,13 @@
     prog.hidden = !boxes.length;
     if(!boxes.length) return;
     var n = boxes.filter(function(b){ return b.checked; }).length;
+    // phones fold each section: a closed checklist says what is inside it
+    $$('.sec[data-collapsible]', panel).forEach(function(sec){
+      var bx = $$('.ck input', sec), hg = $('.sechead .hgroup', sec);
+      if(!bx.length || !hg) return;
+      var tag = $('.sw-seccount', hg) || hg.appendChild(make('p', 'sw-seccount'));
+      tag.textContent = bx.length + ' items · ' + bx.filter(function(b){ return b.checked; }).length + ' ticked';
+    });
     var was = countEl.textContent;
     countEl.textContent = n + ' / ' + boxes.length + ' checked';
     // a tick nudges the count: up when it grows, down when it shrinks
@@ -594,6 +601,21 @@
   fromHash();
   window.addEventListener('hashchange', fromHash);
   refresh();
+
+  /* ---------- remember this place for "Continue where you left off" ----------
+     Path and #strand-step only: never ?code=, because school iPads are shared. */
+  function remember(){
+    try {
+      var h = window.location.hash || '';
+      var m = /^#(i{1,3}|iv)(?:-step-(\d+))?$/.exec(h);
+      var on = tabs.filter(function(t){ return t.classList.contains('on'); })[0];
+      var label = year + ' · Criterion ' + CRIT + (on ? ' · ' + text(on) : '') + (m && m[2] ? ' · Step ' + m[2] : '');
+      window.localStorage.setItem('myp-last', JSON.stringify({ path: window.location.pathname + (m ? h : ''), label: label }));
+    } catch(e){}
+  }
+  remember();
+  window.addEventListener('pagehide', remember);
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'hidden') remember(); });
 
   } catch(err){
     // something unexpected: show the page as it was rather than half built

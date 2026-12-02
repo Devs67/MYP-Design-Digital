@@ -221,9 +221,10 @@ Checklist saving lives in `assets/progress.js`, linked after the page script wit
 Worker key: `<script src="../assets/progress.js" data-page="criterion-a"></script>`. It adds the
 "Save your progress." card above every `.clbar` and the Get / Enter / Connected dialogs. Never
 change its `hash()` or `labelOf()`, and never change a page's `data-page` key: saved ticks and
-teacher notes hang off both. All three MYP 4 & 5 criterion pages use it (`criterion-a`,
-`criterion-b`, `criterion-c`). MYP 3 checklists are in-memory only: no Worker page key exists
-for them yet.
+teacher notes hang off both. The four MYP 4 & 5 criterion pages use it (`criterion-a` to
+`criterion-d`), and so does MYP 3 Criterion A (`myp3-criterion-a`, Dec 2026). A code restores
+ticks by strand and item text, not by page, so an item worded the same on two pages in the
+same strand would tick on both: keep item text distinct between pages.
 
 ---
 
