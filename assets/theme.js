@@ -400,7 +400,7 @@
       for(var i = 0; i < leads.length; i++){
         var a = leads[i].parentNode;
         while(a && a.tagName !== 'A') a = a.parentNode;
-        if(a && a.href === to && /criterion-[a-d]\.html([?#]|$)/.test(to)){
+        if(a && a.href === to && /criterion-[a-d](\.html)?([?#]|$)/.test(to)){
           leads[i].style.viewTransitionName = 'myp-crit-pill';
           (function(el){
             e.viewTransition.finished.then(function(){ el.style.viewTransitionName = ''; }, function(){ el.style.viewTransitionName = ''; });
@@ -418,7 +418,7 @@
     try {
       if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       var file = '/' + (window.location.pathname.split('/').pop() || '');
-      if(/[\/_-]fa(\d|[._-])/i.test(file)) return;
+      if(/[\/_-]fa(\d|[._-]|$)/i.test(file)) return;
       var me = document.currentScript;
       if(!me || !me.src) return;
       var base = me.src.replace(/theme\.js(\?.*)?$/, '');

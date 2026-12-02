@@ -54,7 +54,7 @@
   var critName = text(heroTitle).replace(/^Criterion\s+[A-D]\s*[—–-]\s*/, '');
   var gradeLink = $('.topbar__grades [aria-current]');
   var year = text(gradeLink) || 'MYP';
-  var homeHref = (gradeLink && gradeLink.getAttribute('href')) || 'index.html';
+  var homeHref = (gradeLink && gradeLink.getAttribute('href')) || './';
   var brand = $('.topbar__brand');
   var tools = $('nav.myp-tools');
   var tabs = tabsNav ? $$('.tab', tabsNav) : [];
@@ -62,7 +62,7 @@
   /* ---------- header row ---------- */
   var top = make('header', 'sw-top');
   top.innerHTML =
-    '<a class="sw-brand" href="' + esc(brand ? brand.getAttribute('href') : '../index.html') + '">' + icon('layout-grid') + 'MYP Design</a>' +
+    '<a class="sw-brand" href="' + esc(brand ? brand.getAttribute('href') : '../') + '">' + icon('layout-grid') + 'MYP Design</a>' +
     '<nav class="sw-crumbs" aria-label="Breadcrumb">' +
       '<a href="' + esc(homeHref) + '">' + esc(year) + '</a>' +
       '<span>Criterion ' + esc(CRIT) + '</span>' +
@@ -75,7 +75,7 @@
     var search = $('[data-search-open]', tools);
     if(search){ search.className = 'sw-search'; topTools.appendChild(search); }
     $$('a.myp-tool', tools).forEach(function(a){
-      if(/teacher\.html$/.test(a.getAttribute('href') || '')){ a.className = 'sw-toplink'; topTools.appendChild(a); }
+      if(/teacher(\.html)?([?#]|$)/.test(a.getAttribute('href') || '')){ a.className = 'sw-toplink'; topTools.appendChild(a); }
     });
     var toggle = $('.myp-theme-switch', tools);
     if(toggle) topTools.appendChild(toggle);
@@ -97,7 +97,7 @@
   ['a', 'b', 'c', 'd'].forEach(function(k){
     var K = k.toUpperCase(), sr = '<span class="sw-sr">Criterion </span>';
     if(k === crit) critHtml += '<span aria-current="true">' + sr + K + '</span>';
-    else if(crits.indexOf(k) !== -1) critHtml += '<a href="criterion-' + k + '.html">' + sr + K + '</a>';
+    else if(crits.indexOf(k) !== -1) critHtml += '<a href="criterion-' + k + '">' + sr + K + '</a>';
     else critHtml += '<span class="is-off" aria-disabled="true" title="Coming">' + sr + K + '<span class="sw-sr"> (Coming)</span></span>';
   });
 

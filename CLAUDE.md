@@ -29,6 +29,12 @@ Exception, approved by Dev: `lesson-experience-app/` is a React + Vite app built
 
 **Do not edit files in `examples/`.** They are real student portfolios.
 
+**Links are clean URLs (Dev, Dec 2026).** Write `href="criterion-a"`, not
+`criterion-a.html`, and `href="myp3/"` or `href="./"`, not `index.html`. GitHub Pages serves
+`criterion-a.html` for `/criterion-a`; the old `.html` addresses still work. Preview with
+`py -3 design/serve.py 5500`, which does the same lookup. Code that tests a page's name must
+accept both forms (`/criterion-[a-d](\.html)?([?#]|$)/`).
+
 ---
 
 ## House style — CSS

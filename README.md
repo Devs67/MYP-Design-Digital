@@ -151,9 +151,12 @@ and marked `noindex`.
 
 ## Local development
 
-Open with VS Code Live Server, not by double-clicking the file. The Worker only accepts
-requests from `devs67.github.io`, `127.0.0.1:5500` and `localhost:5500`, so `file://` will
-fail on anything that touches the API.
+Run `py -3 design/serve.py 5500` from the site folder, then open http://localhost:5500/.
+Pages link each other without ".html" (`myp4-5/criterion-a`, `myp3/`), as GitHub Pages
+allows; this small server does the same lookup, which Live Server and plain
+`python -m http.server` do not. Double-clicking a file (`file://`) opens it but its links
+will not follow. The Worker only accepts requests from `devs67.github.io`, `127.0.0.1:5500`
+and `localhost:5500`, so `file://` will also fail on anything that touches the API.
 
 ---
 
