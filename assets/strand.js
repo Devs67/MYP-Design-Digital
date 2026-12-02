@@ -372,6 +372,26 @@
   });
 
   /* ---------- the accordion, the strip and #i-step-n links ---------- */
+  var calm = true;
+  try { calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){}
+
+  // FLIP: run change(), then slide each element from where it was to where it
+  // now is. Transform only, 360ms; skipped under reduced motion or for jumps
+  // bigger than the screen (those read better as a cut).
+  function glide(els, change){
+    if(calm || !els.length || !els[0].animate){ change(); return; }
+    var before = els.map(function(el){ return el.getBoundingClientRect().top; });
+    change();
+    els.forEach(function(el, i){
+      var dy = before[i] - el.getBoundingClientRect().top;
+      if(Math.abs(dy) < 1 || Math.abs(dy) > window.innerHeight) return;
+      try {
+        el.animate([{ transform: 'translateY(' + dy + 'px)' }, { transform: 'none' }],
+                   { duration: 360, easing: 'cubic-bezier(.22,.61,.36,1)' });
+      } catch(e){}
+    });
+  }
+
   function wireSteps(panel, p, steps, row, exCard, rail){
     var items = $$('.sw-strip__item', row);
     var slot = $('[data-ex-slot]', exCard);
@@ -400,17 +420,22 @@
       if(!(n >= 1 && n <= steps.length)) return;
       current = n;
       var openNow = !opts.close;
-      steps.forEach(function(st){
-        var on = openNow && stepOf(st) === n;
-        st.classList.toggle('is-open', on);
-        var tog = $('.sw-step__tog', st);
-        if(tog) tog.setAttribute('aria-expanded', on ? 'true' : 'false');
-      });
+      function toggle(){
+        steps.forEach(function(st){
+          var on = openNow && stepOf(st) === n;
+          st.classList.toggle('is-open', on);
+          var tog = $('.sw-step__tog', st);
+          if(tog) tog.setAttribute('aria-expanded', on ? 'true' : 'false');
+        });
+        placeExample();
+      }
+      // a student's click slides the rows below; page load and deep links just open
+      if(opts.url) glide(steps, toggle);
+      else toggle();
       items.forEach(function(a){
         if(stepOf(a) === n) a.setAttribute('aria-current', 'step');
         else a.removeAttribute('aria-current');
       });
-      placeExample();
       if(opts.url){
         try { window.history.replaceState(null, '', window.location.pathname + window.location.search + '#' + p + '-step-' + n); } catch(e){}
       }
@@ -473,8 +498,18 @@
     prog.hidden = !boxes.length;
     if(!boxes.length) return;
     var n = boxes.filter(function(b){ return b.checked; }).length;
+    var was = countEl.textContent;
     countEl.textContent = n + ' / ' + boxes.length + ' checked';
+    // a tick nudges the count: up when it grows, down when it shrinks
+    if(!calm && was && was !== countEl.textContent && countEl.animate && n !== lastCount && lastCount !== null){
+      try {
+        countEl.animate([{ transform: 'translateY(' + (n > lastCount ? 6 : -6) + 'px)', opacity: 0.35 }, { transform: 'none', opacity: 1 }],
+                        { duration: 280, easing: 'cubic-bezier(.22,.61,.36,1)' });
+      } catch(e){}
+    }
+    lastCount = n;
   }
+  var lastCount = null;
 
   function refresh(){
     var panel = openPanel();

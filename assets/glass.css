@@ -757,6 +757,7 @@ footer > .wrap{width:100%}
 .clbar{gap:16px;margin-bottom:20px}
 .meter{height:8px;background:var(--myp-tint);border-radius:99px}
 .meter i{background:var(--myp-accent)}
+@media (prefers-reduced-motion:no-preference){.meter i{transition:transform .4s cubic-bezier(.22,.61,.36,1)}}
 .count{font-family:var(--myp-font-mono);font-size:12px;color:var(--myp-muted)}
 .rst{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:12px;
   border:1px solid var(--myp-border);background:var(--myp-tint);color:var(--myp-interaction);
@@ -1747,7 +1748,7 @@ a.myp-row::after{content:"";position:absolute;inset:-1px;border-radius:inherit;b
    highlight. */
 .myp-glide{position:relative}
 .myp-glide__pill{position:absolute;left:0;top:0;width:0;height:0;display:none;box-sizing:border-box;pointer-events:none;
-  border:1px solid var(--myp-interaction);background:var(--myp-interaction-tint);box-shadow:0 4px 14px rgba(161,60,102,.14)}
+  border:1px solid var(--myp-interaction);background:var(--myp-interaction-tint);box-shadow:0 4px 14px rgba(40,98,174,.14)}
 :root.dark .myp-glide__pill{box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .myp-glide--on > .myp-glide__pill{display:block}
 .myp-glide > :not(.myp-glide__pill){position:relative}
@@ -1761,5 +1762,17 @@ a.myp-row::after{content:"";position:absolute;inset:-1px;border-radius:inherit;b
   /* between pages the year pill glides too, where the browser can */
   @view-transition{navigation:auto}
   .topbar__grades > .myp-glide__pill{view-transition-name:myp-year-pill}
+  /* the header stays put from page to page (the strand workspace builds .sw-top) */
+  .topbar,.sw-top{view-transition-name:myp-header}
+  /* on a criterion page the A to D pill is the landing spot for the letter
+     tile clicked on the year page (theme.js names that tile on pageswap) */
+  .sw-crit > .myp-glide__pill{view-transition-name:myp-crit-pill}
+  ::view-transition-group(*){animation-duration:.38s;animation-timing-function:cubic-bezier(.22,.61,.36,1)}
+  /* a page change: the old page fades, the new one rises 10px as it fades in.
+     The theme switch (.myp-theming) keeps its plain crossfade. */
+  :root:not(.myp-theming)::view-transition-old(root){animation:mypVtOut .2s ease-in both}
+  :root:not(.myp-theming)::view-transition-new(root){animation:mypVtIn .38s cubic-bezier(.22,.61,.36,1) both}
+  @keyframes mypVtOut{to{opacity:0}}
+  @keyframes mypVtIn{from{opacity:0;transform:translateY(10px)}}
 }
 @media print{.myp-glide__pill{display:none !important}}

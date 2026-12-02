@@ -139,6 +139,15 @@ Exceptions, approved by Dev (`glass.css` sections 16 and 17). Nothing else may b
 - The keyboard focus outline eases in over 160 ms.
 - The selection pill transitions `width` as well as `transform` (it is absolutely positioned,
   so nothing reflows).
+- Page changes use cross-document view transitions (`glass.css` section 17, 380 ms): the old
+  page fades, the new one rises in, the header (`myp-header`) stays put, and the criterion
+  letter tile clicked on a year page flies to the A to D pill (`theme.js` names it on
+  `pageswap`). The browser animates snapshots, not the live page. Keep `view-transition-name`
+  values unique on a page, or the browser skips the whole transition.
+
+Strand steps slide with FLIP (`strand.js`, `glide()`): measure, change, then animate
+`transform` back to zero with the Web Animations API, 360 ms. Use the same helper for any new
+"things move when one opens" motion rather than animating `height`.
 
 Under `prefers-reduced-motion: reduce` the background is still, nothing enters or lifts, and the
 pill jumps.

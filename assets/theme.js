@@ -387,6 +387,30 @@
     }
   });
 
+  // page change: the letter tile of the criterion row being opened flies to
+  // the A to D pill on the criterion page (glass.css section 17)
+  window.addEventListener('pageswap', function(e){
+    try {
+      if(!e.viewTransition) return;
+      // a skipped transition (slow page, back/forward) is not an error
+      e.viewTransition.ready.then(null, function(){});
+      if(!e.activation || !e.activation.entry) return;
+      var to = e.activation.entry.url;
+      var leads = document.querySelectorAll('a.myp-row .myp-row__lead');
+      for(var i = 0; i < leads.length; i++){
+        var a = leads[i].parentNode;
+        while(a && a.tagName !== 'A') a = a.parentNode;
+        if(a && a.href === to && /criterion-[a-d]\.html([?#]|$)/.test(to)){
+          leads[i].style.viewTransitionName = 'myp-crit-pill';
+          (function(el){
+            e.viewTransition.finished.then(function(){ el.style.viewTransitionName = ''; }, function(){ el.style.viewTransitionName = ''; });
+          })(leads[i]);
+          break;
+        }
+      }
+    } catch(err){}
+  });
+
   window.MYPTheme = { toggle: toggleTheme, apply: applyTheme, set: setTheme, openQuote: openQuote, openSearch: openSearch };
 
 })();
