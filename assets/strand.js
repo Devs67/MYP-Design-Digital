@@ -47,6 +47,27 @@
   root.classList.add('sw-js');
   body.classList.add('sw-page');
 
+  // Building the workspace moves sections, and a moved iframe loads even when it
+  // is lazy and its strand is hidden (megabytes of sample PDFs and slides).
+  // Hold back each lazy iframe's address until its strand is the one showing.
+  var parked = $$('iframe[loading="lazy"][src]', main);
+  parked.forEach(function(f){
+    f.setAttribute('data-sw-src', f.getAttribute('src'));
+    f.removeAttribute('src');
+  });
+  function unpark(all){
+    parked = parked.filter(function(f){
+      var hid = false;
+      for(var el = f.parentNode; el && el !== main && !hid; el = el.parentNode){
+        if(el.hasAttribute && el.hasAttribute('data-panel') && el.hidden) hid = true;
+      }
+      if(hid && !all) return true;
+      f.setAttribute('src', f.getAttribute('data-sw-src'));
+      f.removeAttribute('data-sw-src');
+      return false;
+    });
+  }
+
   var crit = (body.getAttribute('data-crit') || '').toLowerCase();
   var CRIT = crit.toUpperCase();
   var crits = (body.getAttribute('data-sw-crits') || '').split(/\s+/);
@@ -610,6 +631,7 @@
   var lastCount = null;
 
   function refresh(){
+    unpark();
     var panel = openPanel();
     var s = panel && panel.getAttribute ? panel.getAttribute('data-panel') : '';
     var on = tabs.filter(function(t){ return t.classList.contains('on'); })[0];
@@ -789,6 +811,7 @@
 
   } catch(err){
     // something unexpected: show the page as it was rather than half built
+    try { if(parked) unpark(true); } catch(e){}
     try {
       root.classList.remove('sw-js');
       body.classList.remove('sw-page');

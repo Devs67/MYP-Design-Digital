@@ -200,7 +200,12 @@ page is fully read, so the workspace is built before it shows and page changes g
 popping), and `<script src="../assets/strand.js">` after `theme.js` and before `glide.js`. The script only
 moves and labels existing elements: the objective becomes the strand title, `.flow` becomes the
 step strip, each `article.step` becomes an accordion row, `.ctbox` and the open step's `.ex` go
-in the right rail. It never touches `.ck` labels, so checklist IDs do not change. Keep the
+in the right rail. It never touches `.ck` labels, so checklist IDs do not change.
+Embedded sample PDFs are `<object data="...pdf">` with only the `.pdffail` text inside: no
+fallback `<iframe>`, because an iframe downloads its PDF even inside a hidden strand. Slides and
+Figma embeds are `<iframe loading="lazy">`; `strand.js` holds back their `src` until their strand
+is showing, because moving a section (the fold-away `.secbody` wrapper, the workspace build)
+makes a lazy iframe load anyway. Keep the
 running order in `README.md` when adding a strand, or the script has nothing to build from.
 Without JS the page shows exactly as written.
 
