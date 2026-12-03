@@ -1007,8 +1007,12 @@ footer.myp-footer{width:var(--myp-col);margin:56px auto 0;padding:24px 0 32px;bo
 .myp-footer a{color:var(--myp-muted);text-decoration:none}
 .myp-footer a:hover{color:var(--myp-interaction);text-decoration:underline}
 .myp-footer__crumb > * + *::before{content:"/";margin:0 10px;color:var(--myp-muted)}
-.myp-footer__links{display:flex;flex-wrap:wrap;gap:4px 0}
-.myp-footer__links > * + *::before{content:"\00b7";margin:0 10px;color:var(--myp-muted)}
+/* footer links as one group of pill buttons, like the A to D buttons (Dev, Dec 2026) */
+.myp-footer__links{display:inline-flex;flex-wrap:wrap;align-self:flex-start;gap:4px;padding:4px;
+  border:1px solid var(--myp-glass-border);border-radius:26px;background:var(--myp-surface);box-shadow:var(--myp-glass-shadow)}
+.myp-footer__links > *{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px}
+.myp-footer__links > a:hover{background:var(--myp-interaction-tint);text-decoration:none}
+.myp-footer__links > span{color:var(--myp-muted)}
 .myp-footer .attrib{font-size:13px}
 
 /* ---- hero search (the Home hero itself is in section 15) ---- */
