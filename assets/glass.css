@@ -1530,27 +1530,8 @@ div.myp-stats > :where(.myp-stat){min-width:0;padding:16px;display:flex;flex-dir
   box-shadow:var(--myp-glass-shadow)}
 .myp-hero--home .myp-input__label{font-weight:400;color:var(--myp-body)}
 
-/* the design cycle, as four tiles. It is information, not a control:
-   no link, no hover, no motion. Read A B C D, drawn A B / D C. */
+/* the design cycle on Home is the ring from section 18, playing A to D on its own */
 .myp-cycle{min-width:0}
-.myp-cycle__grid{list-style:none;margin:12px 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.myp-cycle__tile{min-height:120px;padding:24px;border:1px solid var(--myp-border);border-radius:var(--myp-radius-card);
-  background:var(--myp-tint-soft)}
-.myp-cycle__tile b{display:block;font:500 24px/32px var(--myp-font-display);color:var(--myp-text)}
-.myp-cycle__tile span{display:block;margin-top:12px;font-size:var(--myp-small-size);line-height:var(--myp-small-line);color:var(--myp-body)}
-.myp-cycle__tile--c{order:4}
-.myp-cycle__tile--d{order:3}
-/* where the four tiles meet: a clockwise loop, A B / D C. Section 16 draws it in on Home. */
-.myp-cycle__board{position:relative}
-.myp-cycle__loop{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;
-  display:flex;align-items:center;justify-content:center;border:1px solid var(--myp-border);border-radius:999px;
-  background:var(--myp-surface);box-shadow:var(--myp-glass-shadow);color:var(--myp-accent);pointer-events:none}
-.myp-cycle__loop svg{display:block;width:28px;height:28px}
-.myp-cycle__arc{stroke-dasharray:1}
-@media (max-width:560px){
-  .myp-cycle__loop{width:44px;height:44px;margin:-22px 0 0 -22px}
-  .myp-cycle__loop svg{width:22px;height:22px}
-}
 
 /* sections and cards */
 .myp-section{width:var(--myp-col);margin:40px auto 0}
@@ -1584,7 +1565,6 @@ div.myp-stats > :where(.myp-stat){min-width:0;padding:16px;display:flex;flex-dir
   .myp-section__title{margin-bottom:16px}
 }
 @media (max-width:560px){
-  .myp-cycle__tile{min-height:0;padding:16px}
   .myp-card{padding:20px}
 }
 
@@ -1692,13 +1672,6 @@ div.myp-stats > :where(.myp-stat){min-width:0;padding:16px;display:flex;flex-dir
   .myp-home .myp-cycle{animation:mypFade .5s ease-out 120ms both}
   .myp-home .myp-section{animation:mypRise12 .5s var(--myp-ease) 180ms both}
   .myp-home .myp-section ~ .myp-section{animation-duration:.6s;animation-delay:240ms}
-  /* the design cycle's loop pops in, draws itself clockwise, then its arrowhead lands
-     (approved exception, Dev Dec 2026: a drawing larger than an icon, stroke-dashoffset) */
-  .myp-home .myp-cycle__loop{animation:mypLoopIn .4s var(--myp-ease) 360ms both}
-  .myp-home .myp-cycle__arc{animation:mypDraw .6s var(--myp-ease) 520ms both}
-  .myp-home .myp-cycle__head{animation:mypFade .2s ease-out 1.1s both}
-  @keyframes mypLoopIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
-  @keyframes mypDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
   @keyframes mypRise8{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   @keyframes mypRise12{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 }
@@ -1920,3 +1893,32 @@ a.myp-cyc__big.is-on:hover{color:var(--myp-interaction-hover)}
   .is-pinned .myp-cyc__steps{display:flex}
   .is-pinned .myp-cyc__step{visibility:visible;opacity:1;transform:none}
 }
+
+/* Home: the same ring, playing A to D on its own (cycle.js, part 2; Dev, Dec 2026).
+   Without JS it shows A and a list of all four. The letter is a path so it can morph
+   (GSAP MorphSVG, loaded by theme.js); without GSAP it just swaps. */
+.myp-hcyc{--myp-cyc:#0B2A9B;--myp-cyc-track:#C3CCD9;display:flex;flex-direction:column;align-items:center}
+:root.dark .myp-hcyc{--myp-cyc:#92C5FF;--myp-cyc-track:#395474}
+.myp-hcyc > .myp-category{align-self:stretch}
+.myp-hcyc__stage{width:min(100%,360px);aspect-ratio:1 / 1;margin:20px 0 4px}
+.myp-hcyc__stage svg{display:block;width:100%;height:100%;overflow:visible}
+.myp-hcyc__letter{fill:var(--myp-cyc)}
+.myp-hcyc__steps{list-style:none;margin:12px 0;padding:0;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:4px 24px;font-size:var(--myp-small-size);line-height:var(--myp-small-line);color:var(--myp-body)}
+.myp-hcyc__steps b{margin-right:4px;font-weight:700;color:var(--myp-cyc)}
+.myp-hcyc.is-live .myp-hcyc__steps{grid-template-columns:minmax(0,1fr);margin:8px 0 0;text-align:center;
+  font-size:22px;line-height:30px;color:var(--myp-text)}
+.myp-hcyc.is-live .myp-hcyc__step{grid-area:1 / 1;visibility:hidden;opacity:0}
+.myp-hcyc.is-live .myp-hcyc__step.is-on{visibility:visible;opacity:1}
+.myp-hcyc .myp-cyc__nav{display:none}
+.myp-hcyc.is-live .myp-cyc__nav{display:inline-flex;gap:4px;margin:16px 0 12px;padding:4px;border:1px solid var(--myp-glass-border);
+  border-radius:999px;background:var(--myp-surface);box-shadow:var(--myp-glass-shadow)}
+.myp-hcyc .myp-cyc__nav button{width:44px;height:44px;font-size:18px}
+@media (max-width:560px){.myp-hcyc__stage{width:min(100%,280px)}}
+@media (prefers-reduced-motion:no-preference){
+  .myp-hcyc.is-live .myp-hcyc__step{transform:translateY(8px);
+    transition:opacity .25s ease-out,transform .4s var(--myp-ease),visibility 0s linear .4s}
+  .myp-hcyc.is-live .myp-hcyc__step.is-past{transform:translateY(-8px)}
+  .myp-hcyc.is-live .myp-hcyc__step.is-on{transform:none;transition-delay:.12s,.12s,0s}
+}
+@media (forced-colors:active){.myp-hcyc__letter{fill:CanvasText}}

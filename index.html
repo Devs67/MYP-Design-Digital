@@ -116,16 +116,28 @@ html{scroll-behavior:smooth}
     </div>
     <p class="myp-continue-slot" data-myp-continue hidden></p>
   </div>
-  <div class="myp-cycle">
+  <div class="myp-cycle myp-hcyc" data-cycle-home>
     <p class="myp-category" id="cycleLabel">One cycle. Many possibilities.</p>
-    <div class="myp-cycle__board">
-    <ul class="myp-cycle__grid" aria-labelledby="cycleLabel">
-      <li class="myp-cycle__tile"><b>A</b><span>Inquire &amp; analyse</span></li>
-      <li class="myp-cycle__tile"><b>B</b><span>Develop ideas</span></li>
-      <li class="myp-cycle__tile myp-cycle__tile--c"><b>C</b><span>Create the solution</span></li>
-      <li class="myp-cycle__tile myp-cycle__tile--d"><b>D</b><span>Evaluate &amp; improve</span></li>
-    </ul>
-    <span class="myp-cycle__loop" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path class="myp-cycle__arc" pathLength="1" d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path class="myp-cycle__head" d="M21 3v5h-5"/></svg></span>
+    <div class="myp-hcyc__stage" aria-hidden="true">
+      <svg viewBox="0 0 640 640" focusable="false">
+        <g class="myp-cyc__track">
+          <path d="M127.2 90.2A300 300 0 0 1 512.8 90.2"/>
+          <path d="M127.2 90.2A300 300 0 0 1 512.8 90.2" transform="rotate(90 320 320)"/>
+          <path d="M127.2 90.2A300 300 0 0 1 512.8 90.2" transform="rotate(180 320 320)"/>
+          <path d="M127.2 90.2A300 300 0 0 1 512.8 90.2" transform="rotate(270 320 320)"/>
+        </g>
+        <path class="myp-cyc__arc" d="M124.6 87.1A304 304 0 0 1 515.4 87.1"/>
+        <path class="myp-hcyc__letter" d="M261.7 441.9 L261.7 455.4 L186 455.4 L186 441.9 L204.6 436.9 L293.1 204.6 L346.9 204.6 L435 436.9 L454 441.9 L454 455.4 L343.2 455.4 L343.2 441.9 L372 436.9 L348.2 372.5 L252.6 372.5 L229.8 436.9 L261.7 441.9ZM301.3 242.1 L260.3 352.1 L341.2 352.1 L301.3 242.1Z"/>
+      </svg>
+    </div>
+    <ol class="myp-hcyc__steps" aria-labelledby="cycleLabel">
+      <li class="myp-hcyc__step is-on"><b>A</b> Inquire &amp; analyse</li>
+      <li class="myp-hcyc__step"><b>B</b> Develop ideas</li>
+      <li class="myp-hcyc__step"><b>C</b> Create the solution</li>
+      <li class="myp-hcyc__step"><b>D</b> Evaluate &amp; improve</li>
+    </ol>
+    <div class="myp-cyc__nav" role="group" aria-label="Show a stage of the design cycle" data-glide hidden>
+      <button type="button" data-i="0"><span class="myp-cyc__sr">Criterion </span>A</button><button type="button" data-i="1"><span class="myp-cyc__sr">Criterion </span>B</button><button type="button" data-i="2"><span class="myp-cyc__sr">Criterion </span>C</button><button type="button" data-i="3"><span class="myp-cyc__sr">Criterion </span>D</button>
     </div>
     <p class="myp-category myp-category--plain">A &rarr; B &rarr; C &rarr; D &rarr; back to your next idea</p>
   </div>
@@ -202,6 +214,7 @@ html{scroll-behavior:smooth}
   <span class="arw">&uarr;</span>
 </button>
 
+<script src="assets/cycle.js"></script>
 <script src="assets/theme.js"></script>
 <script src="assets/glide.js"></script>
 <script src="assets/search-index.js"></script>

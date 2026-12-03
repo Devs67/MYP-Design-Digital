@@ -180,10 +180,12 @@ Exceptions, approved by Dev (`glass.css` sections 16 and 17). Nothing else may b
   animation on `transform`). It has no duration because the scrollbar drives it. Browsers
   without scroll-driven animation show no line.
 
-- The design cycle on Home draws its loop arrow once on load (Dev, Dec 2026): a 56px circular
-  arrow in the middle of the A to D board (`.myp-cycle__loop`, `glass.css`) pops in, then its
-  arc draws with `stroke-dashoffset` (600 ms) and the arrowhead fades in. It is larger than an
-  icon and animates a stroke, which is why it is listed here.
+- The design cycle on Home plays A to D on its own (Dev, Dec 2026): the year-page ring
+  (`.myp-hcyc`, `glass.css` section 18) steps every 2.6 s while it is on screen, and its big
+  letter morphs into the next (GSAP MorphSVG, 500 ms, `cycle.js` part 2). It is larger than an
+  icon, which is why it is listed here. Hover or focus pauses it, a click on A to D stops it, and
+  under reduced motion it never plays. The letters are Tinos Bold outlines (Apache 2.0, shaped
+  like Times New Roman) stored in `cycle.js`; without GSAP the letter just swaps.
 
 Annotated worked examples (`strand.css` section 12): on screens 1200px and wider, a worked
 example `.dblock` whose `.dnote` notes all come after its text is split by `strand.js` into the
@@ -201,7 +203,8 @@ showing (its letters are links with `tabindex="-1"`; keyboard and screen-reader 
 "Open Criterion" link and the A to D buttons). A criterion with no page yet has a `<span>` letter
 instead of a link and a `.myp-cyc__soon` "Coming" line instead of the link; when its page goes
 live, swap both. Extra links for a step (the MYP 1 & 2 FAs under D) go in `ul.myp-cyc__more`.
-Below that size, or without JS, it is a plain list of four. The Figma source is "Design cycle ·
+Below that size, or without JS, it is a plain list of four. Home uses the same ring in its
+hero, playing on its own (see the motion exceptions). The Figma source is "Design cycle ·
 pinned scroll" on page 03 of the Blue glass file.
 
 The checklist box is drawn by `glass.css` (`.ck input`, `appearance:none`, tick as a CSS
