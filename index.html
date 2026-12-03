@@ -54,7 +54,7 @@ html{scroll-behavior:smooth}
   #totop:active{transform:scale(.97);transition:transform 140ms ease-out}
 }
 </style>
-<link rel="stylesheet" href="assets/glass.css">
+<link rel="stylesheet" href="assets/glass.css?v=2026-12-03">
 <style>
 /* programme tabs (MYP / DP): links styled like the theme toggle's buttons */
 .myp-prog a{min-height:36px;display:inline-flex;align-items:center;border-radius:12px;padding:8px 16px;
@@ -131,15 +131,26 @@ html{scroll-behavior:smooth}
       </svg>
     </div>
     <ol class="myp-hcyc__steps" aria-labelledby="cycleLabel">
-      <li class="myp-hcyc__step is-on"><b>A</b> Inquire &amp; analyse</li>
-      <li class="myp-hcyc__step"><b>B</b> Develop ideas</li>
-      <li class="myp-hcyc__step"><b>C</b> Create the solution</li>
-      <li class="myp-hcyc__step"><b>D</b> Evaluate &amp; improve</li>
+      <li class="myp-hcyc__step is-on">
+        <h3 class="myp-hcyc__h"><span class="myp-cyc__sr">Criterion A: </span>Inquiring and analysing</h3>
+        <p class="myp-hcyc__desc">Establishing the need, planning the research, analysing existing products, and writing the design brief.</p>
+      </li>
+      <li class="myp-hcyc__step">
+        <h3 class="myp-hcyc__h"><span class="myp-cyc__sr">Criterion B: </span>Developing ideas</h3>
+        <p class="myp-hcyc__desc">Design specifications, a range of feasible ideas, justifying the chosen design, and planning drawings.</p>
+      </li>
+      <li class="myp-hcyc__step">
+        <h3 class="myp-hcyc__h"><span class="myp-cyc__sr">Criterion C: </span>Creating the solution</h3>
+        <p class="myp-hcyc__desc">The plan, technical skills, following the plan, and justifying every change made along the way.</p>
+      </li>
+      <li class="myp-hcyc__step">
+        <h3 class="myp-hcyc__h"><span class="myp-cyc__sr">Criterion D: </span>Evaluating</h3>
+        <p class="myp-hcyc__desc">Testing methods that generate data, evaluating against the specification, improvements, and impact.</p>
+      </li>
     </ol>
     <div class="myp-cyc__nav" role="group" aria-label="Show a stage of the design cycle" data-glide hidden>
       <button type="button" data-i="0"><span class="myp-cyc__sr">Criterion </span>A</button><button type="button" data-i="1"><span class="myp-cyc__sr">Criterion </span>B</button><button type="button" data-i="2"><span class="myp-cyc__sr">Criterion </span>C</button><button type="button" data-i="3"><span class="myp-cyc__sr">Criterion </span>D</button>
     </div>
-    <p class="myp-category myp-category--plain">A &rarr; B &rarr; C &rarr; D &rarr; back to your next idea</p>
   </div>
 </header>
 
@@ -214,7 +225,7 @@ html{scroll-behavior:smooth}
   <span class="arw">&uarr;</span>
 </button>
 
-<script src="assets/cycle.js"></script>
+<script src="assets/cycle.js?v=2026-12-03"></script>
 <script src="assets/theme.js"></script>
 <script src="assets/glide.js"></script>
 <script src="assets/search-index.js"></script>

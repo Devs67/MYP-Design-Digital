@@ -1904,21 +1904,21 @@ a.myp-cyc__big.is-on:hover{color:var(--myp-interaction-hover)}
 .myp-hcyc{--myp-cyc:#0B2A9B;--myp-cyc-track:#C3CCD9;display:flex;flex-direction:column;align-items:center}
 :root.dark .myp-hcyc{--myp-cyc:#92C5FF;--myp-cyc-track:#395474}
 .myp-hcyc > .myp-category{align-self:stretch}
-.myp-hcyc__stage{width:min(100%,360px);aspect-ratio:1 / 1;margin:20px 0 4px}
+.myp-hcyc__stage{width:min(100%,400px);aspect-ratio:1 / 1;margin:20px 0 8px}
 .myp-hcyc__stage svg{display:block;width:100%;height:100%;overflow:visible}
 .myp-hcyc__letter{fill:var(--myp-cyc)}
-.myp-hcyc__steps{list-style:none;margin:12px 0;padding:0;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:4px 24px;font-size:var(--myp-small-size);line-height:var(--myp-small-line);color:var(--myp-body)}
-.myp-hcyc__steps b{margin-right:4px;font-weight:700;color:var(--myp-cyc)}
-.myp-hcyc.is-live .myp-hcyc__steps{grid-template-columns:minmax(0,1fr);margin:8px 0 0;text-align:center;
-  font-size:22px;line-height:30px;color:var(--myp-text)}
+.myp-hcyc__steps{list-style:none;margin:12px 0 0;padding:0;width:100%;display:flex;flex-direction:column;gap:16px}
+.myp-hcyc__h{margin:0;font:500 var(--myp-card-size)/var(--myp-card-line) var(--myp-font-display);color:var(--myp-text)}
+.myp-hcyc__desc{margin:6px 0 0;font-size:var(--myp-small-size);line-height:var(--myp-small-line);color:var(--myp-muted)}
+.myp-hcyc.is-live .myp-hcyc__steps{display:grid;margin-top:8px;text-align:center}
+.myp-hcyc.is-live .myp-hcyc__h{font-size:clamp(28px,3vw,40px);line-height:1.2;letter-spacing:-.02em}
+.myp-hcyc.is-live .myp-hcyc__desc{max-width:44ch;margin:10px auto 0;font-size:17px;line-height:26px}
 .myp-hcyc.is-live .myp-hcyc__step{grid-area:1 / 1;visibility:hidden;opacity:0}
 .myp-hcyc.is-live .myp-hcyc__step.is-on{visibility:visible;opacity:1}
 .myp-hcyc .myp-cyc__nav{display:none}
 .myp-hcyc.is-live .myp-cyc__nav{display:inline-flex;gap:4px;margin:16px 0 12px;padding:4px;border:1px solid var(--myp-glass-border);
   border-radius:999px;background:var(--myp-surface);box-shadow:var(--myp-glass-shadow)}
-.myp-hcyc .myp-cyc__nav button{width:44px;height:44px;font-size:18px}
-@media (max-width:560px){.myp-hcyc__stage{width:min(100%,280px)}}
+@media (max-width:560px){.myp-hcyc__stage{width:min(100%,300px)}}
 @media (prefers-reduced-motion:no-preference){
   .myp-hcyc.is-live .myp-hcyc__step{transform:translateY(8px);
     transition:opacity .25s ease-out,transform .4s var(--myp-ease),visibility 0s linear .4s}
