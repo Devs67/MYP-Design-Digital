@@ -96,9 +96,9 @@
   --myp-space-4:24px;
   --myp-space-5:32px;
 
-  --myp-font-display:"Work Sans",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
-  --myp-font-body:"Work Sans",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
-  --myp-font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --myp-font-display:"Times New Roman",Times,"Liberation Serif","Nimbus Roman",serif;
+  --myp-font-body:"Times New Roman",Times,"Liberation Serif","Nimbus Roman",serif;
+  --myp-font-mono:"Times New Roman",Times,"Liberation Serif","Nimbus Roman",serif;
   --myp-display-size:56px;  --myp-display-line:64px;
   --myp-section-size:32px;  --myp-section-line:40px;
   --myp-card-size:24px;     --myp-card-line:32px;

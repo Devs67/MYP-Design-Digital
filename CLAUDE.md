@@ -114,8 +114,13 @@ lesson app tabs) get a gliding pill from `assets/glide.js`, linked after `theme.
 group `data-glide`; the selected item is the child with `.on`, `.active`, `aria-pressed="true"`
 or `aria-current`. The page's own script still decides what is selected.
 
-Typefaces: **Work Sans** for everything, display headings included. **IBM Plex Mono** for
-eyebrows, micro labels and codes. Fraunces is retired. Loaded from Google Fonts.
+Typeface (Dev, 3 Dec 2026): **Times New Roman** for everything, headings, body, eyebrows, micro
+labels and codes included. It is a system font, so nothing is loaded for it; the stack is
+`"Times New Roman",Times,"Liberation Serif","Nimbus Roman",serif` (`--myp-font-display`,
+`--myp-font-body` and `--myp-font-mono` in `glass.css` all hold it). Pages that set fonts
+themselves (the FA skins, the timetable, the Research Planner and Product Analysis) use the
+same stack. Work Sans, IBM Plex Mono and Fraunces are retired; the Google Fonts links in page
+heads are now unused.
 
 Corner radii: 24px on panels and dialogs, 16px on cards and buttons, 12px on fields and
 checklist rows, pill (999px) on chips and progress bars.
