@@ -187,6 +187,15 @@ The example in the middle of the window is `.is-reading`; the notes of the other
 Blocks with tables, mind maps or notes between paragraphs stay as written, and so does
 everything below 1200px.
 
+Design cycle on the MYP 4 & 5 workspace (`glass.css` section 18, Dev, Dec 2026): a thin grey ring
+with one thick royal-blue arc (`#0B2A9B`, dark `#92C5FF`, approved by Dev for this block) and a
+large letter. On screens 900px wide and 600px tall or more, the page script pins it while you
+scroll and steps A, B, C, D; the arc turns a quarter each step (transform, 500 ms). Clicking the
+circle opens the criterion showing (its letters are links with `tabindex="-1"`; keyboard and
+screen-reader users have the "Open Criterion" link and the A to D buttons). Below that,
+or without JS, it is a plain list of four. The Figma source is "Design cycle · pinned scroll" on
+page 03 of the Blue glass file.
+
 The checklist box is drawn by `glass.css` (`.ck input`, `appearance:none`, tick as a CSS
 background), so it works without JS and in forced-colours mode falls back to the native box.
 
