@@ -378,3 +378,21 @@
 @media (forced-colors:active){
   .sw-strip__read,.sw-prog .sw-prog__bar > span{background:Highlight;forced-color-adjust:none}
 }
+
+/* ============ 12  ANNOTATED WORKED EXAMPLES (Dev, Dec 2026) ============
+   strand.js groups a worked-example block into .sw-ann__text and .sw-ann__notes.
+   Wide screens set the notes beside the text, pinned while the block scrolls
+   past; the block being read (.is-reading) keeps its notes at full strength and
+   the others dim. Narrower screens keep the notes under the text, as written. */
+@media (min-width:1200px){
+  .sw-main .dblock.sw-ann{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);column-gap:28px;align-items:start}
+  .sw-main .sw-ann > .dhd{grid-column:1 / -1}
+  .sw-main .sw-ann__text{grid-column:1;min-width:0}
+  .sw-main .sw-ann__notes{grid-column:2;position:sticky;top:calc(var(--sw-dock) + 16px)}
+  .sw-main .sw-ann--tall .sw-ann__notes{position:static}
+  .sw-main .sw-ann__notes > .dnote:first-child{margin-top:0}
+  .sw-main .doc:has(.is-reading) .sw-ann:not(.is-reading) .sw-ann__notes{opacity:.45}
+}
+@media (min-width:1200px) and (prefers-reduced-motion:no-preference){
+  .sw-main .sw-ann__notes{transition:opacity .3s var(--myp-ease)}
+}

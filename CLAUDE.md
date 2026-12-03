@@ -175,6 +175,18 @@ Exceptions, approved by Dev (`glass.css` sections 16 and 17). Nothing else may b
   animation on `transform`). It has no duration because the scrollbar drives it. Browsers
   without scroll-driven animation show no line.
 
+- The design cycle on Home draws its loop arrow once on load (Dev, Dec 2026): a 56px circular
+  arrow in the middle of the A to D board (`.myp-cycle__loop`, `glass.css`) pops in, then its
+  arc draws with `stroke-dashoffset` (600 ms) and the arrowhead fades in. It is larger than an
+  icon and animates a stroke, which is why it is listed here.
+
+Annotated worked examples (`strand.css` section 12): on screens 1200px and wider, a worked
+example `.dblock` whose `.dnote` notes all come after its text is split by `strand.js` into the
+text (`.sw-ann__text`) and a notes column (`.sw-ann__notes`) that sticks beside it while you read.
+The example in the middle of the window is `.is-reading`; the notes of the others fade to 45%.
+Blocks with tables, mind maps or notes between paragraphs stay as written, and so does
+everything below 1200px.
+
 The checklist box is drawn by `glass.css` (`.ck input`, `appearance:none`, tick as a CSS
 background), so it works without JS and in forced-colours mode falls back to the native box.
 

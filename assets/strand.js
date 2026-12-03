@@ -600,6 +600,46 @@
     openers[p] = show;
   }
 
+  /* ---------- worked examples: the notes beside the student's text ----------
+     On wide screens (strand.css section 12) each block of a worked example puts
+     its "Why this works" / "What is missing" notes in a column beside the text,
+     pinned while that block scrolls past; the block being read keeps its notes
+     at full strength. Blocks whose notes are not all at the end, and blocks built
+     around a table or diagram, keep the full width. Only regroups elements. */
+  var anns = [];
+  $$('.doc .dblock', main).forEach(function(b){
+    var kids = Array.prototype.slice.call(b.children);
+    var notes = kids.filter(function(k){ return k.classList.contains('dnote'); });
+    if(!notes.length) return;
+    var first = kids.indexOf(notes[0]);
+    if(kids.slice(first).some(function(k){ return !k.classList.contains('dnote'); })) return;
+    var body = kids.slice(0, first).filter(function(k){ return !k.classList.contains('dhd'); });
+    var wide = function(k){
+      return k.tagName === 'TABLE' || /\b(tabwrap|mm|aspects)\b/.test(k.className) || !!k.querySelector('table,.mm,.aspects');
+    };
+    if(!body.length || body.some(wide)) return;
+    var tw = make('div', 'sw-ann__text'), nw = make('div', 'sw-ann__notes');
+    b.insertBefore(tw, body[0]);
+    body.forEach(function(k){ tw.appendChild(k); });
+    notes.forEach(function(n){ nw.appendChild(n); });
+    b.appendChild(nw);
+    b.classList.add('sw-ann');
+    anns.push(b);
+  });
+  if(anns.length && 'IntersectionObserver' in window){
+    try {
+      var annIo = new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          var b = e.target, nw = $('.sw-ann__notes', b);
+          b.classList.toggle('is-reading', e.isIntersecting);
+          // notes taller than the window cannot pin: they scroll with the text
+          if(e.isIntersecting && nw) b.classList.toggle('sw-ann--tall', nw.offsetHeight > window.innerHeight - 160);
+        });
+      }, { rootMargin: '-30% 0px -60% 0px' });
+      anns.forEach(function(b){ annIo.observe(b); });
+    } catch(e){}
+  }
+
   /* ---------- sidebar: current strand, jump list, progress ---------- */
   var jumpNav = $('.sw-jump', side);
   var prog = $('.sw-prog', side);
