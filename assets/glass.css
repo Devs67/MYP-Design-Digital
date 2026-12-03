@@ -1880,14 +1880,18 @@ a.myp-row::after{content:"";position:absolute;inset:-1px;border-radius:inherit;b
 .is-pinned .myp-cyc__h{font-size:clamp(32px,3.2vw,48px);line-height:1.15;letter-spacing:-.025em}
 .is-pinned .myp-cyc__desc{font-size:clamp(19px,1.6vw,24px);line-height:1.55}
 .is-pinned .myp-cyc__strands{font-size:17px;line-height:26px}
-.is-pinned .myp-cyc__nav{display:flex;gap:4px;grid-column:2;grid-row:3;align-self:start;margin-top:40px}
-.myp-cyc__nav button{position:relative;padding:8px 14px;border:0;border-radius:12px;background:none;cursor:pointer;
-  font:500 20px/28px var(--myp-font-body);color:var(--myp-muted)}
-.myp-cyc__nav button::after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:3px;border-radius:2px;
-  background:var(--myp-cyc);transform:scaleX(0)}
-.myp-cyc__nav button:hover{color:var(--myp-interaction)}
-.myp-cyc__nav button[aria-current]{color:var(--myp-cyc);font-weight:600}
-.myp-cyc__nav button[aria-current]::after{transform:none}
+/* A to D: a row of round buttons; the current one sits on a solid blue pill that glides (glide.js) */
+.is-pinned .myp-cyc__nav{display:inline-flex;gap:4px;grid-column:2;grid-row:3;align-self:start;justify-self:start;
+  margin-top:40px;padding:4px;border:1px solid var(--myp-glass-border);border-radius:999px;
+  background:var(--myp-surface);box-shadow:var(--myp-glass-shadow)}
+.myp-cyc__nav button{display:flex;align-items:center;justify-content:center;width:52px;height:52px;padding:0;
+  border:0;border-radius:999px;background:none;cursor:pointer;font:600 20px/1 var(--myp-font-body);color:var(--myp-muted)}
+.myp-cyc__nav button:hover{color:var(--myp-interaction);background:var(--myp-interaction-tint)}
+/* without glide.js the current button is filled itself; with it, the pill under it is */
+.myp-cyc__nav button[aria-current]{color:var(--myp-on-interaction);background:var(--myp-cyc);font-weight:600}
+.myp-cyc__nav.myp-glide.myp-glide--on > button[aria-current],
+.myp-cyc__nav.myp-glide.myp-glide--on > button[aria-current]:hover{color:var(--myp-on-interaction);background:transparent;font-weight:600}
+.myp-cyc__nav > .myp-glide__pill{border-color:var(--myp-cyc);background:var(--myp-cyc);box-shadow:0 4px 14px rgba(11,42,155,.28)}
 @media (prefers-reduced-motion:no-preference){
   .myp-cyc__arc{transition:transform .5s cubic-bezier(.65,0,.35,1)}
   .myp-cyc__big{transform:translateY(28px);transition:opacity .25s ease-out,transform .4s var(--myp-ease)}
@@ -1897,7 +1901,6 @@ a.myp-row::after{content:"";position:absolute;inset:-1px;border-radius:inherit;b
     transition:opacity .25s ease-out,transform .4s var(--myp-ease),visibility 0s linear .4s}
   .is-pinned .myp-cyc__step.is-past{transform:translateY(-14px)}
   .is-pinned .myp-cyc__step.is-on{transform:none;transition-delay:.12s,.12s,0s}
-  .myp-cyc__nav button::after{transition:transform .3s var(--myp-ease)}
 }
 @media (forced-colors:active){
   .myp-cyc__arc{stroke:Highlight}
