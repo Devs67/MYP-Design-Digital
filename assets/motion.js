@@ -12,6 +12,8 @@
         into the green circle-check beside "Progress connected"
      5  Back to top: the scroll ring closes, becomes an arrow and
         lifts off as the page scrolls up
+     6  Strand complete: when a student's tick completes a strand,
+        its check in the sidebar draws itself (strand workspace only)
 
    Approved exception (CLAUDE.md): small icons may morph their
    shape and draw their stroke, 500ms or less.
@@ -193,10 +195,53 @@
     } catch(err){}
   });
 
+  /* ---------- 6  strand complete: the sidebar numeral becomes a drawn check ---------- */
+  // strand.js swaps the numeral for a check (.is-done); this draws it in when a
+  // student's own tick completes the strand
+  var strandDone = {};
+  function strandItems(){ return document.querySelectorAll('.sw-strands > [data-s]'); }
+  function noteStrands(){
+    var its = strandItems();
+    for(var i = 0; i < its.length; i++) strandDone[its[i].getAttribute('data-s')] = its[i].classList.contains('is-done');
+  }
+  function drawStrand(it){
+    var ok = it.querySelector('.sw-strands__ok');
+    if(!ok || !ok.offsetWidth) return;
+    var s = icon24(16, 'sw-strands__draw');
+    var ring = el('circle', { cx: 12, cy: 12, r: 10 });
+    var tick = el('path', { d: CHECK });
+    s.appendChild(ring); s.appendChild(tick);
+    s.style.flex = '0 0 16px';
+    s.style.color = 'var(--myp-ok)';
+    ok.style.display = 'none';
+    it.insertBefore(s, ok);
+    function done(){ drop(s); ok.style.display = ''; }
+    g.timeline({ onComplete: done, onInterrupt: done })
+      .fromTo(s, { scale: 0.6 }, { scale: 1, svgOrigin: '12 12', duration: 0.4, ease: 'back.out(2.4)' }, 0)
+      .fromTo(ring, { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.36, ease: 'power2.out' }, 0)
+      .fromTo(tick, { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.22, ease: 'power2.out' }, 0.24);
+  }
+  document.addEventListener('change', function(e){
+    var t = e.target;
+    if(!t || t.type !== 'checkbox' || !closest(t, '.ck')) return;
+    try {
+      var pn = closest(t, '[data-panel]');
+      var mine = pn ? pn.getAttribute('data-panel') : null;
+      var its = strandItems();
+      for(var i = 0; i < its.length; i++){
+        var k = its[i].getAttribute('data-s'), now = its[i].classList.contains('is-done');
+        // only the strand this tick belongs to; others (restored codes) just catch up
+        if(now && !strandDone[k] && e.isTrusted && k === mine) drawStrand(its[i]);
+        strandDone[k] = now;
+      }
+    } catch(err){}
+  });
+
   syncAll();
+  noteStrands();
   // saved ticks can arrive after load
-  setTimeout(syncAll, 1500);
-  setTimeout(syncAll, 4000);
+  setTimeout(function(){ syncAll(); noteStrands(); }, 1500);
+  setTimeout(function(){ syncAll(); noteStrands(); }, 4000);
 
   /* ---------- 4  save -> circle-check, when a student connects ---------- */
   // Lucide save (body, slot, label) and Lucide circle-check

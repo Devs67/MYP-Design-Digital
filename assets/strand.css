@@ -348,3 +348,33 @@
   .sw-strip__row{grid-template-columns:repeat(var(--sw-n,4),minmax(208px,1fr))}
   .sw-hero .sw-tpl > .tpl{flex:1 1 100%}
 }
+
+/* ============ 11  READING LINE AND STRAND COMPLETE (Dev, Dec 2026) ============
+   Reading line: a 3px line along the foot of the step strip fills as the steps
+   scroll past. CSS scroll-driven animation (approved exception: it follows the
+   scrollbar, so it has no duration). Browsers without it show no line.
+   Strand complete: once every item in a strand is ticked, its numeral in the
+   sidebar becomes a green check (motion.js draws it) and the progress bar fills. */
+.sw-strip__read{display:none}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .sw-flow{view-timeline:--sw-read block}
+    .sw-strip__read{display:block;position:sticky;left:0;height:3px;margin-top:-3px;background:var(--myp-interaction);
+      transform-origin:0 50%;transform:scaleX(0);pointer-events:none;
+      animation:swRead linear both;animation-timeline:--sw-read;animation-range:contain 0% contain 100%}
+    @keyframes swRead{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  }
+}
+.sw-strands .sw-strands__ok{display:none;width:16px;height:16px;flex:0 0 16px;color:var(--myp-ok)}
+.sw-strands > .is-done > i{display:none}
+.sw-strands > .is-done > .sw-strands__ok{display:inline-block}
+.sw-prog .sw-prog__bar{display:block;height:6px;margin:-4px 0 12px;border-radius:999px;background:var(--myp-interaction-tint);overflow:hidden}
+.sw-prog .sw-prog__bar > span{display:block;height:100%;border-radius:inherit;background:var(--myp-interaction);
+  transform-origin:0 50%;transform:scaleX(0)}
+.sw-prog.is-done .sw-prog__bar > span{background:var(--myp-ok)}
+@media (prefers-reduced-motion:no-preference){
+  .sw-prog .sw-prog__bar > span{transition:transform .4s var(--myp-ease)}
+}
+@media (forced-colors:active){
+  .sw-strip__read,.sw-prog .sw-prog__bar > span{background:Highlight;forced-color-adjust:none}
+}

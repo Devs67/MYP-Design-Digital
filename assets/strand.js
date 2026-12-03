@@ -136,6 +136,7 @@
     '<div class="sw-prog" hidden>' +
       '<p class="sw-prog__t">Your progress</p>' +
       '<p class="sw-prog__n" id="swCount"></p>' +
+      '<span class="sw-prog__bar" aria-hidden="true"><span></span></span>' +
       '<a class="sw-btn sw-btn--primary" href="#" id="swSave">Save progress</a>' +
       '<p class="sw-prog__hint">Use your code on any device.</p>' +
     '</div>';
@@ -171,7 +172,9 @@
       item = make('span', 'is-off', '<i>' + esc(num) + '</i>' + esc(label) + '<span class="sw-sr"> (Coming)</span>');
       item.setAttribute('aria-disabled', 'true');
     } else {
-      item = make('a', '', '<i>' + esc(num) + '</i>' + esc(label));
+      // the numeral gives way to a check once every item in the strand is ticked (refreshCount)
+      item = make('a', '', '<i>' + esc(num) + '</i>' + icon('circle-check').replace('myp-icon ', 'myp-icon sw-strands__ok ') +
+        esc(label) + '<span class="sw-sr sw-strands__sr" hidden> (all items ticked)</span>');
       item.href = s ? '#' + s : '#';
       item.addEventListener('click', function(e){
         e.preventDefault();
@@ -282,6 +285,9 @@
       row.appendChild(a);
     });
     strip.appendChild(row);
+    // reading line: strand.css fills it as the steps scroll past (scroll-driven, CSS only)
+    strip.appendChild(make('span', 'sw-strip__read'));
+    strip.lastChild.setAttribute('aria-hidden', 'true');
     // marks where the strip sits in the page, even while it is docked at the top
     var mark = make('div', 'sw-strip__mark');
     mark.setAttribute('aria-hidden', 'true');
@@ -605,11 +611,23 @@
   }
 
   function refreshCount(){
+    // a strand whose every item is ticked shows a check in place of its numeral
+    Array.prototype.slice.call(strandNav.children).forEach(function(it){
+      var pn = $('[data-panel="' + it.getAttribute('data-s') + '"]', main);
+      var bx = pn ? $$('.ck input', pn) : [];
+      var full = bx.length > 0 && bx.every(function(b){ return b.checked; });
+      it.classList.toggle('is-done', full);
+      var sr = $('.sw-strands__sr', it);
+      if(sr) sr.hidden = !full;
+    });
     var panel = openPanel();
     var boxes = panel ? $$('.ck input', panel) : [];
     prog.hidden = !boxes.length;
     if(!boxes.length) return;
     var n = boxes.filter(function(b){ return b.checked; }).length;
+    var bar = $('.sw-prog__bar > span', prog);
+    if(bar) bar.style.transform = 'scaleX(' + (n / boxes.length) + ')';
+    prog.classList.toggle('is-done', n === boxes.length);
     // phones fold each section: a closed checklist says what is inside it
     $$('.sec[data-collapsible]', panel).forEach(function(sec){
       var bx = $$('.ck input', sec), hg = $('.sechead .hgroup', sec);

@@ -166,6 +166,14 @@ Exceptions, approved by Dev (`glass.css` sections 16 and 17). Nothing else may b
   item for that step is ticked. `theme.js` loads GSAP and `motion.js` when the page is idle;
   it skips them under reduced motion and on any page whose file name has "fa" as a word, so
   FA pages never get them. Do not add a `<script>` tag for GSAP to a page.
+  When a student's tick completes a strand, its check in the sidebar draws itself the same way
+  (`motion.js` section 6); `strand.js` swaps the numeral for the check and fills the bar on the
+  progress card, so the end state shows without GSAP too.
+
+- The reading line on the step strip follows the scrollbar (Dev, Dec 2026): a 3px line along the
+  foot of the strip fills as the steps scroll past (`strand.css` section 11, CSS scroll-driven
+  animation on `transform`). It has no duration because the scrollbar drives it. Browsers
+  without scroll-driven animation show no line.
 
 The checklist box is drawn by `glass.css` (`.ck input`, `appearance:none`, tick as a CSS
 background), so it works without JS and in forced-colours mode falls back to the native box.
