@@ -53,54 +53,63 @@ body{margin:0}
   <p class="myp-continue-slot" data-myp-continue="folder" hidden></p>
 </header>
 
-<section class="myp-panel" aria-labelledby="cycleTitle">
-  <h2 class="myp-panel__title" id="cycleTitle">Your design cycle</h2>
-  <ul class="myp-list">
-    <li>
-      <a class="myp-row" href="criterion-a">
-        <span class="myp-row__lead myp-row__lead--a" aria-hidden="true">A</span>
-        <span class="myp-row__text">
-          <span class="myp-row__title">Criterion A &middot; Inquiring and analysing</span>
-          <span class="myp-row__body">Task-specific clarification for all four strands.</span>
-          <span class="myp-row__chips"><span class="myp-chip myp-chip--live">Strand i</span><span class="myp-chip myp-chip--live">Strand ii</span><span class="myp-chip myp-chip--live">Strand iii</span><span class="myp-chip myp-chip--live">Strand iv</span></span>
-        </span>
-        <span class="myp-row__go">Open<span class="myp-icon myp-icon--arrow-right" aria-hidden="true"></span></span>
-      </a>
-    </li>
-    <li>
-      <a class="myp-row" href="criterion-b">
-        <span class="myp-row__lead myp-row__lead--b" aria-hidden="true">B</span>
-        <span class="myp-row__text">
-          <span class="myp-row__title">Criterion B &middot; Developing ideas</span>
-          <span class="myp-row__body">Specifications and success criteria slides for strand i. Strands ii&ndash;iv still being developed.</span>
-          <span class="myp-row__chips"><span class="myp-chip myp-chip--live">Strand i</span><span class="myp-chip">Strand ii</span><span class="myp-chip">Strand iii</span><span class="myp-chip">Strand iv</span></span>
-        </span>
-        <span class="myp-row__go">Open<span class="myp-icon myp-icon--arrow-right" aria-hidden="true"></span></span>
-      </a>
-    </li>
-    <li>
-      <div class="myp-row myp-row--off">
-        <span class="myp-row__lead myp-row__lead--c" aria-hidden="true">C</span>
-        <span class="myp-row__text">
-          <span class="myp-row__title">Criterion C &middot; Creating the solution</span>
-          <span class="myp-row__body">Content for this criterion is being developed.</span>
-          <span class="myp-row__chips"><span class="myp-chip">Strand i</span><span class="myp-chip">Strand ii</span><span class="myp-chip">Strand iii</span><span class="myp-chip">Strand iv</span></span>
-        </span>
-        <span class="myp-row__go myp-muted">Coming</span>
-      </div>
-    </li>
-    <li>
-      <div class="myp-row myp-row--off">
-        <span class="myp-row__lead myp-row__lead--d" aria-hidden="true">D</span>
-        <span class="myp-row__text">
-          <span class="myp-row__title">Criterion D &middot; Evaluating</span>
-          <span class="myp-row__body">Content for this criterion is being developed.</span>
-          <span class="myp-row__chips"><span class="myp-chip">Strand i</span><span class="myp-chip">Strand ii</span><span class="myp-chip">Strand iii</span><span class="myp-chip">Strand iv</span></span>
-        </span>
-        <span class="myp-row__go myp-muted">Coming</span>
-      </div>
-    </li>
-  </ul>
+<section class="myp-cyc" data-cycle aria-labelledby="cycleTitle">
+  <h2 class="myp-cyc__sr" id="cycleTitle">Your design cycle</h2>
+  <div class="myp-cyc__stick">
+    <div class="myp-cyc__stage" aria-hidden="true">
+      <svg class="myp-cyc__ring" viewBox="0 0 640 640" focusable="false">
+        <g class="myp-cyc__track">
+          <path d="M127.2 90.2A300 300 0 0 1 512.8 90.2"/>
+          <path d="M127.2 90.2A300 300 0 0 1 512.8 90.2" transform="rotate(90 320 320)"/>
+          <path d="M127.2 90.2A300 300 0 0 1 512.8 90.2" transform="rotate(180 320 320)"/>
+          <path d="M127.2 90.2A300 300 0 0 1 512.8 90.2" transform="rotate(270 320 320)"/>
+        </g>
+        <path class="myp-cyc__arc" d="M124.6 87.1A304 304 0 0 1 515.4 87.1"/>
+      </svg>
+      <a class="myp-cyc__big is-on" href="criterion-a" tabindex="-1">A</a><a class="myp-cyc__big" href="criterion-b" tabindex="-1">B</a><span class="myp-cyc__big">C</span><span class="myp-cyc__big">D</span>
+    </div>
+    <ol class="myp-cyc__steps">
+      <li class="myp-cyc__step is-on">
+        <span class="myp-cyc__lt" aria-hidden="true">A</span>
+        <div class="myp-cyc__txt">
+          <h3 class="myp-cyc__h"><span class="myp-cyc__sr">Criterion A: </span>Inquiring and analysing</h3>
+          <p class="myp-cyc__desc">Task-specific clarification for all four strands.</p>
+          <p class="myp-cyc__strands">Strands i, ii, iii and iv &middot; all four ready</p>
+          <a class="myp-cyc__go" href="criterion-a">Open Criterion A<span class="myp-icon myp-icon--arrow-right" aria-hidden="true"></span></a>
+        </div>
+      </li>
+      <li class="myp-cyc__step">
+        <span class="myp-cyc__lt" aria-hidden="true">B</span>
+        <div class="myp-cyc__txt">
+          <h3 class="myp-cyc__h"><span class="myp-cyc__sr">Criterion B: </span>Developing ideas</h3>
+          <p class="myp-cyc__desc">Specifications and success criteria slides for strand i.</p>
+          <p class="myp-cyc__strands">Strand i ready &middot; strands ii, iii and iv coming</p>
+          <a class="myp-cyc__go" href="criterion-b">Open Criterion B<span class="myp-icon myp-icon--arrow-right" aria-hidden="true"></span></a>
+        </div>
+      </li>
+      <li class="myp-cyc__step">
+        <span class="myp-cyc__lt" aria-hidden="true">C</span>
+        <div class="myp-cyc__txt">
+          <h3 class="myp-cyc__h"><span class="myp-cyc__sr">Criterion C: </span>Creating the solution</h3>
+          <p class="myp-cyc__desc">Content for this criterion is being developed.</p>
+          <p class="myp-cyc__strands">All four strands coming</p>
+          <p class="myp-cyc__soon">Coming</p>
+        </div>
+      </li>
+      <li class="myp-cyc__step">
+        <span class="myp-cyc__lt" aria-hidden="true">D</span>
+        <div class="myp-cyc__txt">
+          <h3 class="myp-cyc__h"><span class="myp-cyc__sr">Criterion D: </span>Evaluating</h3>
+          <p class="myp-cyc__desc">Content for this criterion is being developed.</p>
+          <p class="myp-cyc__strands">All four strands coming</p>
+          <p class="myp-cyc__soon">Coming</p>
+        </div>
+      </li>
+    </ol>
+    <div class="myp-cyc__nav" role="group" aria-label="Choose a criterion" data-glide hidden>
+      <button type="button" data-i="0"><span class="myp-cyc__sr">Criterion </span>A</button><button type="button" data-i="1"><span class="myp-cyc__sr">Criterion </span>B</button><button type="button" data-i="2"><span class="myp-cyc__sr">Criterion </span>C</button><button type="button" data-i="3"><span class="myp-cyc__sr">Criterion </span>D</button>
+    </div>
+  </div>
 </section>
 
 <section class="myp-panel" aria-labelledby="resTitle">
@@ -194,6 +203,7 @@ body{margin:0}
   <p class="myp-footer__links"><a href="../">Home</a><a href="../myp1-2/">MYP 1 &amp; 2</a><a href="../myp4-5/">MYP 4 &amp; 5</a><a href="frameworks">Frameworks</a><a href="../appendix-citations">MLA 9 &amp; appendix</a><span>Design Team - SIS</span></p>
 </footer>
 
+<script src="../assets/cycle.js"></script>
 <script src="../assets/theme.js"></script>
 <script src="../assets/glide.js"></script>
 </body>

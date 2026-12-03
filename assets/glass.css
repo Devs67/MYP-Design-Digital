@@ -1850,6 +1850,12 @@ a.myp-row::after{content:"";position:absolute;inset:-1px;border-radius:inherit;b
 .myp-cyc__go{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:4px;
   font-weight:700;color:var(--myp-interaction);text-decoration:none}
 .myp-cyc__go:hover{color:var(--myp-interaction-hover)}
+/* a criterion with no page yet, and extra links (MYP 1 & 2 FA pages) under a step */
+.myp-cyc__soon{margin:4px 0 0;font:500 var(--myp-micro-size)/var(--myp-micro-line) var(--myp-font-mono);
+  letter-spacing:.06em;text-transform:uppercase;color:var(--myp-muted)}
+.myp-cyc__more{list-style:none;margin:4px 0 0;padding:12px 0 0;display:flex;flex-direction:column;gap:8px;
+  border-top:1px solid var(--myp-border)}
+.myp-cyc__more .myp-cyc__go{margin-top:0}
 @media (max-width:560px){
   .myp-cyc__step{padding:20px;gap:16px}
   .myp-cyc__lt{width:48px;height:48px;font-size:22px;border-width:2px}
@@ -1869,9 +1875,10 @@ a.myp-row::after{content:"";position:absolute;inset:-1px;border-radius:inherit;b
   font:600 clamp(140px,19vw,300px)/1 var(--myp-font-display);letter-spacing:-.02em;color:var(--myp-cyc);opacity:0;
   border-radius:50%;text-decoration:none;pointer-events:none}
 /* the circle is a link to the criterion showing (keyboard and screen readers use "Open Criterion") */
-.myp-cyc__big.is-on{opacity:1;pointer-events:auto;cursor:pointer}
-.myp-cyc__big.is-on:hover{color:var(--myp-interaction-hover)}
-.myp-cyc__stage:has(.myp-cyc__big.is-on:hover) .myp-cyc__track path{stroke:var(--myp-cyc)}
+.myp-cyc__big.is-on{opacity:1}
+a.myp-cyc__big.is-on{pointer-events:auto;cursor:pointer}
+a.myp-cyc__big.is-on:hover{color:var(--myp-interaction-hover)}
+.myp-cyc__stage:has(a.myp-cyc__big.is-on:hover) .myp-cyc__track path{stroke:var(--myp-cyc)}
 .is-pinned .myp-cyc__steps{display:grid;grid-column:2;grid-row:2;align-self:center}
 .is-pinned .myp-cyc__step{grid-area:1 / 1;padding:0;border:0;border-radius:0;background:none;visibility:hidden;opacity:0}
 .is-pinned .myp-cyc__step.is-on{visibility:visible;opacity:1}
