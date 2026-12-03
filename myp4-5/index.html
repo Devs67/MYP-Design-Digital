@@ -112,71 +112,64 @@ body{margin:0}
 </section>
 
 <section class="myp-panel" aria-labelledby="resTitle">
-  <h2 class="myp-panel__title" id="resTitle">Your resources</h2>
-  <ul class="myp-list">
-    <li>
-      <a class="myp-row" href="units">
-        <span class="myp-row__lead" aria-hidden="true"><span class="myp-icon myp-icon--layout-grid"></span></span>
-        <span class="myp-row__text">
-          <span class="myp-row__title">This year&rsquo;s units</span>
-          <span class="myp-row__body">Unit 1 and Unit 2 &mdash; concepts, global context, and the summative task.</span>
-          <span class="myp-row__chips"><span class="myp-chip myp-chip--live">MYP 4</span></span>
-        </span>
-        <span class="myp-row__go">Open<span class="myp-icon myp-icon--arrow-right" aria-hidden="true"></span></span>
+  <div class="myp-panel__head">
+    <h2 class="myp-panel__title" id="resTitle">Your resources</h2>
+    <p class="myp-panel__sub">Everything for MYP 4 &amp; 5 that is not a criterion page.</p>
+  </div>
+  <ul class="myp-bento">
+    <li class="myp-bento__cell--feature">
+      <a class="myp-tile myp-tile--feature" href="units">
+        <span class="myp-tile__top"><span class="myp-row__lead" aria-hidden="true"><span class="myp-icon myp-icon--layout-grid"></span></span><span class="myp-tile__eyebrow">Start here</span></span>
+        <span class="myp-tile__title">This year&rsquo;s units</span>
+        <span class="myp-tile__body">Unit 1 and Unit 2 &mdash; concepts, global context, and the summative task.</span>
+        <span class="myp-tile__units" aria-hidden="true"><span><i>Unit</i>1</span><span><i>Unit</i>2</span></span>
+        <span class="myp-tile__foot"><span class="myp-tile__chips"><span class="myp-chip myp-chip--live">MYP 4</span></span><span class="myp-row__go">Open<span class="myp-icon myp-icon--arrow-right" aria-hidden="true"></span></span></span>
       </a>
     </li>
     <li>
-      <a class="myp-row" href="sa">
+      <a class="myp-tile" href="sa">
         <span class="myp-row__lead" aria-hidden="true"><span class="myp-icon myp-icon--file-text"></span></span>
-        <span class="myp-row__text">
-          <span class="myp-row__title">Summative assessments</span>
-          <span class="myp-row__body">Current-unit summative task materials for MYP 4.</span>
-          <span class="myp-row__chips"><span class="myp-chip myp-chip--live">MYP 4</span></span>
-        </span>
-        <span class="myp-row__go">Open<span class="myp-icon myp-icon--arrow-right" aria-hidden="true"></span></span>
+        <span class="myp-tile__title">Summative assessments</span>
+        <span class="myp-tile__body">Current-unit summative task materials for MYP 4.</span>
+        <span class="myp-tile__foot"><span class="myp-tile__chips"><span class="myp-chip myp-chip--live">MYP 4</span></span><span class="myp-row__go">Open<span class="myp-icon myp-icon--arrow-right" aria-hidden="true"></span></span></span>
       </a>
     </li>
-    <li>
-      <a class="myp-row" href="frameworks">
+    <li class="myp-bento__cell--tall">
+      <a class="myp-tile" href="frameworks">
         <span class="myp-row__lead" aria-hidden="true"><span class="myp-icon myp-icon--book-open"></span></span>
-        <span class="myp-row__text">
-          <span class="myp-row__title">Frameworks used</span>
-          <span class="myp-row__body">Every thinking tool mapped to the strand it serves, with how to apply it &mdash; plus PEEL and OPVL, which work across all four criteria.</span>
-          <span class="myp-row__chips"><span class="myp-chip myp-chip--live">43 frameworks</span><span class="myp-chip myp-chip--live">Sourced</span></span>
-        </span>
-        <span class="myp-row__go">Open<span class="myp-icon myp-icon--arrow-right" aria-hidden="true"></span></span>
+        <span class="myp-tile__stat">43<small>frameworks, each mapped to its strand</small></span>
+        <span class="myp-tile__title">Frameworks used</span>
+        <span class="myp-tile__body">Every thinking tool mapped to the strand it serves, with how to apply it &mdash; plus PEEL and OPVL, which work across all four criteria.</span>
+        <span class="myp-tile__foot"><span class="myp-tile__chips"><span class="myp-chip myp-chip--live">Sourced</span></span><span class="myp-row__go">Open<span class="myp-icon myp-icon--arrow-right" aria-hidden="true"></span></span></span>
       </a>
     </li>
     <li>
-      <a class="myp-row" href="../appendix-citations">
-        <span class="myp-row__lead" aria-hidden="true"><span class="myp-icon myp-icon--file-text"></span></span>
-        <span class="myp-row__text">
-          <span class="myp-row__title">Appendix, citations &amp; bibliography</span>
-          <span class="myp-row__body">How to build your appendix, cite a source properly, and format your Bibliography in MLA&nbsp;9 &mdash; the mechanics that sit underneath every criterion.</span>
-          <span class="myp-row__chips"><span class="myp-chip myp-chip--live">MLA 9</span><span class="myp-chip myp-chip--live">Reference</span></span>
-        </span>
-        <span class="myp-row__go">Open<span class="myp-icon myp-icon--arrow-right" aria-hidden="true"></span></span>
-      </a>
-    </li>
-    <li>
-      <a class="myp-row" href="journey">
+      <a class="myp-tile" href="journey">
         <span class="myp-row__lead" aria-hidden="true"><span class="myp-icon myp-icon--refresh-cw"></span></span>
-        <span class="myp-row__text">
-          <span class="myp-row__title">Our journey</span>
-          <span class="myp-row__body">What we have actually done in class, lesson by lesson &mdash; a record, not a plan.</span>
-          <span class="myp-row__chips"><span class="myp-chip myp-chip--live">Class log</span></span>
+        <span class="myp-tile__title">Our journey</span>
+        <span class="myp-tile__body">What we have actually done in class, lesson by lesson &mdash; a record, not a plan.</span>
+        <span class="myp-tile__foot"><span class="myp-tile__chips"><span class="myp-chip myp-chip--live">Class log</span></span><span class="myp-row__go">Open<span class="myp-icon myp-icon--arrow-right" aria-hidden="true"></span></span></span>
+      </a>
+    </li>
+    <li class="myp-bento__cell--wide">
+      <a class="myp-tile myp-tile--wide" href="../appendix-citations">
+        <span class="myp-row__lead" aria-hidden="true"><span class="myp-icon myp-icon--file-text"></span></span>
+        <span class="myp-tile__text">
+          <span class="myp-tile__title">Appendix, citations &amp; bibliography</span>
+          <span class="myp-tile__body">How to build your appendix, cite a source properly, and format your Bibliography in MLA&nbsp;9 &mdash; the mechanics that sit underneath every criterion.</span>
+          <span class="myp-tile__chips"><span class="myp-chip myp-chip--live">MLA 9</span><span class="myp-chip myp-chip--live">Reference</span></span>
         </span>
         <span class="myp-row__go">Open<span class="myp-icon myp-icon--arrow-right" aria-hidden="true"></span></span>
       </a>
     </li>
-    <li>
-      <a class="myp-row myp-row--dev" href="teacher">
+    <li class="myp-bento__cell--wide">
+      <a class="myp-tile myp-tile--wide myp-tile--dev" href="teacher">
         <span class="myp-row__lead myp-row__lead--dev" aria-hidden="true"><span class="myp-icon myp-icon--users"></span></span>
-        <span class="myp-row__text">
-          <span class="myp-row__meta">Teacher</span>
-          <span class="myp-row__title">Click here if you are on the Design Team</span>
-          <span class="myp-row__body">Class progress across all four strands &mdash; who is where, and which checklist items the class is stuck on. Needs the teacher key.</span>
-          <span class="myp-row__chips"><span class="myp-chip">Key required</span></span>
+        <span class="myp-tile__text">
+        <span class="myp-row__meta">Teacher</span>
+          <span class="myp-tile__title">Click here if you are on the Design Team</span>
+          <span class="myp-tile__body">Class progress across all four strands &mdash; who is where, and which checklist items the class is stuck on. Needs the teacher key.</span>
+          <span class="myp-tile__chips"><span class="myp-chip">Key required</span></span>
         </span>
         <span class="myp-row__go">Open<span class="myp-icon myp-icon--arrow-right" aria-hidden="true"></span></span>
       </a>

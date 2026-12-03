@@ -207,6 +207,14 @@ Below that size, or without JS, it is a plain list of four. Home uses the same r
 hero, playing on its own (see the motion exceptions). The Figma source is "Design cycle ·
 pinned scroll" on page 03 of the Blue glass file.
 
+"Your resources" on the year pages is a bento grid (`glass.css` section 19, Dev, Dec 2026; Figma
+"Your resources · bento grid" on page 03): `ul.myp-bento` of `a.myp-tile` cards, one column on
+phones, two from 700px, four from 1100px. The units tile is `--feature` (2 x 2), a cell marked
+`myp-bento__cell--tall` takes two rows and `--wide` two columns. Pick the mix so each page fills
+whole rows: count a feature as 4 cells, tall and wide as 2, the rest as 1, and make it 12. The
+teacher tile is `myp-tile--dev` and a resource not published yet is a `div.myp-tile--off` with
+"Coming".
+
 The checklist box is drawn by `glass.css` (`.ck input`, `appearance:none`, tick as a CSS
 background), so it works without JS and in forced-colours mode falls back to the native box.
 
