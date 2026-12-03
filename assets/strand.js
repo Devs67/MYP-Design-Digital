@@ -662,7 +662,8 @@
     });
     var panel = openPanel();
     var boxes = panel ? $$('.ck input', panel) : [];
-    prog.hidden = !boxes.length;
+    // the card belongs to progress codes: no progress.js on the page, no card
+    prog.hidden = !boxes.length || !$('script[src*="progress.js"]');
     if(!boxes.length) return;
     var n = boxes.filter(function(b){ return b.checked; }).length;
     var bar = $('.sw-prog__bar > span', prog);

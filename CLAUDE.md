@@ -276,6 +276,11 @@ teacher notes hang off both. The four MYP 4 & 5 criterion pages use it (`criteri
 ticks by strand and item text, not by page, so an item worded the same on two pages in the
 same strand would tick on both: keep item text distinct between pages.
 
+**Off for now (Dev, 3 Dec 2026), because no student was using them.** On those five pages the
+`progress.js` tag sits inside an HTML comment, with its `data-page` key unchanged. The
+sidebar "Your progress" card in `strand.js` shows only when a page loads `progress.js`. To switch
+codes back on, take the tag out of the comment. Saved data in D1 is untouched.
+
 ---
 
 ## Adding a new strand
