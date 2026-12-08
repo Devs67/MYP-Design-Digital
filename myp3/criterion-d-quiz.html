@@ -448,15 +448,22 @@ function leave(cause, t){
   log('Left the quiz', cause, awayAt); paintBar();
 }
 function back(){
-  if (!away || document.hidden || !document.hasFocus()) return;
+  if (!away || document.hidden || (!IOS && !document.hasFocus())) return;
   away = false; const ms = Date.now() - awayAt; S.counts.awayMs += ms;
   log('Returned to the quiz', 'Away for ' + dur(ms)); paintBar(); warn('leave');
 }
 const TAB = 'Switched to another tab or minimised the browser';
 document.addEventListener('visibilitychange', () => { if (document.hidden) leave(TAB); else setTimeout(back, 60); });
+/* iPad: closing the on-screen keyboard takes focus off the whole page, which looks like leaving.
+   Ignore a page blur that comes with a text box losing focus while the page is still showing.
+   Switching app, tab or going home hides the page, so visibilitychange still counts those. */
+let fieldBlurAt = 0;
+document.addEventListener('focusout', e => { if (e.target.matches && e.target.matches('textarea,input,select')) fieldBlurAt = Date.now(); });
 window.addEventListener('blur', () => {
   const t = Date.now();
-  setTimeout(() => { if (document.hidden || !document.hasFocus()) leave(document.hidden ? TAB : 'Clicked outside the quiz (another window, app or the browser bar)', t); }, 150);
+  setTimeout(() => {
+    if (IOS && !document.hidden && Math.abs(t - fieldBlurAt) < 500) return;
+    if (document.hidden || !document.hasFocus()) leave(document.hidden ? TAB : 'Clicked outside the quiz (another window, app or the browser bar)', t); }, 150);
 });
 window.addEventListener('focus', () => setTimeout(back, 60));
 document.addEventListener('fullscreenchange', () => {
