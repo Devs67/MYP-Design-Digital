@@ -337,187 +337,13 @@
 
 <h1>Dev — MYP Design Timetable</h1>
 
-<!-- NEW TIMETABLE (from 26 Oct 2026) -->
+<!-- CURRENT TIMETABLE (old timings, back from 7 Dec 2026; also used until 23 Oct 2026) -->
 <div class="table-wrap">
 <table>
   <thead>
     <tr class="header-title">
       <th class="day-col">Day</th>
-      <th colspan="10">Dev - MYP Design · from 26 Oct 2026</th>
-    </tr>
-    <tr>
-      <th class="day-col"></th>
-      <th>Lesson 1</th>
-      <th>Lesson 2</th>
-      <th>Lesson 3</th>
-      <th class="brk">Morning Break</th>
-      <th>Lesson 4</th>
-      <th>Lesson 5</th>
-      <th>Lesson 6</th>
-      <th>Lesson 7</th>
-      <th>Lesson 8</th>
-      <th class="brk">Lunch</th>
-    </tr>
-    <tr class="time-row">
-      <th class="day-col">Time</th>
-      <td>8.20–8.55</td>
-      <td>8.55–9.30</td>
-      <td>9.30–10.05</td>
-      <td class="brk">10.05–10.15</td>
-      <td>10.15–10.50</td>
-      <td>10.50–11.25</td>
-      <td>11.25–12.00</td>
-      <td>12.00–12.35</td>
-      <td>12.35–13.10</td>
-      <td class="brk">13.10–13.45</td>
-    </tr>
-  </thead>
-  <tbody>
-    <!-- Monday -->
-    <tr>
-      <th class="day-col">Monday</th>
-      <td class="cell yellow" colspan="2">MYP 4B<small>(IBG7)</small></td>
-      <td class="empty"></td>
-      <td class="brk"></td>
-      <td class="empty"></td>
-      <td class="cell blue" colspan="2">MYP 1B<small>(IBG12)</small></td>
-      <td class="empty"></td>
-      <td class="cell purple">DM Duty<small>(DBF6)</small></td>
-      <td class="brk"></td>
-    </tr>
-    <!-- Tuesday -->
-    <tr>
-      <th class="day-col">Tuesday</th>
-      <td class="cell teal" colspan="2">MYP 2D<small>(IBG10)</small></td>
-      <td class="cell pink" colspan="3">MYP 2A<small>(IBG1)</small></td>
-      <td class="cell orange" colspan="2">MYP 3B<small>(IBF4)</small></td>
-      <td class="empty"></td>
-      <td class="empty"></td>
-      <td class="brk"></td>
-    </tr>
-    <!-- Wednesday -->
-    <tr>
-      <th class="day-col">Wednesday</th>
-      <td class="cell gray">Homeroom<small>MYP 2A</small></td>
-      <td class="empty"></td>
-      <td class="cell yellow" colspan="3">MYP 4B<small>(IBG7)</small></td>
-      <td class="cell blue" colspan="2">MYP 1B<small>(IBG12)</small></td>
-      <td class="empty"></td>
-      <td class="empty"></td>
-      <td class="brk"></td>
-    </tr>
-    <!-- Thursday -->
-    <tr>
-      <th class="day-col">Thursday</th>
-      <td class="cell pink" colspan="2">MYP 2A<small>(IBG1)</small></td>
-      <td class="cell teal" colspan="3">MYP 2D<small>(IBG9)</small></td>
-      <td class="empty"></td>
-      <td class="empty"></td>
-      <td class="empty"></td>
-      <td class="empty"></td>
-      <td class="brk"></td>
-    </tr>
-    <!-- Friday -->
-    <tr>
-      <th class="day-col">Friday</th>
-      <td class="cell orange" colspan="2">MYP 3B<small>(IBF4)</small></td>
-      <td class="empty"></td>
-      <td class="brk"></td>
-      <td class="empty"></td>
-      <td class="empty"></td>
-      <td class="empty"></td>
-      <td class="empty"></td>
-      <td class="empty"></td>
-      <td class="brk"></td>
-    </tr>
-  </tbody>
-</table>
-</div>
-
-<div class="legend">
-  <span><i class="swatch" style="background:var(--blue)"></i> MYP 1B (IBG12)</span>
-  <span><i class="swatch" style="background:var(--teal)"></i> MYP 2D (IBG9/IBG10)</span>
-  <span><i class="swatch" style="background:var(--pink)"></i> MYP 2A — Design (IBG1)</span>
-  <span><i class="swatch" style="background:var(--gray)"></i> MYP 2A — Homeroom (not Design)</span>
-  <span><i class="swatch" style="background:var(--orange)"></i> MYP 3B (IBF4)</span>
-  <span><i class="swatch" style="background:var(--yellow)"></i> MYP 4B (IBG7)</span>
-  <span><i class="swatch" style="background:var(--purple)"></i> DM Duty (DBF6)</span>
-  <span><i class="swatch" style="background:var(--break)"></i> Morning Break / Lunch</span>
-</div>
-
-<!-- MONTHLY LESSON CALENDAR -->
-<h2>Lesson calendar — learning experiences</h2>
-
-<section class="lc" id="lc">
-  <div class="lc-top">
-    <div class="lc-month" id="lcMonth">October 2026</div>
-    <div class="lc-nav">
-      <button class="lc-btn" id="lcPrev" aria-label="Previous month">&#8249; Prev</button>
-      <button class="lc-btn" id="lcNow">This month</button>
-      <button class="lc-btn" id="lcNext" aria-label="Next month">Next &#8250;</button>
-    </div>
-  </div>
-
-  <div class="lc-summary">
-    <div>
-      <div class="lc-num" id="lcNum">0<small> / 0</small></div>
-      <div class="lc-label">lessons with a learning experience added this month</div>
-      <div class="lc-bar"><i id="lcBar"></i></div>
-      <div class="lc-due" id="lcDue"></div>
-    </div>
-    <div>
-      <div class="lc-chips" id="lcChips"></div>
-      <div class="lc-tools">
-        <label class="lc-toggle"><input type="checkbox" id="lcMissing"> Show only lessons still missing a learning experience</label>
-        <span class="lc-backup">
-          <button class="lc-btn" id="lcExport" title="Save your ticks to a file">Back up ticks</button>
-          <button class="lc-btn" id="lcImport" title="Load ticks from a backup file">Restore</button>
-          <input type="file" id="lcFile" accept=".json,application/json" hidden>
-        </span>
-      </div>
-    </div>
-  </div>
-
-  <div class="lc-grid">
-    <div class="lc-dow"><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div></div>
-    <div class="lc-days" id="lcDays"></div>
-  </div>
-
-  <div class="lc-key">
-    <span><i style="background:#2e8b57"></i> Learning experience added</span>
-    <span><i style="background:#c0392b"></i> Lesson passed or today, still missing one</span>
-    <span><i style="background:#ece7de"></i> Holiday</span>
-    <span><i style="background:#e6eef9"></i> Learning trip (no classes)</span>
-    <span><i style="background:#f1eaf8"></i> School event / assessments</span>
-    <span>Click a lesson to type what you planned</span>
-  </div>
-</section>
-
-<div class="lc-scrim" id="lcScrim" hidden>
-  <div class="lc-sheet" role="dialog" aria-modal="true" aria-labelledby="lcSheetTitle">
-    <div>
-      <h3 id="lcSheetTitle">MYP 4B</h3>
-      <div class="sub" id="lcSheetSub"></div>
-    </div>
-    <label class="f" for="lcText">Learning experience</label>
-    <textarea id="lcText" placeholder="e.g. Criterion B — sketching three design ideas with annotations"></textarea>
-    <label class="lc-toggle"><input type="checkbox" id="lcDone"> Learning experience added for this lesson</label>
-    <div class="lc-actions">
-      <button class="lc-btn" id="lcCancel">Cancel</button>
-      <button class="lc-btn primary" id="lcSave">Save</button>
-    </div>
-  </div>
-</div>
-
-<!-- OLD TIMETABLE (until 23 Oct 2026) -->
-<h2>Previous timings (until 23 Oct 2026)</h2>
-
-<div class="table-wrap old-tt">
-<table>
-  <thead>
-    <tr class="header-title">
-      <th class="day-col">Day</th>
-      <th colspan="11">Dev - MYP Design · old timings</th>
+      <th colspan="11">Dev - MYP Design · from 7 Dec 2026</th>
     </tr>
     <tr>
       <th class="day-col"></th>
@@ -613,6 +439,180 @@
       <td class="brk"></td>
       <td class="empty"></td>
       <td class="empty"></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="legend">
+  <span><i class="swatch" style="background:var(--blue)"></i> MYP 1B (IBG12)</span>
+  <span><i class="swatch" style="background:var(--teal)"></i> MYP 2D (IBG9/IBG10)</span>
+  <span><i class="swatch" style="background:var(--pink)"></i> MYP 2A — Design (IBG1)</span>
+  <span><i class="swatch" style="background:var(--gray)"></i> MYP 2A — Homeroom (not Design)</span>
+  <span><i class="swatch" style="background:var(--orange)"></i> MYP 3B (IBF4)</span>
+  <span><i class="swatch" style="background:var(--yellow)"></i> MYP 4B (IBG7)</span>
+  <span><i class="swatch" style="background:var(--purple)"></i> DM Duty (DBF6)</span>
+  <span><i class="swatch" style="background:var(--break)"></i> Milk Break / Lunch</span>
+</div>
+
+<!-- MONTHLY LESSON CALENDAR -->
+<h2>Lesson calendar — learning experiences</h2>
+
+<section class="lc" id="lc">
+  <div class="lc-top">
+    <div class="lc-month" id="lcMonth">October 2026</div>
+    <div class="lc-nav">
+      <button class="lc-btn" id="lcPrev" aria-label="Previous month">&#8249; Prev</button>
+      <button class="lc-btn" id="lcNow">This month</button>
+      <button class="lc-btn" id="lcNext" aria-label="Next month">Next &#8250;</button>
+    </div>
+  </div>
+
+  <div class="lc-summary">
+    <div>
+      <div class="lc-num" id="lcNum">0<small> / 0</small></div>
+      <div class="lc-label">lessons with a learning experience added this month</div>
+      <div class="lc-bar"><i id="lcBar"></i></div>
+      <div class="lc-due" id="lcDue"></div>
+    </div>
+    <div>
+      <div class="lc-chips" id="lcChips"></div>
+      <div class="lc-tools">
+        <label class="lc-toggle"><input type="checkbox" id="lcMissing"> Show only lessons still missing a learning experience</label>
+        <span class="lc-backup">
+          <button class="lc-btn" id="lcExport" title="Save your ticks to a file">Back up ticks</button>
+          <button class="lc-btn" id="lcImport" title="Load ticks from a backup file">Restore</button>
+          <input type="file" id="lcFile" accept=".json,application/json" hidden>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lc-grid">
+    <div class="lc-dow"><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div></div>
+    <div class="lc-days" id="lcDays"></div>
+  </div>
+
+  <div class="lc-key">
+    <span><i style="background:#2e8b57"></i> Learning experience added</span>
+    <span><i style="background:#c0392b"></i> Lesson passed or today, still missing one</span>
+    <span><i style="background:#ece7de"></i> Holiday</span>
+    <span><i style="background:#e6eef9"></i> Learning trip (no classes)</span>
+    <span><i style="background:#f1eaf8"></i> School event / assessments</span>
+    <span>Click a lesson to type what you planned</span>
+  </div>
+</section>
+
+<div class="lc-scrim" id="lcScrim" hidden>
+  <div class="lc-sheet" role="dialog" aria-modal="true" aria-labelledby="lcSheetTitle">
+    <div>
+      <h3 id="lcSheetTitle">MYP 4B</h3>
+      <div class="sub" id="lcSheetSub"></div>
+    </div>
+    <label class="f" for="lcText">Learning experience</label>
+    <textarea id="lcText" placeholder="e.g. Criterion B — sketching three design ideas with annotations"></textarea>
+    <label class="lc-toggle"><input type="checkbox" id="lcDone"> Learning experience added for this lesson</label>
+    <div class="lc-actions">
+      <button class="lc-btn" id="lcCancel">Cancel</button>
+      <button class="lc-btn primary" id="lcSave">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- PREVIOUS TIMETABLE (26 Oct – 4 Dec 2026) -->
+<h2>Previous timings (26 Oct – 4 Dec 2026)</h2>
+
+<div class="table-wrap old-tt">
+<table>
+  <thead>
+    <tr class="header-title">
+      <th class="day-col">Day</th>
+      <th colspan="10">Dev - MYP Design · 26 Oct – 4 Dec 2026</th>
+    </tr>
+    <tr>
+      <th class="day-col"></th>
+      <th>Lesson 1</th>
+      <th>Lesson 2</th>
+      <th>Lesson 3</th>
+      <th class="brk">Morning Break</th>
+      <th>Lesson 4</th>
+      <th>Lesson 5</th>
+      <th>Lesson 6</th>
+      <th>Lesson 7</th>
+      <th>Lesson 8</th>
+      <th class="brk">Lunch</th>
+    </tr>
+    <tr class="time-row">
+      <th class="day-col">Time</th>
+      <td>8.20–8.55</td>
+      <td>8.55–9.30</td>
+      <td>9.30–10.05</td>
+      <td class="brk">10.05–10.15</td>
+      <td>10.15–10.50</td>
+      <td>10.50–11.25</td>
+      <td>11.25–12.00</td>
+      <td>12.00–12.35</td>
+      <td>12.35–13.10</td>
+      <td class="brk">13.10–13.45</td>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- Monday -->
+    <tr>
+      <th class="day-col">Monday</th>
+      <td class="cell yellow" colspan="2">MYP 4B<small>(IBG7)</small></td>
+      <td class="empty"></td>
+      <td class="brk"></td>
+      <td class="empty"></td>
+      <td class="cell blue" colspan="2">MYP 1B<small>(IBG12)</small></td>
+      <td class="empty"></td>
+      <td class="cell purple">DM Duty<small>(DBF6)</small></td>
+      <td class="brk"></td>
+    </tr>
+    <!-- Tuesday -->
+    <tr>
+      <th class="day-col">Tuesday</th>
+      <td class="cell teal" colspan="2">MYP 2D<small>(IBG10)</small></td>
+      <td class="cell pink" colspan="3">MYP 2A<small>(IBG1)</small></td>
+      <td class="cell orange" colspan="2">MYP 3B<small>(IBF4)</small></td>
+      <td class="empty"></td>
+      <td class="empty"></td>
+      <td class="brk"></td>
+    </tr>
+    <!-- Wednesday -->
+    <tr>
+      <th class="day-col">Wednesday</th>
+      <td class="cell gray">Homeroom<small>MYP 2A</small></td>
+      <td class="empty"></td>
+      <td class="cell yellow" colspan="3">MYP 4B<small>(IBG7)</small></td>
+      <td class="cell blue" colspan="2">MYP 1B<small>(IBG12)</small></td>
+      <td class="empty"></td>
+      <td class="empty"></td>
+      <td class="brk"></td>
+    </tr>
+    <!-- Thursday -->
+    <tr>
+      <th class="day-col">Thursday</th>
+      <td class="cell pink" colspan="2">MYP 2A<small>(IBG1)</small></td>
+      <td class="cell teal" colspan="3">MYP 2D<small>(IBG9)</small></td>
+      <td class="empty"></td>
+      <td class="empty"></td>
+      <td class="empty"></td>
+      <td class="empty"></td>
+      <td class="brk"></td>
+    </tr>
+    <!-- Friday -->
+    <tr>
+      <th class="day-col">Friday</th>
+      <td class="cell orange" colspan="2">MYP 3B<small>(IBF4)</small></td>
+      <td class="empty"></td>
+      <td class="brk"></td>
+      <td class="empty"></td>
+      <td class="empty"></td>
+      <td class="empty"></td>
+      <td class="empty"></td>
+      <td class="empty"></td>
+      <td class="brk"></td>
     </tr>
   </tbody>
 </table>
@@ -898,7 +898,7 @@
     "4B": { name: "MYP 4B", cc: "var(--yellow)", ink: "#3a3600" }
   };
   var ORDER = ["1B", "2A", "2D", "3B", "4B"];
-  var WEEK = {
+  var WEEK_OCT = {          // 26 Oct – 4 Dec 2026 timings
     1: [ { c: "4B", room: "IBG7",  p: "L1–2", t: "8.20–9.30" },
          { c: "1B", room: "IBG12", p: "L5–6", t: "10.50–12.00" },
          { x: "DM Duty (DBF6)", p: "L8", t: "12.35–13.10", end: "2027-05-14" } ],
@@ -911,6 +911,21 @@
     4: [ { c: "2A", room: "IBG1",  p: "L1–2", t: "8.20–9.30" },
          { c: "2D", room: "IBG9",  p: "L3–4", t: "9.30–10.50" } ],
     5: [ { c: "3B", room: "IBF4",  p: "L1–2", t: "8.20–9.30" } ]
+  };
+  var BACK = "2026-12-07";           // old timings back from this date
+  var WEEK = {
+    1: [ { c: "4B", room: "IBG7",  p: "L1–2", t: "8.45–10.05" },
+         { c: "1B", room: "IBG12", p: "L5–6", t: "11.35–12.55" },
+         { x: "DM Duty (DBF6)", p: "L8", t: "14.10–14.50", end: "2027-05-14" } ],
+    2: [ { c: "2D", room: "IBG10", p: "L1–2", t: "8.45–10.05" },
+         { c: "2A", room: "IBG1",  p: "L3–4", t: "10.15–11.35" },
+         { c: "3B", room: "IBF4",  p: "L5–6", t: "11.35–12.55" } ],
+    3: [ { x: "Homeroom MYP 2A", p: "L1", t: "8.45–9.25", end: "2027-05-07" },
+         { c: "4B", room: "IBG7",  p: "L3–4", t: "10.15–11.35" },
+         { c: "1B", room: "IBG12", p: "L5–6", t: "11.35–12.55" } ],
+    4: [ { c: "2A", room: "IBG1",  p: "L1–2", t: "8.45–10.05" },
+         { c: "2D", room: "IBG9",  p: "L3–4", t: "10.15–11.35" } ],
+    5: [ { c: "3B", room: "IBF4",  p: "L1–2", t: "8.45–10.05" } ]
   };
   var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   var DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
@@ -968,7 +983,7 @@
       });
 
       var shown = 0, dt = 0, dd = 0;
-      (WEEK[dow] || []).forEach(function (s) {
+      ((k < BACK ? WEEK_OCT : WEEK)[dow] || []).forEach(function (s) {
         if ((s.c && k > CLASS_END[s.c]) || (s.end && k > s.end)) return;
         if (s.x) {
           if (filter || onlyMissing) return;
